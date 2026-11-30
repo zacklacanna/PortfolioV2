@@ -12,9 +12,8 @@ import rangeLogin from './assets/ras-login.webp';
 import circleDashboard from './assets/circle-dash.webp';
 import circleUi from './assets/circle-ui.webp';
 import circleVouch from './assets/circle-vouch.webp';
-import resume from '../../wwwroot/resume.pdf?url';
-
-export { portrait, resume };
+export { portrait };
+export const resume = 'https://resume.zacklacanna.dev/';
 export const email = 'zacklacanna23@gmail.com';
 export const github = 'https://github.com/zacklacanna';
 export const linkedin = 'https://www.linkedin.com/in/zacklacanna';

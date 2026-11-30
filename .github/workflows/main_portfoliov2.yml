@@ -30,7 +30,7 @@ jobs:
           cache: 'npm'
           cache-dependency-path: modern/package-lock.json
 
-      - name: Build modern React portfolio
+      - name: Build React portfolio and stage versioned resumes
         working-directory: modern
         run: |
           npm ci

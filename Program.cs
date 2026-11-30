@@ -92,4 +92,6 @@ app.MapMethods("/", ["GET", "HEAD"], (HttpContext context, IWebHostEnvironment e
 app.MapFallbackToFile("/{*path:nonfile}", "v3/index.html")
     .RequireHost(modernHosts);
 
+app.MapResumeSite();
+
 app.Run();

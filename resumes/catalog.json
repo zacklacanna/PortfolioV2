@@ -1,0 +1,19 @@
+{
+  "latest": "2026-11-29",
+  "versions": [
+    {
+      "id": "2026-11-29",
+      "label": "November 29, 2026",
+      "publishedAt": "2026-11-30T00:53:26.605Z",
+      "sha256": "bbf1d328f49f6ff7f7b24bcbed3792d3cc4c9cf510d94ef8eb01b42fda506147",
+      "pages": 1
+    },
+    {
+      "id": "legacy",
+      "label": "Previous website resume",
+      "publishedAt": "2026-11-30T00:53:26.556Z",
+      "sha256": "f18e54b97811dbe863c4cb01b02357002aa65da788ab24c33b03cc5c62a71aa0",
+      "pages": 1
+    }
+  ]
+}

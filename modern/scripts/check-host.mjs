@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 
@@ -69,4 +70,41 @@ assert.equal((await get('/projects', 'v1.zacklacanna.dev')).status, 404, 'Modern
 const negotiate = await get('/_blazor/negotiate?negotiateVersion=1', 'v1.zacklacanna.dev', 'POST');
 assert.equal(negotiate.status, 200, 'Legacy Blazor must still accept connections');
 assert.ok((await negotiate.json()).availableTransports.length > 0);
-console.log(`Passed: local original site, main-domain React routing, v1 Blazor routing, /v3 preview, ${assets.length} built assets, and missing-file 404s.`);
+const resumeHost = 'resume.zacklacanna.dev';
+const resumePage = await get('/', resumeHost);
+assert.equal(resumePage.status, 200);
+assert.match(await resumePage.text(), /Resume versions/);
+assert.equal((await get('/', resumeHost, 'HEAD')).status, 200);
+const catalogResponse = await get('/catalog.json', resumeHost);
+assert.equal(catalogResponse.status, 200);
+assert.equal(catalogResponse.headers.get('cache-control'), 'no-cache');
+const catalog = await catalogResponse.json();
+assert.equal(catalog.latest, JSON.parse(await readFile(new URL('../../resumes/catalog.json', import.meta.url), 'utf8')).latest);
+for (const version of catalog.versions) {
+  for (let page = 1; page <= version.pages; page++) {
+    const preview = await get(`/resumes/previews/${version.id}-${page}.png`, resumeHost);
+    assert.equal(preview.status, 200);
+    assert.match(preview.headers.get('content-type'), /image\/png/);
+    assert.equal(Buffer.from(await preview.arrayBuffer()).subarray(1, 4).toString(), 'PNG');
+  }
+  const pdf = await get(`/versions/${version.id}.pdf`, resumeHost);
+  assert.equal(pdf.status, 200);
+  assert.match(pdf.headers.get('content-type'), /application\/pdf/);
+  assert.match(pdf.headers.get('cache-control'), /immutable/);
+  assert.equal(createHash('sha256').update(Buffer.from(await pdf.arrayBuffer())).digest('hex'), version.sha256);
+  const download = await get(`/download/${version.id}`, resumeHost);
+  assert.equal(download.status, 200);
+  assert.match(download.headers.get('content-disposition'), /attachment;.*Zack_LaCanna_Resume/);
+  assert.equal(createHash('sha256').update(Buffer.from(await download.arrayBuffer())).digest('hex'), version.sha256);
+}
+const latest = catalog.versions.find(version => version.id === catalog.latest);
+for (const path of ['/latest.pdf', '/resumes/latest.pdf', '/resume.pdf']) {
+  const pdf = await get(path, resumeHost);
+  assert.equal(pdf.status, 200);
+  assert.equal(createHash('sha256').update(Buffer.from(await pdf.arrayBuffer())).digest('hex'), latest.sha256);
+}
+for (const path of ['/versions/missing.pdf', '/download/missing']) assert.equal((await get(path, resumeHost)).status, 404);
+assert.equal((await get('/latest.pdf', 'v1.zacklacanna.dev')).status, 404, 'Resume host aliases must not capture legacy routes');
+for (const path of ['/resumes/', '/resumes/resume.css', '/resumes/resume.js', '/resumes/catalog.json']) assert.equal((await get(path)).status, 200);
+assert.equal((await get('/resumes/source/2026-11-29.tex', resumeHost)).status, 404, 'LaTeX source is not a public asset');
+console.log(`Passed: portfolio host routing, v1 Blazor connections, ${assets.length} React assets, resume viewer, ${catalog.versions.length} archived PDF hashes, latest aliases, download headers, and missing-file 404s.`);

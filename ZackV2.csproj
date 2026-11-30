@@ -15,7 +15,7 @@
 
     <!-- The frontend has its own lockfile and is built before publish (see README). -->
     <ItemGroup>
-      <Content Remove="modern/**" />
+      <Content Remove="modern/**;resumes/**" />
       <None Remove="modern/node_modules/**;modern/dist/**" />
     </ItemGroup>
 
