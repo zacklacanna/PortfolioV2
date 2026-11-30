@@ -13,4 +13,10 @@
       <PackageReference Include="Microsoft.AspNetCore.Razor" Version="2.3.0" />
     </ItemGroup>
 
+    <!-- The frontend has its own lockfile and is built before publish (see README). -->
+    <ItemGroup>
+      <Content Remove="modern/**" />
+      <None Remove="modern/node_modules/**;modern/dist/**" />
+    </ItemGroup>
+
 </Project>

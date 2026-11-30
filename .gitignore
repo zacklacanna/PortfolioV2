@@ -108,3 +108,8 @@ coverage-final.json
 *.backup
 *.tmp
 *.temp
+
+# Modern React frontend build output
+modern/dist/
+modern/*.tsbuildinfo
+wwwroot/v3/

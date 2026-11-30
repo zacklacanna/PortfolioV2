@@ -77,4 +77,19 @@ app.UseAntiforgery();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
+// The React portfolio shares this App Service, without changing the Blazor root.
+app.MapFallbackToFile("/v3/{*path:nonfile}", "v3/index.html");
+
+// Host-specific endpoints take precedence over the unqualified Blazor home route.
+// Keep localhost and the Azure default hostname on Blazor for backward compatibility.
+string[] modernHosts = ["www.zacklacanna.dev", "zacklacanna.dev"];
+app.MapMethods("/", ["GET", "HEAD"], (HttpContext context, IWebHostEnvironment environment) =>
+{
+    context.Response.Headers.CacheControl = "no-cache";
+    return Results.File(Path.Combine(environment.WebRootPath, "v3", "index.html"), "text/html");
+}).RequireHost(modernHosts);
+
+app.MapFallbackToFile("/{*path:nonfile}", "v3/index.html")
+    .RequireHost(modernHosts);
+
 app.Run();
