@@ -139,13 +139,13 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow intro-label">Software engineer. Curious by default.</p>
           <h1>Thoughtful code.<br /><span>Practical impact.</span></h1>
-          <p className="hero-description">Hey, I’m Zack LaCanna. I build dependable software, automate repetitive work, and turn complex problems into tools people actually use.</p>
+          <p className="hero-description">I’m Zack LaCanna, a software engineer who loves technology and learning. I bring ideas to life through full-stack development, automation, and machine learning.</p>
           <div className="hero-buttons"><a href="#projects" className="button button-primary">Explore my work <Icon name="code" size={18} /></a><a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a></div>
           <div className="hero-footnote"><span><Icon name="pin" size={16} /> Scottsdale, Arizona</span><span className="footnote-divider" /><span>Currently at Northrop Grumman</span></div>
         </div>
         <div className="portrait-composition">
           <div className="portrait-outline" />
-          <div className="portrait-window"><img src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /><div className="portrait-caption"><span>Zack, away from the keyboard.</span><span>Seattle, WA</span></div></div>
+          <div className="portrait-window"><img src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /><div className="portrait-caption"><span>Exploring Seattle.</span><span>Seattle, WA</span></div></div>
           <div className="portrait-note"><Icon name="code" size={24} /><div><strong>Always building.</strong><span>From cloud systems to side projects.</span></div></div>
           <div className="portrait-spark" aria-hidden="true">✳</div>
         </div>
@@ -154,7 +154,7 @@ function App() {
       <div className="toolkit section-shell"><span className="eyebrow">My everyday toolkit</span><div>{['Go', 'Python', 'Full-stack', 'Automation', 'CI/CD', 'Machine learning'].map((tool, index) => <span key={tool}>{index > 0 && <i aria-hidden="true">/</i>}{tool}</span>)}</div></div>
 
       <section id="experience" className="experience section-shell section-space">
-        <div className="section-heading"><div><p className="eyebrow accent">Where I’ve been building</p><h2>Experience that connects<br />the dots.</h2></div><p>From cloud-native platforms to applied ML.<br />A few places I’ve put curiosity to work.</p></div>
+        <div className="section-heading"><div><p className="eyebrow accent">Growing through engineering</p><h2>Building software.<br />Expanding possibilities.</h2></div><p>Hands-on work across cloud platforms,<br />automation, and applied machine learning.</p></div>
         <div className="experience-grid">{experiences.map(entry => <button key={entry.id} className={`experience-card experience-${entry.id}`} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} experience`}>
           <div className="experience-art"><img src={entry.image} alt="" loading="lazy" /><span className="card-category">{entry.category}</span><span className="expand-icon"><Icon name="plus" /></span></div>
           <div className="experience-info"><p className="card-date">{entry.date}{entry.date.endsWith('Present') && <span className="current-label">Current</span>}</p><h3>{entry.title}</h3><p className="role">{entry.subtitle}</p><div className="card-bottom"><span>{entry.tags.slice(0, 3).join(' · ')}</span><span className="detail-label">View details</span></div></div>
@@ -162,7 +162,7 @@ function App() {
       </section>
 
       <section id="projects" className="projects section-shell section-space">
-        <div className="section-heading"><div><p className="eyebrow accent">Built out of curiosity</p><h2>Ideas, made real.</h2></div><p>Personal projects. Real problems.<br />A good excuse to learn something new.</p></div>
+        <div className="section-heading"><div><p className="eyebrow accent">Explore. Learn. Create.</p><h2>Ideas, made real.</h2></div><p>Personal projects. New possibilities.<br />Learning by building with technology I love.</p></div>
         <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(value => <button key={value} className={filter === value ? 'selected' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
         <div className="project-grid">{shownProjects.map(entry => <button className={`project-card project-${entry.id}`} key={entry.id} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} project`}>
           <div className="project-art"><img src={entry.image} alt={`${entry.title} concept artwork`} loading="lazy" /><span className="project-image-label">{entry.category}</span><span className="expand-icon"><Icon name="plus" size={22} /></span></div>
@@ -170,10 +170,10 @@ function App() {
         </button>)}</div>
       </section>
 
-      <section className="about-note section-shell"><div className="note-symbol" aria-hidden="true">✳</div><p>I like software that makes life a little easier.<br /><span>Less busywork. More room for the interesting stuff.</span></p><span className="eyebrow">The thread through it all</span></section>
+      <section className="about-note section-shell"><div className="note-symbol" aria-hidden="true">✳</div><p>Every project is a chance to learn and create.<br /><span>I’m excited by what technology makes possible.</span></p><span className="eyebrow">Curiosity in action</span></section>
 
       <section id="contact" className="contact section-shell section-space">
-        <div className="contact-copy"><p className="eyebrow accent">Good things start with a conversation</p><h2>Have something<br />in mind<span>?</span></h2><p>Software, automation, machine learning, or an idea you can’t stop thinking about. I’d love to hear about it.</p><div className="contact-email"><a href={`mailto:${email}`}>{email}</a><button className="icon-button" onClick={copyEmail} aria-label="Copy email address"><Icon name={copied ? 'check' : 'copy'} size={18} /></button></div><p className="copy-status" role="status">{copied ? 'Email copied to clipboard.' : copyError ? 'You can select the email address above to copy it.' : ''}</p></div>
+        <div className="contact-copy"><p className="eyebrow accent">Let’s share ideas</p><h2>Let’s build<br />together<span>.</span></h2><p>I enjoy connecting with people who are excited about software, automation, and machine learning. Let’s talk about what we can create together.</p><div className="contact-email"><a href={`mailto:${email}`}>{email}</a><button className="icon-button" onClick={copyEmail} aria-label="Copy email address"><Icon name={copied ? 'check' : 'copy'} size={18} /></button></div><p className="copy-status" role="status">{copied ? 'Email copied to clipboard.' : copyError ? 'You can select the email address above to copy it.' : ''}</p></div>
         <div className="contact-links">{([{ name: 'GitHub', label: 'Code & side projects', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Let’s connect', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'The full background', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>

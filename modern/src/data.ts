@@ -46,7 +46,7 @@ export const experiences: Entry[] = [
   {
     id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer',
     category: 'Cloud & full-stack', date: 'Jan 2024 – Present', location: 'Scottsdale, AZ', image: range,
-    summary: 'Connecting real equipment to real-time software.',
+    summary: 'Bringing cloud software and intelligent automation together.',
     description: 'I’ve led full-stack development for automated golf systems, building a Blazor app for global equipment tracking and remote control. I architected AWS REST and WebSocket APIs using Lambda, DynamoDB, Cognito, and CloudWatch, alongside SaaS services in C#, Java, and VB.NET. My machine learning work includes a TensorFlow/Keras sequence-to-sequence model for error-log analysis and an OCR application for golf-ball sorting that increased throughput fivefold.',
     tags: ['Blazor', 'Python', 'TensorFlow', 'OCR', 'AWS Lambda', 'DynamoDB', 'Cognito', 'CloudWatch', 'WebSockets', 'C#', 'Java', 'VB.NET'],
     links: [{ label: 'Company website', url: 'https://web.rangesystems.com' }],
@@ -64,7 +64,7 @@ export const experiences: Entry[] = [
   {
     id: 'infosys', title: 'Infosys', subtitle: 'Software Engineer',
     category: 'Workflow automation', date: 'May 2023 – Aug 2023', location: 'Phoenix, AZ', image: infosys,
-    summary: 'Turning manual workflows into practical tools.',
+    summary: 'Building thoughtful automation for employee onboarding.',
     description: 'I designed a Python application to automate employee onboarding, using Pandas and Polars for data handling, Beautiful Soup and Selectolax for web parsing, and MAPI for email integration. I built a Tkinter interface with argparse support and packaged it for macOS, Windows, and Linux with PyInstaller and py2app.',
     tags: ['Python', 'Pandas', 'Polars', 'Beautiful Soup', 'Selectolax', 'MAPI', 'Tkinter', 'PyInstaller', 'py2app'],
     links: [{ label: 'Company website', url: 'https://www.infosys.com' }],
@@ -73,25 +73,25 @@ export const experiences: Entry[] = [
 
 export const projects: Entry[] = [
   {
-    id: 'produce', title: 'Produce Identifier', subtitle: 'A little less guessing. A little more machine learning.',
+    id: 'produce', title: 'Produce Identifier', subtitle: 'Discovering produce through computer vision.',
     category: 'Machine learning', date: 'Personal project', location: 'Computer vision', image: produce,
-    summary: 'From a live camera feed to a produce prediction, powered by a custom-trained image model.',
+    summary: 'A computer vision app that identifies produce in real time using a custom-trained machine learning model.',
     description: 'I built a produce recognition application around a custom-trained model that identifies roughly 30 produce types. I assembled and labeled the training images, trained the classifier, and integrated live camera inference. The application is designed to recognize what a user is holding across different angles, backgrounds, and lighting conditions.',
     tags: ['Python', 'Machine Learning', 'Computer Vision', 'Image Classification', 'Live Inference'], links: [],
   },
   {
-    id: 'awayplan', title: 'AwayPlan', subtitle: 'More time planning trips. Less time in spreadsheets.',
+    id: 'awayplan', title: 'AwayPlan', subtitle: 'Plan your next adventure with Go.',
     category: 'Developer tools', date: 'Personal project', location: 'Terminal application', image: awayplan,
-    summary: 'An interactive Go terminal app for forecasting PTO balances and planning the next trip.',
-    description: 'AwayPlan helps users forecast future PTO balances, manage holidays and trips, and check whether planned travel fits projected accrual. I built the interactive terminal experience in Go with Bubble Tea, using YAML to store configuration and trip data. The app handles PTO calculations over time so planning time off doesn’t require a spreadsheet.',
+    summary: 'An interactive Go terminal app for forecasting PTO balances, planning trips, and making the most of time off.',
+    description: 'AwayPlan helps users forecast future PTO balances, manage holidays and trips, and plan travel around projected accrual. I built the interactive terminal experience in Go with Bubble Tea, using YAML to store configuration and trip data. The app brings accrual forecasts, holidays, and travel plans together in one terminal experience.',
     tags: ['Go', 'Bubble Tea', 'Terminal UI', 'YAML', 'CLI Design'],
     links: [{ label: 'View on GitHub', url: 'https://github.com/zacklacanna/AwayPlan' }],
   },
   {
-    id: 'workwins', title: 'WorkWins', subtitle: 'Remember the work that made a difference.',
+    id: 'workwins', title: 'WorkWins', subtitle: 'Celebrate your progress. Share your impact.',
     category: 'Mobile apps', date: 'Personal project', location: 'Native iPhone app', image: workwins,
-    summary: 'A private, offline-first iPhone app for capturing accomplishments and turning them into review drafts.',
-    description: 'I built WorkWins in Swift and SwiftUI to make it easier to remember and communicate meaningful work. Users capture daily accomplishments, organize them by work context, and track developing initiatives through Momentum notes that can become completed wins. The app builds review drafts for monthly, fiscal-quarter, fiscal-year, year-to-date, or custom date ranges, with Markdown export. SwiftData keeps records on the device using a versioned schema with explicit data migration. JSON backup and restore, recoverable deletion, local reminders, and an app lock help keep the journal useful over time. WorkWins works offline without an account, analytics, cloud sync, or external AI.',
+    summary: 'A private iPhone journal for capturing accomplishments, celebrating progress, and creating review drafts.',
+    description: 'I built WorkWins in Swift and SwiftUI to help people reflect on their accomplishments and communicate their impact. Users capture daily wins, organize them by work context, and develop initiatives through Momentum notes that can become completed wins. The app builds review drafts for monthly, fiscal-quarter, fiscal-year, year-to-date, or custom date ranges, with Markdown export. SwiftData keeps records on the device using a versioned schema with explicit data migration. JSON backup and restore, recoverable deletion, local reminders, and an app lock support a lasting record of progress. The app is designed for private, offline use, with local storage and on-device review generation.',
     tags: ['Swift', 'SwiftUI', 'SwiftData', 'iOS', 'Local-first storage', 'Data migration', 'JSON backup'],
     links: [],
   },
