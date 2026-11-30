@@ -49,19 +49,14 @@ h1 > span { color: var(--accent); }
 .hero-footnote { color: var(--muted); font-size: .75rem; display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 43px; }
 .hero-footnote > span { display: inline-flex; align-items: center; gap: 6px; }
 .footnote-divider { height: 12px; width: 1px; background: var(--line); }
-.portrait-composition { position: relative; margin: 0 15px 15px 0; }
-.portrait-window { position: relative; overflow: hidden; border-radius: 100px 10px 10px 10px; border: 1px solid #8f7564; aspect-ratio: .94; }
-.portrait-window > img { width: 100%; height: 100%; object-fit: cover; object-position: 53% 50%; }
-.portrait-window::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #181310bd); }
-.portrait-outline { position: absolute; inset: -15px -15px 15px 15px; border: 1px solid #66564a; border-radius: 100px 10px 10px 10px; }
-.portrait-caption { position: absolute; bottom: 25px; left: 24px; right: 24px; display: flex; justify-content: space-between; gap: 15px; font-size: .6875rem; color: #fff; z-index: 1; }
-.portrait-caption { justify-content: flex-end; }
-.portrait-note { position: absolute; bottom: -30px; left: -35px; display: flex; align-items: center; gap: 15px; padding: 19px 23px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 35px #0002; }
-.portrait-note > svg { color: var(--accent); }
-.portrait-note strong, .portrait-note span { display: block; }
-.portrait-note strong { font-size: .875rem; font-weight: 550; margin-bottom: 5px; }
-.portrait-note span { font-size: .75rem; color: var(--muted); }
-.portrait-spark { position: absolute; top: -35px; right: -32px; font-size: 66px; color: var(--accent); line-height: 1; transform: rotate(10deg); }
+.portrait-card { width: 100%; max-width: 420px; min-width: 0; margin: 0; justify-self: end; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.portrait-window { aspect-ratio: 1; overflow: hidden; }
+.portrait-window > img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.portrait-caption { padding: 22px 23px; }
+.portrait-role { display: block; font-size: 1.125rem; font-weight: 550; line-height: 1.4; letter-spacing: -.015em; }
+.portrait-employer { display: block; font-size: .875rem; color: var(--muted); margin-top: 6px; }
+.portrait-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; font-size: .75rem; color: var(--muted); }
+.portrait-accent { width: 28px; height: 2px; background: var(--accent); }
 .toolkit { display: flex; align-items: center; gap: 50px; padding: 29px 0; border-block: 1px solid var(--line); }
 .toolkit > .eyebrow { margin: 0; font-size: .6875rem; max-width: 120px; color: var(--muted); }
 .toolkit > div { display: flex; flex: 1; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
@@ -176,8 +171,7 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 
 /* Keep regularly read content legible at every viewport. */
 .eyebrow, .toolkit > .eyebrow, .toolkit > div > span, .card-date, .card-category, .card-bottom, .current-label, .tags > span, .project-copy > .eyebrow, .project-image-label, .site-footer p, .site-footer > a:last-child { font-size: .875rem; }
-.portrait-caption { font-size: .75rem; }
-.portrait-note span, .hero-footnote { font-size: .8125rem; }
+.hero-footnote { font-size: .8125rem; }
 .card-bottom { flex-wrap: wrap; font-size: .75rem; }
 .current-label { font-size: .75rem; }
 .card-category { font-size: .75rem; }
@@ -194,8 +188,6 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .main-nav a { padding-inline: 14px; }
   .hero { gap: 50px; min-height: 610px; padding-top: 65px; }
   h1 { font-size: 3.4rem; }
-  .portrait-note { left: -20px; padding: 15px; }
-  .portrait-note span { font-size: .75rem; }
   .hero-footnote { gap: 8px; font-size: .75rem; }
   .toolkit { gap: 25px; }
   .toolkit > div { justify-content: flex-start; gap: 16px 22px; }
@@ -226,12 +218,6 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .hero-buttons .button { font-size: .8125rem; padding: 11px 15px; }
   .hero-footnote { margin-top: 25px; }
   .footnote-divider { display: none !important; }
-  .portrait-window { aspect-ratio: .75; border-top-left-radius: 65px; }
-  .portrait-outline { border-top-left-radius: 65px; }
-  .portrait-caption { display: none; }
-  .portrait-note { left: -15px; bottom: -20px; padding: 12px; gap: 10px; }
-  .portrait-note span { max-width: 130px; line-height: 1.5; }
-  .portrait-spark { font-size: 48px; right: -20px; top: -25px; }
   .toolkit { align-items: flex-start; gap: 20px; }
   .toolkit > .eyebrow { min-width: 100px; }
   .toolkit > div { gap: 12px 18px; }
@@ -259,9 +245,7 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   h1 { font-size: clamp(3rem, 6.2vw, 4rem); }
   .hero-description { max-width: 580px; }
   .hero-buttons .button { font-size: .875rem; }
-  .portrait-composition { width: min(440px, calc(100% - 30px)); margin-inline: auto; }
-  .portrait-window { aspect-ratio: 1.2; }
-  .portrait-note span { max-width: none; }
+  .portrait-card { max-width: 400px; justify-self: center; }
 }
 @media (max-width: 600px) {
   html { scroll-padding-top: 95px; }
@@ -281,12 +265,7 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .hero-buttons { gap: 10px; }
   .hero-buttons .button { font-size: .875rem; min-height: 48px; }
   .hero-footnote { font-size: .75rem; gap: 12px; }
-  .portrait-composition { width: min(340px, calc(100% - 25px)); margin: 0 auto 10px; }
-  .portrait-window { aspect-ratio: 1.05; border-top-left-radius: 75px; }
-  .portrait-outline { border-top-left-radius: 75px; }
-  .portrait-note { bottom: -24px; left: -15px; padding: 14px 18px; }
-  .portrait-note span { max-width: none; }
-  .portrait-caption { display: flex; bottom: 22px; font-size: .625rem; left: 18px; right: 18px; }
+  .portrait-card { max-width: 340px; justify-self: center; }
   .toolkit { display: block; padding-block: 25px; }
   .toolkit > .eyebrow { max-width: none; margin-bottom: 18px; font-size: .75rem; }
   .toolkit > div { gap: 13px 19px; }
@@ -343,6 +322,4 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 @media (max-width: 380px) {
   .contact-email { flex-wrap: wrap; }
   .contact-email > a { font-size: .9375rem; overflow-wrap: anywhere; }
-  .portrait-note { left: -5px; padding: 12px; }
-  .portrait-note span { font-size: .75rem; }
 }

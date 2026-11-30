@@ -77,10 +77,10 @@ export const experiences: Entry[] = [
     links: [{ label: 'Company website', url: 'https://www.northropgrumman.com' }],
   },
   {
-    id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer',
-    category: 'Cloud & full-stack', date: 'Jan 2024 to Present', location: 'Scottsdale, AZ', image: range,
+    id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer I',
+    category: 'Cloud & full-stack', date: 'Jan 2024 to Feb 2026', location: 'Scottsdale, AZ', image: range,
     summary: 'Cloud applications and automation for golf systems.',
-    description: 'I’ve led full-stack development for automated golf systems, building a Blazor app for global equipment tracking and remote control. I architected AWS REST and WebSocket APIs using Lambda, DynamoDB, Cognito, and CloudWatch, alongside SaaS services in C#, Java, and VB.NET. My machine learning work includes a TensorFlow/Keras sequence-to-sequence model for error-log analysis and an OCR application for golf-ball sorting that increased throughput fivefold.',
+    description: 'I led full-stack development for automated golf systems, building a Blazor app for global equipment tracking and remote control. I architected AWS REST and WebSocket APIs using Lambda, DynamoDB, Cognito, and CloudWatch, alongside SaaS services in C#, Java, and VB.NET. My machine learning work includes a TensorFlow/Keras sequence-to-sequence model for error-log analysis and an OCR application for golf-ball sorting that increased throughput fivefold.',
     tags: ['Blazor', 'Python', 'TensorFlow', 'OCR', 'AWS Lambda', 'DynamoDB', 'Cognito', 'CloudWatch', 'WebSockets', 'C#', 'Java', 'VB.NET'],
     links: [{ label: 'Company website', url: 'https://web.rangesystems.com' }],
     gallery: [rangeDashboard, rangeBays, rangeLogin],

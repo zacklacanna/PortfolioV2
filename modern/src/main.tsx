@@ -149,12 +149,14 @@ function App() {
           <div className="hero-buttons"><a href="#projects" className="button button-primary">View projects <Icon name="code" size={18} /></a><a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a></div>
           <div className="hero-footnote"><span><Icon name="pin" size={16} /> Scottsdale, Arizona</span><span className="footnote-divider" /><span>Currently at Northrop Grumman</span></div>
         </div>
-        <div className="portrait-composition">
-          <div className="portrait-outline" />
-          <div className="portrait-window"><img src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /><div className="portrait-caption"><span>Seattle, WA</span></div></div>
-          <div className="portrait-note"><Icon name="code" size={24} /><div><strong>Software Engineer II</strong><span>Northrop Grumman</span></div></div>
-          <div className="portrait-spark" aria-hidden="true">✳</div>
-        </div>
+        <figure className="portrait-card">
+          <div className="portrait-window"><img src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /></div>
+          <figcaption className="portrait-caption">
+            <strong className="portrait-role">Software Engineer II</strong>
+            <span className="portrait-employer">Northrop Grumman</span>
+            <div className="portrait-meta"><span className="portrait-accent" aria-hidden="true" /><span>Seattle, WA</span></div>
+          </figcaption>
+        </figure>
       </section>
 
       <div className="toolkit section-shell"><span className="eyebrow">Technical skills</span><div>{['Go', 'Python', 'Full-stack', 'Automation', 'CI/CD', 'Machine learning'].map((tool, index) => <span key={tool}>{index > 0 && <i aria-hidden="true">/</i>}{tool}</span>)}</div></div>
