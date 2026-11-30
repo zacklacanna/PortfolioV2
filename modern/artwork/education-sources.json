@@ -1,0 +1,35 @@
+{
+  "downloadedOn": "2026-11-29",
+  "assets": [
+    {
+      "file": "modern/src/assets/georgia-tech-campus.webp",
+      "title": "Tech Tower in Atlanta",
+      "author": "Tyler Lahti",
+      "source": "https://commons.wikimedia.org/wiki/File:Tech_Tower_in_Atlanta.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Tech_Tower_in_Atlanta.jpg/1280px-Tech_Tower_in_Atlanta.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Converted to WebP. Displayed with responsive CSS cropping. The image derivative retains CC BY-SA 2.0. Credit and license links appear on the card."
+    },
+    {
+      "file": "modern/src/assets/asu-campus.webp",
+      "title": "Old Main, Tempe campus",
+      "author": "Arizona State University",
+      "source": "https://tours.asu.edu/tempe/old-main",
+      "download": "https://tours.asu.edu/sites/g/files/litvpz4656/files/styles/image/public/tours/tempe-old-main-hero.jpg?itok=wRWdhvqv",
+      "changes": "Resized to 1600 pixels wide and converted to WebP. Displayed with responsive CSS cropping. Source credit appears on the card."
+    },
+    {
+      "file": "modern/src/assets/georgia-tech-logo.png",
+      "source": "https://brand.gatech.edu/brand-assets/logos",
+      "download": "https://brand.gatech.edu/sites/default/files/inline-images/GTLogo_RGB.png",
+      "changes": "Original PNG preserved with its colors, proportions, and clear space. Displayed on white."
+    },
+    {
+      "file": "modern/src/assets/asu-logo.png",
+      "source": "https://brandguide.asu.edu/elements-guidelines/logos/asu-logo",
+      "download": "https://brandguide.asu.edu/profiles/contrib/webspark/modules/asu_brand/dist/assets/img/arizona-state-university-logo-vertical.png",
+      "changes": "Original PNG preserved with its colors and proportions. Displayed on white with clear space."
+    }
+  ]
+}

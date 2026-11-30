@@ -168,10 +168,17 @@ function App() {
 
       <section id="education" className="education section-shell section-space" aria-labelledby="education-title">
         <div className="section-heading"><div><p className="eyebrow accent">Always learning</p><h2 id="education-title">Education.</h2></div><p>Building on a foundation in computer science.</p></div>
-        <div className="education-grid">{education.map(entry => <article key={entry.id} className="education-card" aria-labelledby={`education-${entry.id}`}>
-          <div className="education-card-top"><span className="school-initials" aria-hidden="true">{entry.initials}</span><span className={`education-status${entry.status === 'In progress' ? ' in-progress' : ''}`}>{entry.status}</span></div>
-          <h3 id={`education-${entry.id}`}>{entry.school}</h3>
-          <p className="education-degree">{entry.degree}</p>
+        <div className="education-grid">{education.map(entry => <article key={entry.id} className={`education-card education-${entry.id}`} aria-labelledby={`education-${entry.id}`}>
+          <div className="education-media">
+            <div className="education-photo"><img src={entry.image} alt={entry.imageAlt} loading="lazy" /></div>
+            <span className={`education-status${entry.status === 'In progress' ? ' in-progress' : ''}`}>{entry.status}</span>
+            <div className="school-logo"><img src={entry.logo} alt={`${entry.school} logo`} loading="lazy" /></div>
+          </div>
+          <div className="education-info">
+            <h3 id={`education-${entry.id}`}>{entry.school}</h3>
+            <p className="education-degree">{entry.degree}</p>
+            <p className="education-photo-credit"><a href={entry.photoSource} target="_blank" rel="noreferrer" title="Photo resized to WebP and cropped responsively">Photo: {entry.photoCredit}</a>{entry.photoLicense && <a href={entry.photoLicense.url} target="_blank" rel="noreferrer">{entry.photoLicense.label}</a>}</p>
+          </div>
         </article>)}</div>
       </section>
 

@@ -12,6 +12,10 @@ import rangeLogin from './assets/ras-login.webp';
 import circleDashboard from './assets/circle-dash.webp';
 import circleUi from './assets/circle-ui.webp';
 import circleVouch from './assets/circle-vouch.webp';
+import georgiaTechCampus from './assets/georgia-tech-campus.webp';
+import georgiaTechLogo from './assets/georgia-tech-logo.png';
+import asuCampus from './assets/asu-campus.webp';
+import asuLogo from './assets/asu-logo.png';
 export { portrait };
 export const resume = 'https://resume.zacklacanna.dev/';
 export const email = 'zacklacanna23@gmail.com';
@@ -21,14 +25,24 @@ export const linkedin = 'https://www.linkedin.com/in/zacklacanna';
 export const education = [
   {
     id: 'georgia-tech',
-    initials: 'GT',
+    image: georgiaTechCampus,
+    imageAlt: 'Tech Tower and the lawn on the Georgia Tech campus',
+    logo: georgiaTechLogo,
+    photoCredit: 'Tyler Lahti',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Tech_Tower_in_Atlanta.jpg',
+    photoLicense: { label: 'CC BY-SA 2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' },
     school: 'Georgia Institute of Technology',
     degree: 'M.S. in Computer Science',
     status: 'In progress',
   },
   {
     id: 'asu',
-    initials: 'ASU',
+    image: asuCampus,
+    imageAlt: 'Old Main and its fountain on the Arizona State University Tempe campus',
+    logo: asuLogo,
+    photoCredit: 'Arizona State University',
+    photoSource: 'https://tours.asu.edu/tempe/old-main',
+    photoLicense: null,
     school: 'Arizona State University',
     degree: 'B.S. in Computer Science',
     status: 'Completed',
