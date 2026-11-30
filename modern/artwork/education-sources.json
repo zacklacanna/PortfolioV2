@@ -9,7 +9,7 @@
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Tech_Tower_in_Atlanta.jpg/1280px-Tech_Tower_in_Atlanta.jpg",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "changes": "Converted to WebP. Displayed with responsive CSS cropping. The image derivative retains CC BY-SA 2.0. Credit and license links appear on the card."
+      "changes": "Converted to WebP. Displayed with responsive CSS cropping. The image derivative retains CC BY-SA 2.0. Credit and license links appear on /image-credits.html, linked from the site footer."
     },
     {
       "file": "modern/src/assets/asu-campus.webp",
@@ -17,7 +17,7 @@
       "author": "Arizona State University",
       "source": "https://tours.asu.edu/tempe/old-main",
       "download": "https://tours.asu.edu/sites/g/files/litvpz4656/files/styles/image/public/tours/tempe-old-main-hero.jpg?itok=wRWdhvqv",
-      "changes": "Resized to 1600 pixels wide and converted to WebP. Displayed with responsive CSS cropping. Source credit appears on the card."
+      "changes": "Resized to 1600 pixels wide and converted to WebP. Displayed with responsive CSS cropping. Source credit appears on /image-credits.html, linked from the site footer."
     },
     {
       "file": "modern/src/assets/georgia-tech-logo.png",

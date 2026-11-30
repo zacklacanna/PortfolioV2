@@ -177,7 +177,6 @@ function App() {
           <div className="education-info">
             <h3 id={`education-${entry.id}`}>{entry.school}</h3>
             <p className="education-degree">{entry.degree}</p>
-            <p className="education-photo-credit"><a href={entry.photoSource} target="_blank" rel="noreferrer" title="Photo resized to WebP and cropped responsively">Photo: {entry.photoCredit}</a>{entry.photoLicense && <a href={entry.photoLicense.url} target="_blank" rel="noreferrer">{entry.photoLicense.label}</a>}</p>
           </div>
         </article>)}</div>
       </section>
@@ -198,7 +197,7 @@ function App() {
         <div className="contact-links">{([{ name: 'GitHub', label: 'Code & side projects', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Let’s connect', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'The full background', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>
-    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zl<span>.</span></a><p>© {new Date().getFullYear()} Zack LaCanna</p><span>Built with care. And a little curiosity.</span><a href="#about">Back to top</a></footer>
+    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zl<span>.</span></a><p>© {new Date().getFullYear()} Zack LaCanna</p><span>Built with care. And a little curiosity.</span><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
     {selected && <DetailDialog entry={selected} onClose={() => setSelected(null)} />}
   </>;
 }
