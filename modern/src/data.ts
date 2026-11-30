@@ -18,6 +18,23 @@ export const email = 'zacklacanna23@gmail.com';
 export const github = 'https://github.com/zacklacanna';
 export const linkedin = 'https://www.linkedin.com/in/zacklacanna';
 
+export const education = [
+  {
+    id: 'georgia-tech',
+    initials: 'GT',
+    school: 'Georgia Institute of Technology',
+    degree: 'M.S. in Computer Science',
+    status: 'In progress',
+  },
+  {
+    id: 'asu',
+    initials: 'ASU',
+    school: 'Arizona State University',
+    degree: 'B.S. in Computer Science',
+    status: 'Completed',
+  },
+];
+
 export type Entry = {
   id: string;
   title: string;

@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { email, experiences, github, linkedin, portrait, projects, resume, type Entry } from './data';
+import { education, email, experiences, github, linkedin, portrait, projects, resume, type Entry } from './data';
 import './styles.css';
 
 type IconName = 'code' | 'github' | 'linkedin' | 'mail' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
@@ -77,6 +77,11 @@ function App() {
     try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage is optional. */ }
   }, [theme]);
   useEffect(() => {
+    // Honor shared section links after React has rendered their targets.
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section?.matches('main > section[id]')) section.scrollIntoView({ behavior: 'instant' });
+  }, []);
+  useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
     let frame = 0;
     const updateActiveSection = () => {
@@ -125,7 +130,7 @@ function App() {
     <header className="site-header">
       <a href="#about" className="wordmark" aria-label="Zack LaCanna home">zl<span>.</span></a>
       <nav id="main-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
-        {['about', 'experience', 'projects', 'contact'].map(section => <a key={section} href={`#${section}`} className={active === section ? 'active' : ''} aria-current={active === section ? 'location' : undefined} onClick={() => { setActive(section); setMenuOpen(false); }}>{{ about: 'About me', experience: 'Experience', projects: 'Projects', contact: 'Contact' }[section]}</a>)}
+        {['about', 'experience', 'education', 'projects', 'contact'].map(section => <a key={section} href={`#${section}`} className={active === section ? 'active' : ''} aria-current={active === section ? 'location' : undefined} onClick={() => { setActive(section); setMenuOpen(false); }}>{{ about: 'About me', experience: 'Experience', education: 'Education', projects: 'Projects', contact: 'Contact' }[section]}</a>)}
       </nav>
       <div className="header-actions">
         <button className="icon-button theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button>
@@ -159,6 +164,15 @@ function App() {
           <div className="experience-art"><img src={entry.image} alt="" loading="lazy" /><span className="card-category">{entry.category}</span><span className="expand-icon"><Icon name="plus" /></span></div>
           <div className="experience-info"><p className="card-date">{entry.date}{entry.date.endsWith('Present') && <span className="current-label">Current</span>}</p><h3>{entry.title}</h3><p className="role">{entry.subtitle}</p><div className="card-bottom"><span>{entry.tags.slice(0, 3).join(' · ')}</span><span className="detail-label">View details</span></div></div>
         </button>)}</div>
+      </section>
+
+      <section id="education" className="education section-shell section-space" aria-labelledby="education-title">
+        <div className="section-heading"><div><p className="eyebrow accent">Always learning</p><h2 id="education-title">Education.</h2></div><p>Building on a foundation in computer science.</p></div>
+        <div className="education-grid">{education.map(entry => <article key={entry.id} className="education-card" aria-labelledby={`education-${entry.id}`}>
+          <div className="education-card-top"><span className="school-initials" aria-hidden="true">{entry.initials}</span><span className={`education-status${entry.status === 'In progress' ? ' in-progress' : ''}`}>{entry.status}</span></div>
+          <h3 id={`education-${entry.id}`}>{entry.school}</h3>
+          <p className="education-degree">{entry.degree}</p>
+        </article>)}</div>
       </section>
 
       <section id="projects" className="projects section-shell section-space">
