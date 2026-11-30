@@ -37,7 +37,7 @@ export type Entry = {
 export const experiences: Entry[] = [
   {
     id: 'northrop', title: 'Northrop Grumman', subtitle: 'Software Engineer II',
-    category: 'Software & automation', date: 'Feb 2026 – Present', location: 'Chandler, AZ', image: northrop,
+    category: 'Software & automation', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
     summary: 'Dependable software. Better developer tools.',
     description: 'I work on dependable software, automation, and developer tooling at Northrop Grumman, with a focus on Go and Python. My technical toolkit includes PyTorch, Qdrant, Klocwork, and GitLab pipelines.',
     tags: ['Go', 'Python', 'PyTorch', 'Qdrant', 'Klocwork', 'GitLab Pipelines', 'CI/CD'],
@@ -45,7 +45,7 @@ export const experiences: Entry[] = [
   },
   {
     id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer',
-    category: 'Cloud & full-stack', date: 'Jan 2024 – Present', location: 'Scottsdale, AZ', image: range,
+    category: 'Cloud & full-stack', date: 'Jan 2024 to Present', location: 'Scottsdale, AZ', image: range,
     summary: 'Bringing cloud software and intelligent automation together.',
     description: 'I’ve led full-stack development for automated golf systems, building a Blazor app for global equipment tracking and remote control. I architected AWS REST and WebSocket APIs using Lambda, DynamoDB, Cognito, and CloudWatch, alongside SaaS services in C#, Java, and VB.NET. My machine learning work includes a TensorFlow/Keras sequence-to-sequence model for error-log analysis and an OCR application for golf-ball sorting that increased throughput fivefold.',
     tags: ['Blazor', 'Python', 'TensorFlow', 'OCR', 'AWS Lambda', 'DynamoDB', 'Cognito', 'CloudWatch', 'WebSockets', 'C#', 'Java', 'VB.NET'],
@@ -54,7 +54,7 @@ export const experiences: Entry[] = [
   },
   {
     id: 'circle', title: 'Circle.ooo', subtitle: 'Software Engineer',
-    category: 'Mobile development', date: 'May 2023 – Dec 2023', location: 'Tempe, AZ', image: circle,
+    category: 'Mobile development', date: 'May 2023 to Dec 2023', location: 'Tempe, AZ', image: circle,
     summary: 'Making it easier to connect, share, and exchange.',
     description: 'I led development of a key section of the Circle cross-platform mobile app. I built a phone-to-phone distance detection algorithm, streamlined profile sharing, and created sharing menus in Flutter and Dart for wireless data exchange. The work brought together NFC, Bluetooth Low Energy, accelerometer data, Android Nearby Connections, and iOS Multipeer Connectivity.',
     tags: ['Flutter', 'Dart', 'NFC', 'Bluetooth Low Energy', 'Android', 'iOS', 'Git'],
@@ -63,7 +63,7 @@ export const experiences: Entry[] = [
   },
   {
     id: 'infosys', title: 'Infosys', subtitle: 'Software Engineer',
-    category: 'Workflow automation', date: 'May 2023 – Aug 2023', location: 'Phoenix, AZ', image: infosys,
+    category: 'Workflow automation', date: 'May 2023 to Aug 2023', location: 'Phoenix, AZ', image: infosys,
     summary: 'Building thoughtful automation for employee onboarding.',
     description: 'I designed a Python application to automate employee onboarding, using Pandas and Polars for data handling, Beautiful Soup and Selectolax for web parsing, and MAPI for email integration. I built a Tkinter interface with argparse support and packaged it for macOS, Windows, and Linux with PyInstaller and py2app.',
     tags: ['Python', 'Pandas', 'Polars', 'Beautiful Soup', 'Selectolax', 'MAPI', 'Tkinter', 'PyInstaller', 'py2app'],
