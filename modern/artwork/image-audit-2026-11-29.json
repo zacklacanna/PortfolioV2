@@ -1,0 +1,41 @@
+{
+  "reviewedOn": "2026-11-29",
+  "scope": "Current React portfolio card artwork and project/experience galleries",
+  "findings": [
+    {
+      "asset": "pto-card.webp",
+      "issue": "Generated calendar contains repeated and out-of-order dates.",
+      "action": "Replaced with awayplan-card-v2.webp, a terminal-themed concept image with only the project title and abstract strokes. No calendar, dates, balances, or fabricated trip data."
+    },
+    {
+      "asset": "produce-card.webp",
+      "issue": "Generated image invents a ProduceNet v2.1 model name, a frame rate, and confidence scores.",
+      "action": "Replaced with produce-card-v2.webp, a produce/camera concept image with no text, numbers, model names, or performance claims."
+    },
+    {
+      "asset": "workwins-card.webp",
+      "review": "Project title is spelled correctly. Abstract journal tiles contain no readable entries, dates, statistics, or invented accomplishments. Artwork remains a concept, not a screenshot.",
+      "action": "Retained."
+    },
+    {
+      "assets": ["ng-card.webp", "ras-card.webp", "circle-card.webp", "infosys-card.webp"],
+      "review": "Company artwork contains logos without generated calendar data or performance claims.",
+      "action": "Retained."
+    },
+    {
+      "assets": ["ras-bays.webp", "ras-dashboard.webp", "ras-login.webp", "circle-dash.webp", "circle-ui.webp", "circle-vouch.webp"],
+      "review": "Existing screenshots inherited from the original portfolio. Historical values in screenshots were not recreated, edited, or treated as new verified performance claims.",
+      "action": "Retained."
+    },
+    {
+      "assets": ["georgia-tech-campus.webp", "asu-campus.webp", "georgia-tech-logo.png", "asu-logo.png"],
+      "review": "School photographs and original logos use documented external sources, not generated school branding or text. See education-sources.json.",
+      "action": "Retained."
+    }
+  ],
+  "generation": {
+    "tool": "Built-in image_gen",
+    "prompts": ["awayplan-card-v2.prompt.txt", "produce-card-v2.prompt.txt"],
+    "originals": ["awayplan-card-v2.png", "produce-card-v2.png"]
+  }
+}

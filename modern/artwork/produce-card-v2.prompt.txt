@@ -1,0 +1,10 @@
+Generated with the built-in image_gen tool on November 29, 2026.
+Concept artwork. No in-image dates or performance claims.
+
+Use case: product-mockup.
+Asset type: landscape 3:2 raster artwork for a Produce Identifier computer-vision project card in a developer portfolio.
+Primary request: Replace misleading generated model names and performance statistics with a beautiful conceptual visual of produce recognition.
+Scene: a vivid red apple as the central hero, a small bunch of naturally yellow bananas and an orange carrot nearby on a dark tactile tabletop. A discreet camera lens partly visible at the lower edge conveys computer vision. One subtle set of white camera focus corners frames the apple without touching the fruit.
+Style: photorealistic premium editorial product photography, realistic fruit textures and proportions, gentle water droplets, refined warm directional studio light, charcoal background with warm neutral tones and rich natural fruit color.
+Composition: landscape 3:2, fruit occupies the central 65 percent and survives wide responsive cropping. Apple and bananas clearly visible, uncluttered top-left area for the website category badge. Crisp readable silhouettes at thumbnail size.
+Constraints: This is concept artwork, not a fabricated screenshot. Absolutely no text, letters, numbers, labels, model names, model versions, confidence scores, percentages, frame rates, result tables, chart, logos, watermark, synthetic app interface, or tiny illegible glyphs. Do not imply measured model performance.

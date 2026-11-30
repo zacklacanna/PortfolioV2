@@ -1,0 +1,11 @@
+Generated with the built-in image_gen tool on November 29, 2026.
+Concept artwork. No in-image dates or performance claims.
+
+Use case: product-mockup.
+Asset type: landscape 3:2 raster artwork for the AwayPlan software project card in a developer portfolio.
+Primary request: Replace inaccurate calendar artwork with a polished, accurate conceptual illustration of a terminal-based PTO and travel planner.
+Scene: a graphite laptop on a charcoal desk, a small brushed-metal model airplane and a closed plain travel notebook beside it. The laptop screen is the clear focal point.
+Screen: one dark terminal window, the single exact title "AwayPlan", a few simple horizontal abstract interface strokes and a small cursor. This is an abstract concept, not a screenshot. No dates, numbers, calendar, chart, code, tables, balance, predictions, statistics, percentages, additional words, tickets, maps, passport markings, or fake data. Unlabelled keyboard.
+Style: photorealistic premium editorial product photography, tactile matte surfaces, realistic glass, restrained warm copper and soft white lighting, natural rich color. Match the cinematic quality of a polished developer portfolio.
+Composition: entire screen and title within the central 65 percent of the image so responsive cropping preserves them. Moderate three-quarter view with screen facing camera. Clear dark space in top-left for a website category badge. No website frame, watermark, or extra logos.
+Text (verbatim): "AwayPlan". No other readable characters anywhere.

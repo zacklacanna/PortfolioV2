@@ -54,6 +54,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       <p className="dialog-subtitle">{entry.subtitle}</p>
       <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>
       <p className="dialog-description">{entry.description}</p>
+      {entry.highlights && <ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
       {entry.gallery && <div className="gallery"><h3>Inside the work</h3>{entry.gallery.map((src, index) => <img key={src} src={src} alt={`${entry.title} application screenshot ${index + 1}`} loading="lazy" />)}</div>}

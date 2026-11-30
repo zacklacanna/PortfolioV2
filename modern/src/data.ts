@@ -3,8 +3,8 @@ import northrop from './assets/ng-card.webp';
 import range from './assets/ras-card.webp';
 import circle from './assets/circle-card.webp';
 import infosys from './assets/infosys-card.webp';
-import produce from './assets/produce-card.webp';
-import awayplan from './assets/pto-card.webp';
+import produce from './assets/produce-card-v2.webp';
+import awayplan from './assets/awayplan-card-v2.webp';
 import workwins from './assets/workwins-card.webp';
 import rangeBays from './assets/ras-bays.webp';
 import rangeDashboard from './assets/ras-dashboard.webp';
@@ -56,15 +56,24 @@ export type Entry = {
   tags: string[];
   links: { label: string; url: string }[];
   gallery?: string[];
+  highlights?: string[];
 };
 
 export const experiences: Entry[] = [
   {
     id: 'northrop', title: 'Northrop Grumman', subtitle: 'Software Engineer II',
-    category: 'Software & automation', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
-    summary: 'Dependable software. Better developer tools.',
-    description: 'I work on dependable software, automation, and developer tooling at Northrop Grumman, with a focus on Go and Python. My technical toolkit includes PyTorch, Qdrant, Klocwork, and GitLab pipelines.',
-    tags: ['Go', 'Python', 'PyTorch', 'Qdrant', 'Klocwork', 'GitLab Pipelines', 'CI/CD'],
+    category: 'Retrieval & automation', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
+    summary: 'Engineering search and infrastructure automation.',
+    description: 'I build document retrieval systems, Linux operations tools, and infrastructure automation, with ownership from architecture through deployment.',
+    highlights: [
+      'Led the team’s end-to-end retrieval framework, shaping architecture, coordinating implementation, mentoring an intern, and owning deployment.',
+      'Integrated Teamcenter and IBM DOORS REST APIs for nightly document ingestion, content vectorization, and semantic search with filtered retrieval in Qdrant.',
+      'Built a unified Linux operations tool with systemd job control, log collection, deployment workflows, health monitoring, and alerting.',
+      'Automated VM provisioning and environment configuration with Ansible infrastructure as code.',
+      'Deployed and maintained containerized services across isolated tenant environments, including authentication, authorization, service accounts, permissions, and tenant-specific configuration.',
+      'Automated containerized GitLab upgrades with validated upgrade paths, VM and application health checks, service verification, and post-upgrade migration validation.',
+    ],
+    tags: ['Qdrant', 'Ansible', 'Linux', 'Teamcenter', 'IBM DOORS', 'REST APIs', 'systemd', 'Docker', 'GitLab', 'Python', 'Go', 'CI/CD'],
     links: [{ label: 'Company website', url: 'https://www.northropgrumman.com' }],
   },
   {

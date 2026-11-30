@@ -171,6 +171,9 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 .dialog-subtitle { font-size: 1rem; color: var(--muted); line-height: 1.6; }
 .dialog-meta { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .8125rem; border-block: 1px solid var(--line); padding-block: 15px; margin-block: 24px; }
 .dialog-description { font-size: 1rem; line-height: 1.9; color: var(--muted); margin-bottom: 30px; }
+.dialog-highlights { padding-left: 22px; margin: 0 0 30px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.dialog-highlights li + li { margin-top: 14px; }
+.dialog-highlights li::marker { color: var(--accent); }
 .dialog-body h3 { font-size: .875rem; font-weight: 500; margin-bottom: 15px; }
 .dialog-body .tags > span { font-size: .8125rem; }
 .dialog-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
