@@ -10,8 +10,9 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace ZackV2.Services;
 
-public record VisitInput(string? Session, string? Kind, string? Target, string? Referrer, string? Source, string? Timezone, string? Device);
-public record VisitEvent(DateTimeOffset Time, string Visit, string Kind, string Target, string Referrer, string Source, string Timezone, string Device);
+public record VisitInput(string? Session, string? Kind, string? Target, string? Referrer, string? Source, string? Timezone, string? Device, string? Browser = null, string? Os = null, string? Language = null, string? Medium = null, string? Campaign = null, string? Content = null, int Seconds = 0, int Scroll = 0);
+public record VisitEvent(DateTimeOffset Time, string Visit, string Kind, string Target, string Referrer, string Source, string Timezone, string Device, string Browser = "Unknown", string Os = "Unknown", string Language = "Unknown", string Medium = "", string Campaign = "", string Content = "", int Seconds = 0, int Scroll = 0, bool IsTest = false);
+public record TestMode(bool Enabled);
 public record AdminLogin(string? Username, string? Password);
 
 public sealed class PortfolioAnalytics
@@ -32,14 +33,17 @@ public sealed class PortfolioAnalytics
     public static string DataDirectory(IConfiguration configuration, IWebHostEnvironment environment) =>
         configuration["Analytics:DataPath"] ?? (Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME") is not null
             ? "/home/data/portfolio-analytics" : Path.Combine(environment.ContentRootPath, ".local-data", "analytics"));
-    public async Task Record(VisitInput input)
+    public async Task Record(VisitInput input, bool isTest = false)
     {
-        if (!Guid.TryParse(input.Session, out _) || input.Kind is not ("page" or "section" or "detail" or "link")) return;
+        if (!Guid.TryParse(input.Session, out _) || input.Kind is not ("page" or "section" or "detail" or "link" or "engagement" or "scroll")) return;
         var now = DateTimeOffset.UtcNow;
         var visit = Convert.ToHexString(HMACSHA256.HashData(key, Encoding.UTF8.GetBytes(now.ToString("yyyy-MM-dd") + input.Session)))[..16];
         string Clean(string? value, int max = 100) => new((value ?? "").Where(c => char.IsAsciiLetterOrDigit(c) || " /._:+-#@".Contains(c)).Take(max).ToArray());
         var referrer = Uri.TryCreate(input.Referrer, UriKind.Absolute, out var uri) && uri.Scheme is "https" or "http" ? uri.Host : "Direct / unknown";
-        var item = new VisitEvent(now, visit, input.Kind, Clean(input.Target), referrer, Clean(input.Source, 60), Clean(input.Timezone, 60), input.Device is "Mobile" or "Tablet" ? input.Device : "Desktop");
+        var item = new VisitEvent(now, visit, input.Kind, Clean(input.Target), referrer, Clean(input.Source, 60), Clean(input.Timezone, 60), input.Device is "Mobile" or "Tablet" ? input.Device : "Desktop",
+            Clean(input.Browser ?? "Unknown", 24), Clean(input.Os ?? "Unknown", 24), Clean(input.Language ?? "Unknown", 24),
+            Clean(input.Medium, 60), Clean(input.Campaign, 60), Clean(input.Content, 60),
+            input.Kind == "engagement" ? Math.Clamp(input.Seconds, 0, 30) : 0, Math.Clamp(input.Scroll / 25 * 25, 0, 100), isTest);
         await gate.WaitAsync();
         try
         {
@@ -53,7 +57,7 @@ public sealed class PortfolioAnalytics
         catch (IOException ex) { logger.LogWarning(ex, "Analytics write failed"); }
         finally { gate.Release(); }
     }
-    public async Task<object> Summary(int days)
+    public async Task<object> Summary(int days, bool test = false)
     {
         days = days is 7 or 30 or 90 ? days : 30;
         var since = DateTimeOffset.UtcNow.Date.AddDays(1 - days);
@@ -72,19 +76,41 @@ public sealed class PortfolioAnalytics
             }
         }
         finally { gate.Release(); }
-        object Groups(IEnumerable<VisitEvent> source, Func<VisitEvent, string> field) => source.GroupBy(field).Select(g => new { label = g.Key, count = g.Count() }).OrderByDescending(g => g.count).Take(20).ToArray();
+        var lastReceived = events.Count > 0 ? (DateTimeOffset?)events.Max(e => e.Time) : null;
+        events = events.Where(e => e.IsTest == test).OrderBy(e => e.Time).ToList();
+        object Groups(IEnumerable<VisitEvent> source, Func<VisitEvent, string> field) => source.GroupBy(field).Select(g => new { label = string.IsNullOrEmpty(g.Key) ? "Unknown" : g.Key, count = g.Count() }).OrderByDescending(g => g.count).Take(20).ToArray();
         var pages = events.Where(e => e.Kind == "page").ToArray();
         var visits = pages.DistinctBy(e => e.Visit).ToArray();
+        var journeys = events.GroupBy(e => e.Visit).Where(g => g.Any(e => e.Kind == "page")).ToArray();
+        var resumeVisits = journeys.Count(g => g.Any(e => e.Kind == "link" && e.Target == "resume"));
+        var contactVisits = journeys.Count(g => g.Any(e => e.Kind == "link" && e.Target is "email" or "email-copy" or "linkedin"));
         return new {
-            days, generatedAt = DateTimeOffset.UtcNow, visits = visits.Length, pageViews = pages.Length,
+            days, test, generatedAt = DateTimeOffset.UtcNow, lastReceived,
+            collectionLimited = new FileInfo(Path.Combine(directory, DateTimeOffset.UtcNow.ToString("yyyy-MM-dd") + ".jsonl")) is var todayFile && todayFile.Exists && todayFile.Length >= 1_000_000,
+            visits = visits.Length, pageViews = pages.Length,
             detailOpens = events.Count(e => e.Kind == "detail"), linkClicks = events.Count(e => e.Kind == "link"),
+            averageVisibleSeconds = journeys.Length == 0 ? 0 : (int)journeys.Average(g => g.Sum(e => e.Seconds)),
+            resumeVisits, contactVisits,
+            resumeRate = visits.Length == 0 ? 0 : Math.Round(100.0 * resumeVisits / visits.Length, 1),
             daily = Enumerable.Range(0, days).Select(n => { var day = since.AddDays(n).ToString("yyyy-MM-dd"); return new { label = day, count = pages.Where(e => e.Time.ToString("yyyy-MM-dd") == day).DistinctBy(e => e.Visit).Count() }; }),
             sources = Groups(visits, e => string.IsNullOrEmpty(e.Source) ? e.Referrer : e.Source),
+            mediums = Groups(visits, e => e.Medium), campaigns = Groups(visits, e => e.Campaign),
             sections = Groups(events.Where(e => e.Kind == "section"), e => e.Target),
             details = Groups(events.Where(e => e.Kind == "detail"), e => e.Target),
             links = Groups(events.Where(e => e.Kind == "link"), e => e.Target),
             devices = Groups(visits, e => e.Device), timezones = Groups(visits, e => e.Timezone),
-            recent = events.OrderByDescending(e => e.Time).Take(40)
+            browsers = Groups(visits, e => e.Browser), operatingSystems = Groups(visits, e => e.Os), languages = Groups(visits, e => e.Language),
+            engagement = events.Where(e => e.Kind == "engagement").GroupBy(e => e.Target).Select(g => new { label = g.Key, seconds = g.Sum(e => e.Seconds) }).OrderByDescending(g => g.seconds),
+            scrollDepth = new[] { 25, 50, 75, 100 }.Select(depth => new { label = depth + "%", count = journeys.Count(g => g.Max(e => e.Scroll) >= depth) }),
+            journeys = journeys.OrderByDescending(g => g.Max(e => e.Time)).Take(100).Select(g => {
+                var first = g.First(e => e.Kind == "page");
+                return new { id = g.Key, firstSeen = g.Min(e => e.Time), lastSeen = g.Max(e => e.Time), source = string.IsNullOrEmpty(first.Source) ? first.Referrer : first.Source,
+                    first.Medium, first.Campaign, first.Content, first.Referrer, first.Device, first.Browser, first.Os, first.Language, first.Timezone, first.IsTest,
+                    visibleSeconds = g.Sum(e => e.Seconds), maxScroll = g.Max(e => e.Scroll),
+                    entry = first.Target, lastViewed = g.Last(e => e.Kind is "page" or "section" or "detail").Target,
+                    activity = g.Where(e => e.Kind is not ("engagement" or "scroll")).Take(100).Select(e => new { e.Time, e.Kind, e.Target }) };
+            }),
+            recent = events.Where(e => e.Kind is not ("engagement" or "scroll")).OrderByDescending(e => e.Time).Take(40)
         };
     }
 }
@@ -151,17 +177,26 @@ public static class PortfolioAnalyticsEndpoints
         }).RequireRateLimiting("admin-login");
         admin.MapPost("/logout", async (HttpContext context) => {
             if (!SameOrigin(context)) return Results.StatusCode(403);
-            await context.SignOutAsync(Scheme); return Results.Ok();
+            await context.SignOutAsync(Scheme); context.Response.Cookies.Delete("portfolio_analytics_test"); return Results.Ok();
         }).RequireAuthorization(Scheme);
-        admin.MapGet("/api/summary", async (int? days, PortfolioAnalytics analytics) => Results.Json(await analytics.Summary(days ?? 30))).RequireAuthorization(Scheme);
+        admin.MapGet("/api/test-mode", (HttpContext context) => Results.Json(new { enabled = context.Request.Cookies["portfolio_analytics_test"] == "1" })).RequireAuthorization(Scheme);
+        admin.MapPost("/api/test-mode", async (HttpContext context) => {
+            if (!SameOrigin(context) || !context.Request.HasJsonContentType()) return Results.StatusCode(403);
+            if (context.Request.ContentLength is null or > 100) return Results.StatusCode(413);
+            var mode = await context.Request.ReadFromJsonAsync<TestMode>();
+            if (mode?.Enabled == true) context.Response.Cookies.Append("portfolio_analytics_test", "1", new CookieOptions { HttpOnly = true, Secure = !app.Environment.IsDevelopment(), SameSite = SameSiteMode.Strict, Path = "/", MaxAge = TimeSpan.FromHours(8) });
+            else context.Response.Cookies.Delete("portfolio_analytics_test");
+            return Results.Ok();
+        }).RequireAuthorization(Scheme);
+        admin.MapGet("/api/summary", async (int? days, bool? test, PortfolioAnalytics analytics) => Results.Json(await analytics.Summary(days ?? 30, test ?? false))).RequireAuthorization(Scheme);
         app.MapPost("/api/telemetry", async (HttpContext context, PortfolioAnalytics analytics) => {
             if (!SameOrigin(context) || !context.Request.HasJsonContentType()) return Results.StatusCode(403);
             if (context.Request.ContentLength is null or > 2048) return Results.StatusCode(413);
             if (context.Request.Headers["DNT"] == "1" || context.Request.Headers["Sec-GPC"] == "1") return Results.NoContent();
             var auth = await context.AuthenticateAsync(Scheme);
-            if (auth.Succeeded) return Results.NoContent();
+            if (auth.Succeeded && context.Request.Cookies["portfolio_analytics_test"] != "1") return Results.NoContent();
             var input = await context.Request.ReadFromJsonAsync<VisitInput>();
-            if (input is not null) await analytics.Record(input);
+            if (input is not null) await analytics.Record(input, auth.Succeeded);
             return Results.NoContent();
         }).RequireRateLimiting("analytics");
     }

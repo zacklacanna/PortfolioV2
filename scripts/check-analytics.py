@@ -50,6 +50,34 @@ with tempfile.TemporaryDirectory(prefix='portfolio-analytics-') as data:
         status,body,headers=request('/admin/api/summary?days=7',authenticated=True)
         d=json.loads(body); assert status==200 and d['visits']==1 and d['pageViews']==1 and d['detailOpens']==1 and d['linkClicks']==1,d
         assert headers['Cache-Control']=='no-store'
+        # New measurements, campaign attribution, and test traffic isolation.
+        rich=dict(event,session=str(uuid.uuid4()),browser='Firefox',os='Linux',language='en',medium='social',campaign='portfolio-launch',content='profile-link')
+        request('/api/telemetry',rich)
+        request('/api/telemetry',dict(rich,kind='engagement',target='projects',seconds=15))
+        request('/api/telemetry',dict(rich,kind='engagement',target='detail:workwins',seconds=500)) # clamps to 30
+        request('/api/telemetry',dict(rich,kind='scroll',target='portfolio',scroll=100))
+        request('/api/telemetry',dict(rich,kind='link',target='resume'))
+        rich_summary=json.loads(request('/admin/api/summary',authenticated=True)[1])
+        assert rich_summary['visits']==2 and rich_summary['resumeVisits']==2 and rich_summary['resumeRate']==100
+        journey=next(j for j in rich_summary['journeys'] if j['campaign']=='portfolio-launch')
+        assert journey['browser']=='Firefox' and journey['os']=='Linux' and journey['visibleSeconds']==45 and journey['maxScroll']==100
+        assert rich_summary['scrollDepth'][-1]['count']==1
+        assert request('/admin/api/test-mode')[0]==401
+        assert request('/admin/api/test-mode',{'enabled':True},True,origin='https://untrusted.example')[0]==403
+        assert request('/admin/api/test-mode',{'enabled':True},True)[0]==200
+        assert json.loads(request('/admin/api/test-mode',authenticated=True)[1])['enabled']
+        request('/api/telemetry',dict(rich,session=str(uuid.uuid4())),True)
+        assert json.loads(request('/admin/api/summary',authenticated=True)[1])['visits']==2
+        test_summary=json.loads(request('/admin/api/summary?test=true',authenticated=True)[1])
+        assert test_summary['visits']==1 and test_summary['journeys'][0]['isTest']
+        assert request('/admin/api/test-mode',{'enabled':False},True)[0]==200
+        # Emulate an old JSONL record without the newly added fields.
+        old_record=json.loads(next(pathlib.Path(data).glob('*.jsonl')).read_text().splitlines()[0])
+        for field in ['Browser','Os','Language','Medium','Campaign','Content','Seconds','Scroll','IsTest']: old_record.pop(field,None)
+        old_record['Visit']='legacy-check'
+        with next(pathlib.Path(data).glob('*.jsonl')).open('a') as f:f.write(json.dumps(old_record)+'\n')
+        assert any(j['id']=='legacy-check' and j['browser']=='Unknown' for j in json.loads(request('/admin/api/summary',authenticated=True)[1])['journeys'])
+
         content=''.join(f.read_text() for f in pathlib.Path(data).glob('*.jsonl'))
         assert event['session'] not in content and 'token=secret' not in content and '127.0.0.1' not in content
         assert 'www.linkedin.com' in content
@@ -57,7 +85,7 @@ with tempfile.TemporaryDirectory(prefix='portfolio-analytics-') as data:
         request('/api/telemetry',dict(event,kind='section',target='experience'));assert not old.exists()
         p.terminate();p.wait(timeout=10);p=start()
         assert request('/admin/api/summary',authenticated=True)[0]==200 # persistent encryption keys
-        assert json.loads(request('/admin/api/summary',authenticated=True)[1])['visits']==1
+        assert json.loads(request('/admin/api/summary',authenticated=True)[1])['visits']==3
         assert request('/admin/logout',{},True)[0]==200
         assert request('/admin/api/summary',authenticated=True)[0]==401
         login()

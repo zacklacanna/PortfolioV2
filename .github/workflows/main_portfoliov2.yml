@@ -36,6 +36,9 @@ jobs:
           npm ci
           npm run stage
 
+      - name: Check analytics client behavior
+        run: node scripts/check-analytics-client.mjs
+
       - name: Build with dotnet
         run: dotnet build ZackV2.csproj --configuration Release
 

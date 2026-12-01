@@ -42,7 +42,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       previousFocus?.focus();
     };
   }, []);
-  return <dialog ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onCancel={onClose} onClick={event => {
+  return <dialog data-entry-id={entry.id} ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onCancel={onClose} onClick={event => {
     if (event.target === dialog.current) {
       const bounds = dialog.current.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
@@ -123,7 +123,7 @@ function App() {
     return () => window.clearTimeout(timeout);
   }, [copied]);
   const copyEmail = async () => {
-    try { await navigator.clipboard.writeText(email); setCopied(true); setCopyError(false); }
+    try { await navigator.clipboard.writeText(email); track('link', 'email-copy'); setCopied(true); setCopyError(false); }
     catch { setCopyError(true); }
   };
   const shownProjects = projects.filter(project => filter === 'All projects' || project.category === filter);
