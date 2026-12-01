@@ -323,3 +323,6 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .contact-email { flex-wrap: wrap; }
   .contact-email > a { font-size: .9375rem; overflow-wrap: anywhere; }
 }
+
+.experience-card .engineering-focus { line-height: 1.6; }
+@media (max-width: 600px) { .card-bottom > .engineering-focus:first-child { display: block; flex-basis: 100%; font-size: .875rem; } }

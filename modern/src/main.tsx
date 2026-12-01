@@ -56,6 +56,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>
       <p className="dialog-description">{entry.description}</p>
       {entry.highlights && <ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>}
+      {entry.focusAreas && <><h3>Engineering focus</h3><Tags tags={entry.focusAreas} /></>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
       {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map((src, index) => <img key={src} src={src} alt={`${entry.title} application screenshot ${index + 1}`} loading="lazy" />)}</div>}
@@ -168,7 +169,7 @@ function App() {
         <div className="section-heading"><h2>Experience</h2><p>Software development, automation, and cloud systems.</p></div>
         <div className="experience-grid">{experiences.map(entry => <button key={entry.id} className={`experience-card experience-${entry.id}`} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} experience`}>
           <div className="experience-art"><img src={entry.image} alt="" loading="lazy" /><span className="card-category">{entry.category}</span><span className="expand-icon"><Icon name="plus" /></span></div>
-          <div className="experience-info"><p className="card-date">{entry.date}{entry.date.endsWith('Present') && <span className="current-label">Current</span>}</p><h3>{entry.title}</h3><p className="role">{entry.subtitle}</p><div className="card-bottom"><span>{entry.tags.slice(0, 3).join(' · ')}</span><span className="detail-label">View details</span></div></div>
+          <div className="experience-info"><p className="card-date">{entry.date}{entry.date.endsWith('Present') && <span className="current-label">Current</span>}</p><h3>{entry.title}</h3><p className="role">{entry.subtitle}</p><div className="card-bottom"><span className={entry.focusAreas ? 'engineering-focus' : undefined}>{(entry.focusAreas ?? entry.tags).slice(0, 3).join(' · ')}</span><span className="detail-label">View details</span></div></div>
         </button>)}</div>
       </section>
 
