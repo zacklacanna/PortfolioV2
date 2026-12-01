@@ -1,0 +1,112 @@
+% Zack LaCanna resume
+% Edit the content below, then run:
+%   tectonic Zachary_LaCanna_Resume.tex
+% Keep the compiled PDF to one page. If new content spills over, first trim
+% older bullets; adjust the layout settings only if needed.
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[margin=0.68in,top=0.55in,bottom=0.53in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{bodygray}{HTML}{555555}
+\definecolor{heading}{HTML}{303030}
+\color{bodygray}
+
+% Reusable formatting. Most updates only need changes in the content below.
+\newlength{\sectiontitlewidth}
+\newcommand{\ressection}[1]{%
+  \vspace{1.05em}%
+  \settowidth{\sectiontitlewidth}{{\fontsize{15}{17}\selectfont\bfseries #1}}%
+  {\color{heading}\fontsize{15}{17}\selectfont\bfseries #1}%
+  \hspace{0.45em}{\color{heading}\rule[0.45ex]{\dimexpr\linewidth-\sectiontitlewidth-0.45em\relax}{0.4pt}}\par
+  \vspace{0.5em}%
+}
+\newcommand{\job}[4]{%
+  {\bfseries\color{heading}#1}\hfill{\itshape #2}\par
+  {\small\scshape #3}\hfill{\small\itshape #4}\par
+  \vspace{0.15em}%
+}
+\newcommand{\project}[2]{%
+  {\small\scshape #1}\hfill{\small\itshape #2}\par
+  \vspace{0.15em}%
+}
+\newenvironment{resumeitems}{%
+  \begin{itemize}[leftmargin=1.05em,label=\textbullet,itemsep=0pt,topsep=0pt,parsep=0pt,partopsep=0pt]\raggedright
+}{\end{itemize}}
+\newcommand{\skill}[2]{{\color{heading}\textbf{#1}} & #2\\}
+
+\begin{document}
+\begin{center}
+  {\color{heading}\fontsize{30}{33}\selectfont\bfseries Zack LaCanna}\par
+  \vspace{0.25em}
+  {\small\href{https://www.zacklacanna.dev}{www.zacklacanna.dev}
+  \quad\textbar\quad
+  \href{https://www.linkedin.com/in/zacklacanna/}{linkedin.com/in/zacklacanna}}
+\end{center}
+\vspace{-0.5em}
+
+\ressection{Work Experience}
+
+\job{Northrop Grumman}{Chandler, AZ}{Software Engineer II}{Feb. 2026 to Present}
+\begin{resumeitems}
+  \item Led design and development of the team's end-to-end retrieval framework, driving architecture, coordinating implementation, mentoring an intern, and owning deployment.
+  \item Developing an end-to-end software development lifecycle (SDLC) workflow that uses the retrieval framework to apply department software standards across code mapping, code generation, unit and end-to-end testing, static analysis, and department code reviews.
+  \item Built a backend integration framework for Teamcenter and IBM DOORS REST APIs to ingest engineering documents nightly, transform and vectorize content, and load embeddings and metadata into Qdrant for semantic search and filtered retrieval.
+  \item Built a unified operations tool for Linux services with systemd job control, log collection, deployment workflows, health monitoring, and alerting.
+  \item Automated infrastructure provisioning and configuration with Ansible IaC for repeatable VM deployment and environment setup across secured environments.
+  \item Deployed and maintained containerized services across isolated tenant environments, managing authentication, authorization, service accounts, permissions, and tenant-specific configuration.
+  \item Automated upgrades for containerized GitLab services with validated upgrade paths, live VM and application health checks, service verification, and post-upgrade migration validation.
+\end{resumeitems}
+
+\vspace{0.65em}
+\job{Range Automation Systems}{Scottsdale, AZ}{Full-Stack Engineer I}{Jan. 2024 to Feb. 2026}
+\begin{resumeitems}
+  \item Built and launched a Blazor web app for real-time monitoring and remote control of driving-range machines across 50+ venues.
+  \item Created a Python OCR application to automatically sort golf balls by color and brand in real time, increasing sorting throughput by 500\% and significantly reducing operator time spent on manual sorting.
+  \item Designed and managed AWS API Gateway, REST endpoints, and Lambda-based data pipelines for client-specific telemetry and control flows, standardizing integrations across 50+ venues.
+  \item Implemented and maintained C\# and VB.NET backend services that orchestrate operations for 40+ machines per venue (start/stop, error handling, usage tracking), improving system reliability and supporting a 50\% increase in active machines without additional backend infrastructure.
+  \item Architected and deployed WebSocket APIs backed by Lambda and DynamoDB connection state, secured with Cognito, replacing polling with event-driven updates for real-time status.
+\end{resumeitems}
+
+\vspace{0.65em}
+\job{Circle.ooo}{Tempe, AZ}{Software Engineer}{May 2023 to Dec. 2023}
+\begin{resumeitems}
+  \item Led the development of a section of the Circle app, a cross-platform mobile app that utilizes a variety of technologies to allow users to wirelessly exchange information by tapping their phones together.
+  \item Developed an algorithm to determine the distance between two phones.
+  \item Improved the profile sharing feature of the Circle app by creating a new streamlined process.
+\end{resumeitems}
+
+\ressection{Projects}
+\project{Produce Identifier and Ripeness Classification App}{Sept. 2025 to Present}
+\begin{resumeitems}
+  \item Trained a custom PyTorch/TensorFlow model on self-collected and Kaggle images (300,000 images, 40 fruit types, 3 ripeness levels) to classify both fruit type and ripeness.
+  \item Built OpenCV preprocessing (resize, color normalization, noise reduction) and achieved 93\% top-1 accuracy on a held-out test set, outperforming a baseline transfer-learning model by 12\%.
+  \item Integrated the model into an iOS app using SwiftUI + Core ML for on-device inference, enabling real-time classification from camera or gallery with sub-second (25 ms) prediction latency.
+\end{resumeitems}
+
+\ressection{Education}
+{\bfseries\color{heading}Georgia Institute of Technology}\par
+{\small\scshape M.S. in Computer Science (in progress)}\par
+\vspace{0.55em}
+{\bfseries\color{heading}Arizona State University}\hfill{\small\scshape B.S. in Computer Science}\par
+
+\ressection{Technical Skills}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{0.7em}}>{\raggedright\arraybackslash}X@{}}
+  \skill{Languages}{C\#, Go, Python, Java, C++, JavaScript, SQL, C, HTML/CSS, MATLAB}
+  \skill{Back-End \& Cloud}{ASP.NET, Blazor, Node.js, AWS (Lambda, API Gateway, DynamoDB, Cognito, CloudWatch)}
+  \skill{Data \& ML}{Qdrant, TensorFlow, PyTorch, OpenCV, Tesseract, pandas, NumPy}
+  \skill{Infrastructure}{Linux, Ansible, Docker, GitLab}
+  \skill{Tools}{Git, Teamcenter, IBM DOORS, Visual Studio, VS Code, Android Studio, Xcode}
+\end{tabularx}
+
+\end{document}
