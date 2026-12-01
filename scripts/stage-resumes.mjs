@@ -19,6 +19,14 @@ const output = join(root, 'wwwroot', 'resumes');
 await rm(output, { recursive: true, force: true });
 await mkdir(join(output, 'versions'), { recursive: true });
 await cp(join(source, 'site'), output, { recursive: true });
+// Version the viewer assets with their content so new HTML cannot load an old UI script.
+let viewerHtml = await readFile(join(output, 'index.html'), 'utf8');
+for (const name of ['resume.css', 'resume.js']) {
+  const digest = createHash('sha256').update(await readFile(join(output, name))).digest('hex').slice(0, 12);
+  viewerHtml = viewerHtml.replaceAll(`/resumes/${name}`, `/resumes/${name}?v=${digest}`);
+}
+await writeFile(join(output, 'index.html'), viewerHtml);
+
 await mkdir(join(output, 'previews'), { recursive: true });
 for (const version of catalog.versions) {
   for (let page = 1; page <= version.pages; page++) await copyFile(join(source, 'previews', `${version.id}-${page}.png`), join(output, 'previews', `${version.id}-${page}.png`));

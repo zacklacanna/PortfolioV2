@@ -39,6 +39,9 @@ jobs:
       - name: Check analytics client behavior
         run: node scripts/check-analytics-client.mjs
 
+      - name: Check resume viewer behavior
+        run: node scripts/check-resume-viewer.mjs
+
       - name: Build with dotnet
         run: dotnet build ZackV2.csproj --configuration Release
 

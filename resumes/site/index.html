@@ -3,22 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zack LaCanna's resume. View the latest PDF, download a copy, or browse previous versions.">
+  <meta name="description" content="Zack LaCanna's resume. Preview, open, or download the latest resume and browse archived versions.">
+  <meta name="theme-color" content="#141414">
   <title>Zack LaCanna · Resume</title>
   <link rel="stylesheet" href="/resumes/resume.css">
   <script src="/resumes/resume.js" defer></script>
 </head>
 <body>
-  <div class="shell">
-    <header><a class="brand" href="https://www.zacklacanna.dev/" aria-label="Zack LaCanna portfolio">zl<span>.</span></a><a class="portfolio" href="https://www.zacklacanna.dev/">Visit portfolio</a></header>
-    <main>
-      <div class="intro"><div><h1>Resume</h1><p class="description">Experience in software development, automation, and machine learning.</p></div><div class="actions"><a id="open-pdf" class="button secondary" href="/resumes/latest.pdf" target="_blank" rel="noopener">Open PDF</a><a id="download-pdf" class="button primary" href="/resumes/latest.pdf" download="Zack_LaCanna_Resume.pdf">Download PDF</a></div></div>
-      <div class="resume-layout">
-        <section class="document" aria-label="Resume preview"><div class="document-bar"><span id="preview-label">Latest resume</span><span>PDF preview</span></div><div id="resume-preview" class="pages"></div><p class="preview-help">For selectable text and a closer look, <a id="fallback-pdf" href="/resumes/latest.pdf" target="_blank" rel="noopener">open the PDF in a new tab</a>.</p><noscript><p class="preview-help"><a href="/resumes/latest.pdf">View the latest resume PDF</a>.</p></noscript></section>
-        <aside><h2>Resume versions</h2><p class="history-description">Choose a version to preview or download.</p><div id="versions" class="versions" aria-label="Available resume versions"></div><p id="status" class="status" role="status">Loading versions...</p><p class="latest-note">This page always opens the latest resume. Each version keeps its own permanent PDF link.</p><a id="latest-link" class="text-link" href="/resumes/latest.pdf">Latest PDF link</a></aside>
-      </div>
-    </main>
-    <footer><span>Zack LaCanna</span><a href="https://www.zacklacanna.dev/">Portfolio</a></footer>
-  </div>
+  <a class="skip-link" href="#resume-preview">Skip to resume</a>
+  <header class="site-header">
+    <div class="identity"><a class="brand" href="https://www.zacklacanna.dev/" aria-label="Zack LaCanna website">zl<span>.</span></a><div class="page-title"><h1>Resume</h1><span>Zack LaCanna</span></div></div>
+    <div class="header-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><a class="website-link" href="https://www.zacklacanna.dev/">Back to website <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Resume controls">
+      <div class="version-control"><label for="version-select">Resume versions</label><div class="version-row"><select id="version-select" disabled><option>Loading versions...</option></select><span id="version-badge" class="badge">Latest</span></div></div>
+      <div class="view-controls" role="group" aria-label="Preview size"><button id="fit-page" type="button" aria-pressed="true">Fit page</button><button id="fit-width" type="button" aria-pressed="false">Fit width</button></div>
+      <div class="actions"><a id="open-pdf" class="button secondary" href="/resumes/latest.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a><a id="download-pdf" class="button primary" href="/resumes/latest.pdf" download="Zack_LaCanna_Resume.pdf">Download <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg></a></div>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Loading resume...</p>
+    <section id="document-area" class="document-area" aria-label="Resume preview">
+      <div id="resume-preview" class="pages" tabindex="-1"></div>
+      <noscript><p class="preview-help"><a href="/resumes/latest.pdf">Open the latest resume PDF</a> to view or download it.</p></noscript>
+    </section>
+    <footer class="document-footer"><div><span id="page-count"></span><span id="preview-label">Latest resume</span></div><p>For selectable text, <a id="fallback-pdf" href="/resumes/latest.pdf" target="_blank" rel="noopener">open the PDF</a>.</p><a id="latest-link" href="/resumes/latest.pdf">Latest PDF link</a></footer>
+  </main>
 </body>
 </html>
