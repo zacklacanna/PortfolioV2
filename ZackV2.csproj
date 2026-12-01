@@ -15,7 +15,9 @@
 
     <!-- The frontend has its own lockfile and is built before publish (see README). -->
     <ItemGroup>
-      <Content Remove="modern/**;resumes/**" />
+      <Content Remove="modern/**;resumes/**;.local-data/**" />
+      <None Remove=".local-data/**" />
+      <Content Include="Admin/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
       <None Remove="modern/node_modules/**;modern/dist/**" />
     </ItemGroup>
 

@@ -34,25 +34,11 @@ builder.Services.AddSession(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient();
 
+builder.AddPortfolioAnalytics();
+
 var app = builder.Build();
 app.UseCookiePolicy();
 app.UseSession();
-app.Use(async delegate (HttpContext context, Func<Task> Next)
-{
-    if (!context.Request.Cookies.ContainsKey("user_uid"))
-    {
-        var uid = Guid.NewGuid().ToString();
-        var cookieOptions = new CookieOptions
-        {
-            HttpOnly = true,
-            Secure = true,
-            Expires = DateTime.UtcNow.AddYears(1)
-        };
-        context.Response.Cookies.Append("user_uid", uid, cookieOptions);
-    }
-
-    await Next(); //continue on with the request
-});
 
 if (!app.Environment.IsDevelopment())
 {
@@ -61,13 +47,14 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 app.UseRouting();
+app.UseRateLimiter();
 app.UseResponseCompression();
 
 // Serve the WASM framework files from wwwroot/_framework
 app.MapRazorPages();
 app.UseHttpsRedirection();
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.UseWebSockets();
 app.UseStaticFiles();
@@ -93,5 +80,6 @@ app.MapFallbackToFile("/{*path:nonfile}", "v3/index.html")
     .RequireHost(modernHosts);
 
 app.MapResumeSite();
+app.MapPortfolioAnalytics();
 
 app.Run();

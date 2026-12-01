@@ -39,6 +39,9 @@ jobs:
       - name: Build with dotnet
         run: dotnet build ZackV2.csproj --configuration Release
 
+      - name: Check admin authentication and analytics
+        run: python3 scripts/check-analytics.py --configuration Release
+
       - name: dotnet publish
         run: dotnet publish ZackV2.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
 

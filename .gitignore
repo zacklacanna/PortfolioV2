@@ -114,3 +114,6 @@ modern/dist/
 modern/*.tsbuildinfo
 wwwroot/v3/
 wwwroot/resumes/
+
+# Private local analytics and encryption keys
+.local-data/

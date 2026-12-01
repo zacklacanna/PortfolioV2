@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { education, email, experiences, github, linkedin, portrait, projects, resume, type Entry } from './data';
 import './styles.css';
+import { observePortfolio, track } from './telemetry';
 
 type IconName = 'code' | 'github' | 'linkedin' | 'mail' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
@@ -63,7 +64,9 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
 }
 
 function App() {
+  useEffect(observePortfolio, []);
   const [selected, setSelected] = useState<Entry | null>(null);
+  useEffect(() => { if (selected) track('detail', selected.id); }, [selected]);
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState('All projects');
@@ -198,7 +201,7 @@ function App() {
         <div className="contact-links">{([{ name: 'GitHub', label: 'Source code', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Professional profile', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'Experience and education', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>
-    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zl<span>.</span></a><p>© {new Date().getFullYear()} Zack LaCanna</p><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
+    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zl<span>.</span></a><p>© {new Date().getFullYear()} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
     {selected && <DetailDialog entry={selected} onClose={() => setSelected(null)} />}
   </>;
 }
