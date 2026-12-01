@@ -66,7 +66,7 @@ export const experiences: Entry[] = [
     category: 'Software engineering', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
     summary: 'Software architecture, backend engineering, and SDLC automation.',
     description: 'I design and develop backend systems, document retrieval frameworks, and end-to-end SDLC workflows, with ownership from architecture through testing and deployment.',
-    focusAreas: ['Software architecture', 'Backend engineering', 'SDLC automation'],
+    focusAreas: ['SDLC', 'RAG', 'Go'],
     highlights: [
       'Led the team’s end-to-end retrieval framework, shaping architecture, coordinating implementation, mentoring an intern, and owning deployment.',
       'Developing an end-to-end software development lifecycle (SDLC) workflow that uses the retrieval framework to apply department software standards across code mapping, code generation, unit and end-to-end testing, static analysis, and department code reviews.',
