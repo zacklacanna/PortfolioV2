@@ -133,7 +133,7 @@ function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
-      <a href="#about" className="wordmark" aria-label="Zack LaCanna home">zL<span>.</span></a>
+      <a href="#about" className="wordmark" aria-label="Zack LaCanna home">zL</a>
       <nav id="main-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
         {['about', 'experience', 'education', 'projects', 'contact'].map(section => <a key={section} href={`#${section}`} className={active === section ? 'active' : ''} aria-current={active === section ? 'location' : undefined} onClick={() => { setActive(section); setMenuOpen(false); }}>{{ about: 'About me', experience: 'Experience', education: 'Education', projects: 'Projects', contact: 'Contact' }[section]}</a>)}
       </nav>
@@ -202,7 +202,7 @@ function App() {
         <div className="contact-links">{([{ name: 'GitHub', label: 'Source code', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Professional profile', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'Experience and education', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>
-    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zL<span>.</span></a><p>© {new Date().getFullYear()} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
+    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zL</a><p>© {new Date().getFullYear()} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
     {selected && <DetailDialog entry={selected} onClose={() => setSelected(null)} />}
   </>;
 }
