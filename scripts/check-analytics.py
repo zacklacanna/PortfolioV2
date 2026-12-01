@@ -70,6 +70,9 @@ with tempfile.TemporaryDirectory(prefix='portfolio-analytics-') as data:
         assert json.loads(request('/admin/api/summary',authenticated=True)[1])['visits']==2
         test_summary=json.loads(request('/admin/api/summary?test=true',authenticated=True)[1])
         assert test_summary['visits']==1 and test_summary['journeys'][0]['isTest']
+        request('/api/telemetry',dict(rich,session=str(uuid.uuid4()),kind='link',target='resume'),True)
+        missing_page=json.loads(request('/admin/api/summary?test=true',authenticated=True)[1])
+        assert missing_page['visits']==2 and any(j['entry']=='Not recorded' for j in missing_page['journeys'])
         assert request('/admin/api/test-mode',{'enabled':False},True)[0]==200
         # Emulate an old JSONL record without the newly added fields.
         old_record=json.loads(next(pathlib.Path(data).glob('*.jsonl')).read_text().splitlines()[0])

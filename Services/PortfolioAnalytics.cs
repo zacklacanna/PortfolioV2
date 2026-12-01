@@ -80,8 +80,8 @@ public sealed class PortfolioAnalytics
         events = events.Where(e => e.IsTest == test).OrderBy(e => e.Time).ToList();
         object Groups(IEnumerable<VisitEvent> source, Func<VisitEvent, string> field) => source.GroupBy(field).Select(g => new { label = string.IsNullOrEmpty(g.Key) ? "Unknown" : g.Key, count = g.Count() }).OrderByDescending(g => g.count).Take(20).ToArray();
         var pages = events.Where(e => e.Kind == "page").ToArray();
-        var visits = pages.DistinctBy(e => e.Visit).ToArray();
-        var journeys = events.GroupBy(e => e.Visit).Where(g => g.Any(e => e.Kind == "page")).ToArray();
+        var visits = events.DistinctBy(e => e.Visit).ToArray();
+        var journeys = events.GroupBy(e => e.Visit).ToArray();
         var resumeVisits = journeys.Count(g => g.Any(e => e.Kind == "link" && e.Target == "resume"));
         var contactVisits = journeys.Count(g => g.Any(e => e.Kind == "link" && e.Target is "email" or "email-copy" or "linkedin"));
         return new {
@@ -92,7 +92,7 @@ public sealed class PortfolioAnalytics
             averageVisibleSeconds = journeys.Length == 0 ? 0 : (int)journeys.Average(g => g.Sum(e => e.Seconds)),
             resumeVisits, contactVisits,
             resumeRate = visits.Length == 0 ? 0 : Math.Round(100.0 * resumeVisits / visits.Length, 1),
-            daily = Enumerable.Range(0, days).Select(n => { var day = since.AddDays(n).ToString("yyyy-MM-dd"); return new { label = day, count = pages.Where(e => e.Time.ToString("yyyy-MM-dd") == day).DistinctBy(e => e.Visit).Count() }; }),
+            daily = Enumerable.Range(0, days).Select(n => { var day = since.AddDays(n).ToString("yyyy-MM-dd"); return new { label = day, count = events.Where(e => e.Time.ToString("yyyy-MM-dd") == day).DistinctBy(e => e.Visit).Count() }; }),
             sources = Groups(visits, e => string.IsNullOrEmpty(e.Source) ? e.Referrer : e.Source),
             mediums = Groups(visits, e => e.Medium), campaigns = Groups(visits, e => e.Campaign),
             sections = Groups(events.Where(e => e.Kind == "section"), e => e.Target),
@@ -103,11 +103,11 @@ public sealed class PortfolioAnalytics
             engagement = events.Where(e => e.Kind == "engagement").GroupBy(e => e.Target).Select(g => new { label = g.Key, seconds = g.Sum(e => e.Seconds) }).OrderByDescending(g => g.seconds),
             scrollDepth = new[] { 25, 50, 75, 100 }.Select(depth => new { label = depth + "%", count = journeys.Count(g => g.Max(e => e.Scroll) >= depth) }),
             journeys = journeys.OrderByDescending(g => g.Max(e => e.Time)).Take(100).Select(g => {
-                var first = g.First(e => e.Kind == "page");
+                var first = g.FirstOrDefault(e => e.Kind == "page") ?? g.First();
                 return new { id = g.Key, firstSeen = g.Min(e => e.Time), lastSeen = g.Max(e => e.Time), source = string.IsNullOrEmpty(first.Source) ? first.Referrer : first.Source,
                     first.Medium, first.Campaign, first.Content, first.Referrer, first.Device, first.Browser, first.Os, first.Language, first.Timezone, first.IsTest,
                     visibleSeconds = g.Sum(e => e.Seconds), maxScroll = g.Max(e => e.Scroll),
-                    entry = first.Target, lastViewed = g.Last(e => e.Kind is "page" or "section" or "detail").Target,
+                    entry = first.Kind == "page" ? first.Target : "Not recorded", lastViewed = (g.LastOrDefault(e => e.Kind is "page" or "section" or "detail") ?? g.Last()).Target,
                     activity = g.Where(e => e.Kind is not ("engagement" or "scroll")).Take(100).Select(e => new { e.Time, e.Kind, e.Target }) };
             }),
             recent = events.Where(e => e.Kind is not ("engagement" or "scroll")).OrderByDescending(e => e.Time).Take(40)
