@@ -1,6 +1,13 @@
 {
-  "latest": "2026-11-30-education",
+  "latest": "2026-11-30-education-columns",
   "versions": [
+    {
+      "id": "2026-11-30-education-columns",
+      "label": "November 30, 2026 (Aligned education)",
+      "pages": 1,
+      "publishedAt": "2026-12-01T04:37:27.852Z",
+      "sha256": "42fcb1531a112720bb4dbb5ef9cc4c0df876d6feee5bc8c7162d51ef46d76dd8"
+    },
     {
       "id": "2026-11-30-education",
       "label": "November 30, 2026 (Education update)",
