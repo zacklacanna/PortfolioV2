@@ -62,18 +62,19 @@ export type Entry = {
 export const experiences: Entry[] = [
   {
     id: 'northrop', title: 'Northrop Grumman', subtitle: 'Software Engineer II',
-    category: 'Retrieval & automation', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
-    summary: 'Engineering search and infrastructure automation.',
-    description: 'I build document retrieval systems, Linux operations tools, and infrastructure automation, with ownership from architecture through deployment.',
+    category: 'SDLC & retrieval', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
+    summary: 'Document retrieval, SDLC workflows, and infrastructure automation.',
+    description: 'I develop document retrieval systems and end-to-end SDLC workflows, alongside Linux operations tools and infrastructure automation.',
     highlights: [
       'Led the team’s end-to-end retrieval framework, shaping architecture, coordinating implementation, mentoring an intern, and owning deployment.',
+      'Developing an end-to-end software development lifecycle (SDLC) workflow that uses the retrieval framework to apply department software standards across code mapping, code generation, unit and end-to-end testing, static analysis, and department code reviews.',
       'Integrated Teamcenter and IBM DOORS REST APIs for nightly document ingestion, content vectorization, and semantic search with filtered retrieval in Qdrant.',
       'Built a unified Linux operations tool with systemd job control, log collection, deployment workflows, health monitoring, and alerting.',
       'Automated VM provisioning and environment configuration with Ansible infrastructure as code.',
       'Deployed and maintained containerized services across isolated tenant environments, including authentication, authorization, service accounts, permissions, and tenant-specific configuration.',
       'Automated containerized GitLab upgrades with validated upgrade paths, VM and application health checks, service verification, and post-upgrade migration validation.',
     ],
-    tags: ['Qdrant', 'Ansible', 'Linux', 'Teamcenter', 'IBM DOORS', 'REST APIs', 'systemd', 'Docker', 'GitLab', 'Python', 'Go', 'CI/CD'],
+    tags: ['SDLC', 'Qdrant', 'Ansible', 'Linux', 'Teamcenter', 'IBM DOORS', 'REST APIs', 'systemd', 'Docker', 'GitLab', 'Python', 'Go', 'CI/CD'],
     links: [{ label: 'Company website', url: 'https://www.northropgrumman.com' }],
   },
   {

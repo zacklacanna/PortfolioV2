@@ -1,6 +1,13 @@
 {
-  "latest": "2026-11-29",
+  "latest": "2026-11-30",
   "versions": [
+    {
+      "id": "2026-11-30",
+      "label": "November 30, 2026",
+      "pages": 1,
+      "publishedAt": "2026-12-01T04:17:21.084Z",
+      "sha256": "d1ea496ef36526fce8990fa9c815c93298a76d37c669251fc5a9c1a5df863dac"
+    },
     {
       "id": "2026-11-29",
       "label": "November 29, 2026",
