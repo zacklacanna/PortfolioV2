@@ -1,0 +1,17 @@
+# zacklacanna.dev on the VPS. Installed as /etc/caddy/sites/zacklacanna.caddy and imported by /etc/caddy/Caddyfile.
+# Add each hostname only once its DNS points at the VPS, or Caddy retries certificates over and over.
+
+portfolio-test.zacklacanna.dev {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:5022
+}
+
+# Cutover (docs/vps.md): uncomment after www, v1, resume and the apex point at 62.83.234.194.
+# www.zacklacanna.dev, v1.zacklacanna.dev, resume.zacklacanna.dev {
+# 	encode zstd gzip
+# 	reverse_proxy 127.0.0.1:5022
+# }
+#
+# zacklacanna.dev {
+# 	redir https://www.zacklacanna.dev{uri} permanent
+# }

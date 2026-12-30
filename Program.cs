@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using ZackV2.Components;
 using ZackV2.Services;
 
@@ -37,6 +38,14 @@ builder.Services.AddHttpClient();
 builder.AddPortfolioAnalytics();
 
 var app = builder.Build();
+
+// On the VPS, Caddy proxies from loopback. Use its X-Forwarded-For and -Proto so rate limits see visitor
+// addresses and requests count as HTTPS. Only loopback proxies are trusted (the default), so this changes
+// nothing on Azure.
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
 app.UseCookiePolicy();
 app.UseSession();
 
@@ -81,5 +90,14 @@ app.MapFallbackToFile("/{*path:nonfile}", "v3/index.html")
 
 app.MapResumeSite();
 app.MapPortfolioAnalytics();
+
+// Liveness plus the deployed commit. The VPS deploy writes release-sha.txt next to the app.
+var revisionFile = Path.Combine(app.Environment.ContentRootPath, "release-sha.txt");
+var revision = File.Exists(revisionFile) ? File.ReadAllText(revisionFile).Trim() : "dev";
+app.MapMethods("/healthz", ["GET", "HEAD"], (HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+    return Results.Json(new { ok = true, revision });
+});
 
 app.Run();

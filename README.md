@@ -56,6 +56,10 @@ Resume buttons on both portfolios open `https://resume.zacklacanna.dev/`. See th
 
 Detail dialogs support native focus containment, Escape, closing via the backdrop, and returning focus to the originating card. Motion follows the visitor’s reduced-motion preference. Theme selection is stored locally when browser storage is available. Contact links open email or external profiles; there is no contact-form backend.
 
+## VPS deployment
+
+The site is moving to the netcup VPS that also runs Greg's Garden Club. Pushes to `main` deploy to both Azure and the VPS until the DNS cutover. See [docs/vps.md](docs/vps.md) for how it runs, the setup and the cutover steps.
+
 ## Existing Azure deployment
 
 The GitHub Actions workflow builds the React app, stages it into `wwwroot/v3/`, and then builds and publishes the ASP.NET Core project. It uses .NET 10 to match `ZackV2.csproj`. The existing Azure app name, production slot, and authentication secret references are retained.

@@ -1,0 +1,35 @@
+# zacklacanna.dev (www, v1, resume) on the VPS, behind Caddy.
+# Installed as /etc/systemd/system/portfolio.service. See docs/vps.md.
+[Unit]
+Description=zacklacanna.dev portfolio
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=portfolio
+Group=portfolio
+WorkingDirectory=/srv/portfolio/current
+ExecStart=/srv/portfolio/current/ZackV2
+EnvironmentFile=/etc/portfolio/env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# Idle use is ~100–150 MB. The box's RAM is mostly Minecraft's (9 GB cap).
+MemoryHigh=384M
+MemoryMax=512M
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/var/lib/portfolio
+
+[Install]
+WantedBy=multi-user.target
