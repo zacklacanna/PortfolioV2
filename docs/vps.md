@@ -10,10 +10,10 @@ gregs-garden-club repo (`docs/vps.md`). This file covers only the portfolio.
 |---|---|
 | 1. Code: forwarded headers, `/healthz`, VPS release in CI, `ops/` files | This PR |
 | 2. GitHub environment `vps` with secrets | Done (2026-12-30) |
-| 3. DNS `portfolio-test` → VPS (Zack, GoDaddy) | Not started |
-| 4. Server setup (`sudo bash ~/portfolio-setup/setup-vps.sh`) | Files staged; Zack runs it |
-| 5. First deploy and checks on `portfolio-test.zacklacanna.dev` | Not started |
-| 6. Cutover: DNS for www, v1, resume and the apex | Not started |
+| 3. DNS `portfolio-test` → VPS (Zack, GoDaddy) | Done (2026-12-30) |
+| 4. Server setup (`sudo bash ~/portfolio-setup/setup-vps.sh`) | Done (2026-12-30) |
+| 5. First deploy and checks on `portfolio-test.zacklacanna.dev` | Done; CI deploys on every push to `main` |
+| 6. Cutover: DNS for www, v1, resume and the apex | Done (2026-12-30); apex A record still to fix |
 | 7. After 14 quiet days: remove the Azure job, delete the App Service | Not started |
 
 ## How it runs
@@ -68,8 +68,11 @@ never printed.
    grow), fix ownership, start it.
 3. In GoDaddy: delete the `www`, `v1` and `resume` CNAMEs and add A records `62.83.234.194` for each. Turn off
    forwarding on the apex and set its A record (`@`) to `62.83.234.194`.
-4. Once `dig +short www.zacklacanna.dev` returns the VPS, uncomment the cutover blocks in `ops/caddy/zacklacanna.caddy`,
-   install it to `/etc/caddy/sites/`, `caddy validate`, `systemctl reload caddy`. Caddy gets the certificates in seconds.
+4. Once `dig +short www.zacklacanna.dev` returns the VPS, install `ops/caddy/zacklacanna.caddy` (which now serves all
+   the names) to `/etc/caddy/sites/`, `caddy validate`, `systemctl reload caddy`. Caddy gets the certificates in seconds.
+
+`ops/cutover-vps.sh` does steps 2 and 4 as root: it unpacks a freshly downloaded `analytics.zip` from the same folder,
+waits until GoDaddy's name server returns the VPS for www, v1 and resume, then installs the Caddy file and reloads Caddy.
 5. Set `VPS_HEALTH_URL` to `https://www.zacklacanna.dev/healthz`, then check
    `npm --prefix modern run check:host -- https://www.zacklacanna.dev`, the v1 site, the resume viewer and PDFs, the
    apex redirect, and admin sign-in.
