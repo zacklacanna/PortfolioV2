@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 ip=62.83.234.194
-names=(www.zacklacanna.dev v1.zacklacanna.dev resume.zacklacanna.dev zacklacanna.dev)
+names=(www.zacklacanna.dev v1.zacklacanna.dev resume.zacklacanna.dev)  # the apex redirect gets its certificate once its A record follows
 
 if [[ -f analytics.zip ]]; then
   echo "== refreshing analytics from Azure"
