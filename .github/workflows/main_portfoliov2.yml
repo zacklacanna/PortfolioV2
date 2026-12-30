@@ -57,6 +57,19 @@ jobs:
           name: .net-app
           path: ${{env.DOTNET_ROOT}}/myapp
 
+      # The VPS runs a self-contained linux-x64 build, so the server needs no .NET runtime.
+      - name: Publish the VPS release
+        run: |
+          dotnet publish ZackV2.csproj -c Release -r linux-x64 --self-contained true -o vps-app
+          printf '%s\n' "$GITHUB_SHA" > vps-app/release-sha.txt
+          tar --create --gzip --file portfolio-vps.tar.gz --directory vps-app .
+
+      - name: Upload the VPS release
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-vps
+          path: portfolio-vps.tar.gz
+
   deploy:
     runs-on: ubuntu-latest
     needs: build
@@ -86,3 +99,56 @@ jobs:
           slot-name: 'Production'
           package: .
 
+  deploy-vps:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: build
+    environment: vps
+    concurrency:
+      group: portfolio-vps
+      cancel-in-progress: false
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download the VPS release
+        uses: actions/download-artifact@v4
+        with:
+          name: portfolio-vps
+
+      # The deploy key runs only /usr/local/bin/portfolio-deploy, which installs the release and rolls back
+      # on its own if the new release doesn't report healthy. See docs/vps.md.
+      - name: Deploy to the VPS
+        timeout-minutes: 10
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -d -m 0700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/portfolio_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 0600 ~/.ssh/portfolio_deploy ~/.ssh/known_hosts
+          ssh -i ~/.ssh/portfolio_deploy -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "deploy@$VPS_HOST" < portfolio-vps.tar.gz
+
+      - name: Verify the VPS is healthy on the deployed commit
+        timeout-minutes: 4
+        env:
+          VPS_HEALTH_URL: ${{ vars.VPS_HEALTH_URL }}
+        run: |
+          deadline=$((SECONDS + 180))
+          while true; do
+            if curl --fail --silent --show-error --max-time 15 "$VPS_HEALTH_URL" |
+              jq -e --arg revision "$GITHUB_SHA" '.ok == true and .revision == $revision' > /dev/null; then
+              echo "The VPS is healthy on $GITHUB_SHA after ${SECONDS}s."
+              exit 0
+            fi
+            if (( SECONDS >= deadline )); then
+              break
+            fi
+            sleep 10
+          done
+          echo "::error::The VPS did not report healthy on $GITHUB_SHA within 3 minutes."
+          exit 1

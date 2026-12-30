@@ -117,3 +117,7 @@ wwwroot/resumes/
 
 # Private local analytics and encryption keys
 .local-data/
+
+# VPS release build (docs/vps.md)
+vps-app/
+portfolio-vps.tar.gz
