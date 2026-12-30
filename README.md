@@ -1,14 +1,14 @@
 # Zack LaCanna portfolio
 
-The React + TypeScript + Vite portfolio lives in `modern/`. Both versions are packaged in the same ASP.NET Core app and use the same Azure App Service.
+The React + TypeScript + Vite portfolio lives in `modern/`. Both versions are packaged in the same ASP.NET Core app, which runs on the netcup VPS behind Caddy.
 
 | Hostname | Site at `/` |
 | --- | --- |
 | `www.zacklacanna.dev` | Modern React portfolio |
-| `zacklacanna.dev` | Modern React portfolio, if this hostname reaches the Azure app |
+| `zacklacanna.dev` | Redirects to `www` (Caddy) |
 | `v1.zacklacanna.dev` | Original Blazor portfolio |
 | `resume.zacklacanna.dev` | Resume viewer, download, and version archive |
-| Localhost / Azure default hostname | Original Blazor portfolio; React preview at `/v3/` |
+| Localhost and other hostnames | Original Blazor portfolio; React preview at `/v3/` |
 
 Host routing is implemented in `Program.cs` and `Services/ResumeEndpoints.cs`. The React page can be served at `/` while its bundled assets remain under `/v3/assets/`; visitors do not need to use a `/v3/` URL. No filesystem symlink is involved.
 
@@ -56,21 +56,17 @@ Resume buttons on both portfolios open `https://resume.zacklacanna.dev/`. See th
 
 Detail dialogs support native focus containment, Escape, closing via the backdrop, and returning focus to the originating card. Motion follows the visitor’s reduced-motion preference. Theme selection is stored locally when browser storage is available. Contact links open email or external profiles; there is no contact-form backend.
 
-## VPS deployment
+## Deployment
 
-The site is moving to the netcup VPS that also runs Greg's Garden Club. Pushes to `main` deploy to both Azure and the VPS until the DNS cutover. See [docs/vps.md](docs/vps.md) for how it runs, the setup and the cutover steps.
+Pushes to `main` build the React app, stage it into `wwwroot/v3/`, run the checks, publish a self-contained
+`linux-x64` release and deploy it to the netcup VPS that also runs Greg's Garden Club. Caddy serves `www`, `v1`,
+`resume` and the apex redirect. See [docs/vps.md](docs/vps.md) for how it runs, deploys and rolls back.
+Host-specific endpoints serve React at `/` on the main domains and the original Blazor root at `v1.zacklacanna.dev`.
+The React fallback applies to non-file routes on the main domains and to `/v3/` on any hostname; missing JS, image,
+and other file URLs still return 404.
 
-## Existing Azure deployment
-
-The GitHub Actions workflow builds the React app, stages it into `wwwroot/v3/`, and then builds and publishes the ASP.NET Core project. It uses .NET 10 to match `ZackV2.csproj`. The existing Azure app name, production slot, and authentication secret references are retained.
-
-When deployment is desired, the existing workflow deploys both versions to the same App Service. Host-specific endpoints serve React at `/` on the main domains and leave the original Blazor root available at `v1.zacklacanna.dev`. The React fallback applies to non-file routes on the main domains and to `/v3/` on any hostname; missing JS, image, and other file URLs still return 404.
-
-### Domain setup
-
-The main and v1 domains were verified live with HTTPS on November 29, 2026. GoDaddy manages DNS at `ns07.domaincontrol.com` and `ns08.domaincontrol.com`. Both subdomains use CNAME records pointing to `portfoliov2-gcb6bqf0b5gtdgdz.westcentralus-01.azurewebsites.net`, same-app `asuid` TXT verification, and Azure custom-hostname bindings with managed certificates and SNI SSL. The bare domain uses GoDaddy's permanent redirect to `https://www.zacklacanna.dev/`; preserve its managed A records.
-
-The resume hostname reuses this same App Service and plan. It needs its own `resume` CNAME, `asuid.resume` TXT, Azure custom-hostname binding, and managed HTTPS certificate. DNS alone does not select the resume viewer. Verify live DNS and Azure state before changing configuration.
+DNS is at GoDaddy (`ns07`/`ns08.domaincontrol.com`): `@`, `www`, `v1` and `resume` are A records to the VPS.
+The site moved off Azure App Service on December 30, 2026.
 
 For a manual publish, build/stage the frontend **before** publishing:
 
@@ -104,6 +100,6 @@ The LaTeX argument is optional. The helper renders every PDF page for reliable i
 | `/download/2026-11-29` | Download with a named attachment |
 | `/catalog.json` | Version metadata |
 
-These short routes apply to `resume.zacklacanna.dev`. `/resumes/` offers the same viewer on localhost and the other app hostnames. The generated inline preview is an image of the actual PDF; Open PDF provides selectable text and the browser's PDF tools. Archived versions are cached as immutable, while the latest alias and catalog use `no-cache`. This pointer works across Azure deployments without relying on filesystem symlinks.
+These short routes apply to `resume.zacklacanna.dev`. `/resumes/` offers the same viewer on localhost and the other app hostnames. The generated inline preview is an image of the actual PDF; Open PDF provides selectable text and the browser's PDF tools. Archived versions are cached as immutable, while the latest alias and catalog use `no-cache`. This pointer works across deployments without relying on filesystem symlinks.
 
 The original attached LaTeX source can be edited and compiled with `tectonic` before adding a new version. Resume PDF contents are preserved as supplied; website copy preferences do not silently rewrite an uploaded document.
