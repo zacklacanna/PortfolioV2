@@ -1,6 +1,6 @@
 # Running on the netcup VPS
 
-The portfolio (`www`, `v1` and `resume.zacklacanna.dev`) is moving off Azure App Service onto the netcup VPS that
+The portfolio (`www`, `v1` and `resume.zacklacanna.dev`) moved off Azure App Service on December 30, 2026, onto the netcup VPS that
 already runs Greg's Garden Club and the BetterMC server. The server itself is documented in the
 gregs-garden-club repo (`docs/vps.md`). This file covers only the portfolio.
 
@@ -8,13 +8,13 @@ gregs-garden-club repo (`docs/vps.md`). This file covers only the portfolio.
 
 | Step | Status |
 |---|---|
-| 1. Code: forwarded headers, `/healthz`, VPS release in CI, `ops/` files | This PR |
+| 1. Code: forwarded headers, `/healthz`, VPS release in CI, `ops/` files | Merged (#1) |
 | 2. GitHub environment `vps` with secrets | Done (2026-12-30) |
 | 3. DNS `portfolio-test` → VPS (Zack, GoDaddy) | Done (2026-12-30) |
 | 4. Server setup (`sudo bash ~/portfolio-setup/setup-vps.sh`) | Done (2026-12-30) |
 | 5. First deploy and checks on `portfolio-test.zacklacanna.dev` | Done; CI deploys on every push to `main` |
-| 6. Cutover: DNS for www, v1, resume and the apex | Done (2026-12-30); apex A record still to fix |
-| 7. After 14 quiet days: remove the Azure job, delete the App Service | Not started |
+| 6. Cutover: DNS for www, v1, resume and the apex | Done (2026-12-30) |
+| 7. Remove the Azure job, delete the Azure web app and its identities | Done (2026-12-30). The App Service plan stays: the garden's Azure app still uses it |
 
 ## How it runs
 
@@ -29,12 +29,12 @@ gregs-garden-club repo (`docs/vps.md`). This file covers only the portfolio.
 | Health | `GET /healthz` → `{"ok":true,"revision":"<sha>"}`. The revision comes from `release-sha.txt` next to the app |
 
 Behind Caddy, `UseForwardedHeaders` (loopback proxies only) gives the app the visitor's address and the HTTPS scheme.
-That keeps the analytics rate limit per visitor. On Azure the proxy isn't loopback, so nothing changes there.
+That keeps the analytics rate limit per visitor.
 
 **Deploys.** The `build` job also publishes `portfolio-vps.tar.gz`. On `main`, `deploy-vps` pipes it over SSH to
 `deploy@62.83.234.194` with a key that can only run `/usr/local/bin/portfolio-deploy` (`ops/deploy/`). The script
 unpacks the release, switches `current`, restarts the service and waits up to 60 s for `/healthz` to show the new
-revision. If it doesn't, the script switches back and fails the job. The Azure job runs unchanged next to it until step 7.
+revision. If it doesn't, the script switches back and fails the job.
 
 **GitHub environment `vps`** (deployments only from `main`): secrets `VPS_SSH_KEY` (private half of the
 `portfolio-github-deploy` key, kept only there), `VPS_HOST`, `VPS_KNOWN_HOSTS` (ed25519 host key
