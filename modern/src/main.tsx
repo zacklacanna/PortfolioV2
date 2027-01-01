@@ -4,13 +4,11 @@ import { education, email, experiences, github, linkedin, portrait, projects, re
 import './styles.css';
 import { observePortfolio, track } from './telemetry';
 
-type IconName = 'code' | 'github' | 'linkedin' | 'mail' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
+type IconName = 'github' | 'linkedin' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
-    code: <><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" /></>,
     github: <><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.4 3.4 0 0 0-1-2.7c3.3-.4 6.7-1.6 6.7-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4S17.8-.4 15 1.5a13.7 13.7 0 0 0-6 0C6.2-.4 4.9 0 4.9 0a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.4 6.9 6.7 7.3A3.4 3.4 0 0 0 9 18v4" transform="translate(0 1) scale(.94)" /></>,
     linkedin: <><rect x="3" y="8" width="4" height="13" rx="1" /><path d="M11 21V8h4v2c2-3 6-2 6 2v9m-6 0v-7" /><circle cx="5" cy="3.5" r="1.5" /></>,
-    mail: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m3 6 9 7 9-7" /></>,
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h6" /></>,
     pin: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
     plus: <path d="M12 5v14M5 12h14" />,
@@ -48,18 +46,20 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
     }
   }}>
-    <div className="dialog-top"><span className="eyebrow">Details</span><button className="icon-button" onClick={onClose} autoFocus aria-label="Close details"><Icon name="close" /></button></div>
+    <div className="dialog-top"><span className="eyebrow">{entry.category}</span><button className="icon-button" onClick={onClose} autoFocus aria-label="Close details"><Icon name="close" /></button></div>
     <div className="dialog-body">
-      <p className="eyebrow accent">{entry.category}</p>
       <h2 id="detail-title">{entry.title}</h2>
       <p className="dialog-subtitle">{entry.subtitle}</p>
       <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>
       <p className="dialog-description">{entry.description}</p>
-      {entry.highlights && <ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>}
-      {entry.focusAreas && <><h3>Engineering focus</h3><Tags tags={entry.focusAreas} /></>}
+      {entry.result && <p className="dialog-result">{entry.result}</p>}
+      {entry.highlights && <><h3>Engineering contributions</h3><ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul></>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
-      {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map((src, index) => <img key={src} src={src} alt={`${entry.title} application screenshot ${index + 1}`} loading="lazy" />)}</div>}
+      {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map(({ src, caption }) => <figure key={src}>
+        <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={`Open full-size image. ${caption}`} loading="lazy" /></a>
+        <figcaption>{caption}</figcaption>
+      </figure>)}</div>}
     </div>
   </dialog>;
 }
@@ -93,7 +93,8 @@ function App() {
       frame = 0;
       const marker = Math.min(window.innerHeight * 0.3, 240);
       const current = sections.filter(section => section.getBoundingClientRect().top <= marker).at(-1);
-      setActive(current?.id ?? 'about');
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      setActive(atEnd ? 'contact' : current?.id ?? 'about');
     };
     const queueUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
@@ -135,11 +136,11 @@ function App() {
     <header className="site-header">
       <a href="#about" className="wordmark" aria-label="Zack LaCanna home">zL</a>
       <nav id="main-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
-        {['about', 'experience', 'education', 'projects', 'contact'].map(section => <a key={section} href={`#${section}`} className={active === section ? 'active' : ''} aria-current={active === section ? 'location' : undefined} onClick={() => { setActive(section); setMenuOpen(false); }}>{{ about: 'About me', experience: 'Experience', education: 'Education', projects: 'Projects', contact: 'Contact' }[section]}</a>)}
+        {['about', 'experience', 'projects', 'education', 'contact'].map(section => <a key={section} href={`#${section}`} className={active === section ? 'active' : ''} aria-current={active === section ? 'location' : undefined} onClick={() => { setActive(section); setMenuOpen(false); }}>{{ about: 'About me', experience: 'Experience', education: 'Education', projects: 'Projects', contact: 'Contact' }[section]}</a>)}
       </nav>
       <div className="header-actions">
         <button className="icon-button theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button>
-        <a className="header-contact" href={`mailto:${email}`}>Contact <Icon name="mail" size={17} /></a>
+        <a className="header-resume" href={resume} target="_blank" rel="noreferrer">Resume <Icon name="file" size={17} /></a>
         <button className="icon-button menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </div>
     </header>
@@ -147,29 +148,59 @@ function App() {
     <main id="main">
       <section id="about" className="hero section-shell">
         <div className="hero-copy">
-          <p className="eyebrow intro-label">Software engineer</p>
+          <p className="eyebrow intro-label">Software Engineer II at Northrop Grumman</p>
           <h1>Zack LaCanna<span>.</span></h1>
-          <p className="hero-description">I develop software for document retrieval, infrastructure automation, full-stack applications, and machine learning.</p>
-          <div className="hero-buttons"><a href="#projects" className="button button-primary">View projects <Icon name="code" size={18} /></a><a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a></div>
-          <div className="hero-footnote"><span><Icon name="pin" size={16} /> Scottsdale, Arizona</span><span className="footnote-divider" /><span>Currently at Northrop Grumman</span></div>
+          <p className="hero-description">I build backend systems and automate deployments. I led my team’s work on document retrieval, from design through rollout. Previously, I built software that lets operators monitor and control equipment at 50+ driving ranges.</p>
+          <div className="hero-buttons">
+            <a href="#experience" className="button button-primary">View experience</a>
+            <a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a>
+          </div>
+          <div className="hero-footnote">
+            <span><Icon name="pin" size={16} /> Scottsdale, Arizona</span>
+            <a href={github} target="_blank" rel="noreferrer"><Icon name="github" size={17} /> GitHub</a>
+            <a href={linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={17} /> LinkedIn</a>
+          </div>
         </div>
-        <figure className="portrait-card">
+        <div className="portrait-card">
           <div className="portrait-window"><img src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /></div>
-          <figcaption className="portrait-caption">
-            <strong className="portrait-role">Software Engineer II</strong>
-            <span className="portrait-employer">Northrop Grumman</span>
-            <div className="portrait-meta"><span className="portrait-accent" aria-hidden="true" /><span>Seattle, WA</span></div>
-          </figcaption>
-        </figure>
+        </div>
       </section>
 
-      <div className="toolkit section-shell"><span className="eyebrow">Technical skills</span><div>{['Go', 'Python', 'Full-stack', 'Automation', 'CI/CD', 'Machine learning'].map((tool, index) => <span key={tool}>{index > 0 && <i aria-hidden="true">/</i>}{tool}</span>)}</div></div>
+      <div className="metrics section-shell">
+        <p className="eyebrow">Range Automation Systems</p>
+        <p><strong>50+</strong> venues supported</p>
+        <p><strong>40+</strong> machines per venue</p>
+        <p><strong>50%</strong> more active machines on the same backend infrastructure</p>
+      </div>
 
       <section id="experience" className="experience section-shell section-space">
-        <div className="section-heading"><h2>Experience</h2><p>Software development, automation, and cloud systems.</p></div>
-        <div className="experience-grid">{experiences.map(entry => <button key={entry.id} className={`experience-card experience-${entry.id}`} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} experience`}>
-          <div className="experience-art"><img src={entry.image} alt="" loading="lazy" /><span className="card-category">{entry.category}</span><span className="expand-icon"><Icon name="plus" /></span></div>
-          <div className="experience-info"><p className="card-date">{entry.date}{entry.date.endsWith('Present') && <span className="current-label">Current</span>}</p><h3>{entry.title}</h3><p className="role">{entry.subtitle}</p><div className="card-bottom"><span className={entry.focusAreas ? 'engineering-focus' : undefined}>{(entry.focusAreas ?? entry.tags).slice(0, 3).join(' · ')}</span><span className="detail-label">View details</span></div></div>
+        <div className="section-heading"><h2>Experience</h2></div>
+        <div className="experience-grid">{experiences.map(entry => <button key={entry.id} className={`experience-card experience-${entry.id}`} onClick={() => setSelected(entry)} aria-haspopup="dialog">
+          <span className="job-heading">
+            <img src={entry.image} alt="" loading="lazy" />
+            <span><span className="card-date">{entry.date}</span><strong>{entry.title}</strong><span className="role">{entry.subtitle}</span></span>
+          </span>
+          <span className="job-summary">{entry.summary}</span>
+          {entry.highlights && <span className="job-points">{entry.highlights.slice(0, 2).map(point => <span key={point}>{point}</span>)}</span>}
+          <span className="card-bottom"><span>{entry.tags.slice(0, 4).join(' · ')}</span><span className="detail-label">View details <Icon name="plus" size={16} /></span></span>
+        </button>)}</div>
+        <div className="toolkit">
+          <h3>Technical skills</h3>
+          <dl>
+            <div><dt>Languages</dt><dd>Go, Python, C#, Java, Swift, TypeScript</dd></div>
+            <div><dt>Backend & cloud</dt><dd>ASP.NET, AWS Lambda, DynamoDB, WebSockets</dd></div>
+            <div><dt>Infrastructure</dt><dd>Linux, Docker, Ansible, GitLab CI/CD</dd></div>
+            <div><dt>Data & machine learning</dt><dd>Qdrant, TensorFlow, OpenCV, PyTorch</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="projects" className="projects section-shell section-space">
+        <div className="section-heading"><h2>Projects</h2><p>Personal projects in machine learning, developer tools, and mobile apps.</p></div>
+        <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(value => <button key={value} className={filter === value ? 'selected' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
+        <div className="project-grid">{shownProjects.map(entry => <button className={`project-card project-${entry.id}`} key={entry.id} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} project`}>
+          <div className="project-art"><img src={entry.image} alt={`${entry.title} concept artwork`} loading="lazy" /><span className="project-image-label">{entry.category}</span><span className="expand-icon"><Icon name="plus" size={22} /></span></div>
+          <div className="project-copy"><span className="eyebrow">{entry.location}</span><h3>{entry.title}</h3><p>{entry.summary}</p><Tags tags={entry.tags.slice(0, 3)} /><span className="project-detail">View details <Icon name="plus" size={16} /></span></div>
         </button>)}</div>
       </section>
 
@@ -186,15 +217,6 @@ function App() {
             <p className="education-degree">{entry.degree}</p>
           </div>
         </article>)}</div>
-      </section>
-
-      <section id="projects" className="projects section-shell section-space">
-        <div className="section-heading"><h2>Projects</h2><p>Personal projects in machine learning, developer tools, and mobile apps.</p></div>
-        <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(value => <button key={value} className={filter === value ? 'selected' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
-        <div className="project-grid">{shownProjects.map(entry => <button className={`project-card project-${entry.id}`} key={entry.id} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} project`}>
-          <div className="project-art"><img src={entry.image} alt={`${entry.title} concept artwork`} loading="lazy" /><span className="project-image-label">{entry.category}</span><span className="expand-icon"><Icon name="plus" size={22} /></span></div>
-          <div className="project-copy"><span className="eyebrow">{entry.location}</span><h3>{entry.title}</h3><p>{entry.summary}</p><Tags tags={entry.tags.slice(0, 3)} /><span className="project-detail">View details <Icon name="plus" size={16} /></span></div>
-        </button>)}</div>
       </section>
 
       <section id="contact" className="contact section-shell section-space">
