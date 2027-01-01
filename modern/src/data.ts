@@ -70,7 +70,7 @@ export const experiences: Entry[] = [
       'Coordinated implementation, mentored an intern and built the nightly indexing pipeline.',
       'Automated VM provisioning and GitLab upgrades across secured environments.',
     ],
-    description: 'I led the design and development of our team’s document retrieval framework. I set the architecture, coordinated implementation, mentored an intern and owned deployment. Engineers can now find relevant passages across Teamcenter and IBM DOORS even when their search terms differ from the document wording.',
+    description: 'I led the design and development of our team’s document retrieval framework: I set the architecture, coordinated the implementation, mentored an intern and owned deployment. Engineers can now find relevant passages across Teamcenter and IBM DOORS even when their search terms differ from the document wording.',
     decision: {
       title: 'Search by meaning and filter by document details',
       why: 'Engineers often search with different words than the document uses, so matching keywords alone misses relevant passages.',
@@ -105,7 +105,7 @@ export const experiences: Entry[] = [
     highlights: [
       'Led the Blazor app from development through launch, with live usage statistics, error tracking, member integration and remote start and stop controls.',
       'Designed and managed AWS API Gateway integrations, REST endpoints and Lambda pipelines to standardize how 50+ venues sent telemetry and handled client-specific commands.',
-      'Improved reliability by handling start and stop commands, errors and usage tracking for 40+ machines per venue in C# and VB.NET services. Connected those services to external APIs.',
+      'Improved the reliability of the C# and VB.NET services that handle start and stop commands, errors and usage tracking for 40+ machines per venue, and connected them to external APIs.',
       'Deployed web app updates to EC2 instances across multiple AWS regions.',
       'Built a Python application that used optical character recognition (OCR) to automate real-time golf ball sorting by brand and color.',
       'Trained a TensorFlow sequence-to-sequence model that analyzed CSV and PDF error logs, identified trends and generated recommendations for clients.',
@@ -122,7 +122,7 @@ export const experiences: Entry[] = [
   {
     id: 'circle', title: 'Circle.ooo', subtitle: 'Software Engineer',
     category: 'Mobile development', date: 'May 2023 to Dec 2023', location: 'Tempe, AZ', image: circle,
-    summary: 'Led development of part of Circle’s Flutter app and simplified how attendees shared profiles.',
+    summary: 'Led development of tap-to-share in Circle’s Flutter app so attendees could swap profiles with one tap.',
     description: 'At events, attendees needed to share profiles with the person next to them. I developed an algorithm to estimate the distance between two phones and simplified the sharing menu so attendees could exchange profiles with a tap.',
     decision: {
       title: 'Share one interface and use each phone’s own wireless tools',
@@ -142,7 +142,7 @@ export const experiences: Entry[] = [
     id: 'infosys', title: 'Infosys', subtitle: 'Software Engineer',
     category: 'Workflow automation', date: 'May 2023 to Aug 2023', location: 'Phoenix, AZ', image: infosys,
     summary: 'Automated employee onboarding with a Python desktop app and command-line tools.',
-    description: 'Employee onboarding involved gathering data from web pages and preparing emails. I built a Python app to automate those steps so staff could run them together for each new hire.',
+    description: 'Employee onboarding involved gathering data from web pages and preparing emails. I built a Python app that automates those steps so staff can run them in one pass for each new hire.',
     decision: {
       title: 'Run the same automation from a form or a script',
       why: 'Staff needed a simple form for one new hire at a time, while repeat runs were easier to start from a script.',
@@ -170,7 +170,7 @@ export const projects: Entry[] = [
       ['Record', 'A background recorder keeps the history going when no dashboard is open. Coding agents query Vigil over SSH for one service’s status or its recent deploys and restarts instead of writing their own health checks.'],
       ['Replay', 'I can line up a lag spike with the service logs from that moment.'],
     ],
-    result: 'In a 12-hour production run, the recorder used 231 CPU seconds over 44,450 seconds of elapsed time, averaging 0.52% of one CPU core. This measurement excludes the interactive dashboard.',
+    result: 'Over a 12-hour production run (44,450 seconds), the recorder used 231 CPU seconds, an average of 0.52% of one CPU core. That figure doesn’t include the interactive dashboard.',
     tags: ['Go', 'Bubble Tea', 'Linux', 'Lip Gloss', 'PostgreSQL', 'systemd'], links: [],
   },
   {
@@ -189,7 +189,7 @@ export const projects: Entry[] = [
       how: 'The app waits at least 150 ms after starting one classification before it starts another. The camera drops any frame that arrives while the model is busy.',
       tradeoff: 'The label can lag slightly behind what the camera sees.',
     },
-    result: 'In one Apple M3 CPU run, 100 Vision requests took 9.6 ms at the median and 17.9 ms at the 95th percentile. A second run measured 4.5 ms and 4.7 ms respectively. I ran ten images through ten timed passes after one warm-up pass, using fresh requests and image data in memory. This measures Mac processing time only.',
+    result: 'I ran ten images through one warm-up pass and then ten timed passes on an Apple M3 CPU, with fresh Vision requests and the images already in memory. In the first run, the 100 timed requests took 9.6 ms at the median and 17.9 ms at the 95th percentile. A second run measured 4.5 ms and 4.7 ms. These numbers cover Mac processing time only, not camera capture or UI updates.',
     demo: {
       caption: 'Five macOS tests show two misses. The model mistook an apple for a potato and has no lemon label.',
       output: `Image         Top prediction

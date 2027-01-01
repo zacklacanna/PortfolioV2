@@ -225,7 +225,7 @@ export function App({ initial }: { initial?: Entry }) {
         <div className="hero-copy">
           <p className="eyebrow intro-label">Software Engineer II at Northrop Grumman</p>
           <h1>Zack LaCanna<span>.</span></h1>
-          <p className="hero-description">At Northrop Grumman, I led the development of a search system for engineering documents. Previously, I built software for 50+ driving ranges that supported 50% more active machines on the same infrastructure.</p>
+          <p className="hero-description">At Northrop Grumman, I led the development of a search system for engineering documents. Before that, I built software for 50+ driving ranges, and my backend services handled 50% more active machines on the same infrastructure.</p>
           <div className="hero-buttons">
             <a href="#experience" className="button button-primary">View experience</a>
             <a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a>
@@ -325,7 +325,7 @@ export function App({ initial }: { initial?: Entry }) {
       </section>
 
       <section id="contact" className="contact section-shell section-space">
-        <div className="contact-copy"><h2>Contact</h2><p>For professional inquiries or project discussions, email me or connect on LinkedIn.</p><div className="contact-email"><a href={`mailto:${email}`}>{email}</a><button className="icon-button" onClick={copyEmail} aria-label="Copy email address"><Icon name={copied ? 'check' : 'copy'} size={18} /></button></div><p className="copy-status" role="status">{copied ? 'Email copied to clipboard.' : copyError ? 'You can select the email address above to copy it.' : ''}</p></div>
+        <div className="contact-copy"><h2>Contact</h2><p>If you’d like to talk about a role or a project, email me or reach out on LinkedIn.</p><div className="contact-email"><a href={`mailto:${email}`}>{email}</a><button className="icon-button" onClick={copyEmail} aria-label="Copy email address"><Icon name={copied ? 'check' : 'copy'} size={18} /></button></div><p className="copy-status" role="status">{copied ? 'Email copied to clipboard.' : copyError ? 'You can select the email address above to copy it.' : ''}</p></div>
         <div className="contact-links">{([{ name: 'GitHub', label: 'Source code', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Professional profile', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'Experience and education', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>
