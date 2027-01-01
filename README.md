@@ -65,7 +65,7 @@ npm --prefix modern run check:host -- http://localhost:5022
 
 - `modern/src/data.ts`: experience, projects, descriptions, technology lists, social links, and resume hostname.
 - `modern/src/main.tsx`: page sections, navigation, dialogs, and theme behavior.
-- `modern/src/CaseStudy.tsx`: recording playback and interactive architecture diagrams.
+- `modern/src/CaseStudy.tsx`: recording playback and the steps showing how each project works.
 - `modern/src/metadata.ts`: shared page metadata for prerendering and navigation.
 - `modern/src/styles.css`: colors, typography, layouts, hover effects, and responsive styles.
 - `modern/src/assets/`: optimized WebP derivatives of the original `wwwroot` artwork and profile image. Original assets are preserved. Labels and screenshots in artwork are illustrative; the text in `data.ts` supplies project facts.

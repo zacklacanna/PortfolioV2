@@ -9,13 +9,9 @@ import replay from './assets/vigil-replay.webp';
 import type { Entry } from './data';
 
 export function Architecture({ flow }: { flow: NonNullable<Entry['flow']> }) {
-  const [step, setStep] = useState(0);
   return <section className="architecture">
     <h3>How it works</h3>
-    <div className="flow">{flow.map(([name], index) =>
-      <button key={name} aria-pressed={index === step} onClick={() => setStep(index)}>{name}</button>
-    )}</div>
-    <p aria-live="polite">{flow[step][1]}</p>
+    <ol className="flow">{flow.map(([name, text]) => <li key={name}><strong>{name}</strong><p>{text}</p></li>)}</ol>
   </section>;
 }
 

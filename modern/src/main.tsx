@@ -64,12 +64,17 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
         <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>
       </>}
       <p className="dialog-description">{entry.description}</p>
-      <section className="dialog-decision">
-        <h3>Architecture decision</h3>
-        <p>{entry.decision}</p>
-      </section>
       {isProject && <Demonstration entry={entry} />}
       {entry.flow && <Architecture flow={entry.flow} />}
+      <section className="dialog-decision">
+        <h3>Design decision</h3>
+        <p className="decision-title">{entry.decision.title}</p>
+        <dl>
+          <div><dt>Why</dt><dd>{entry.decision.why}</dd></div>
+          <div><dt>How</dt><dd>{entry.decision.how}</dd></div>
+          {entry.decision.tradeoff && <div><dt>Tradeoff</dt><dd>{entry.decision.tradeoff}</dd></div>}
+        </dl>
+      </section>
       {entry.result && <details className="dialog-notes"><summary>Performance measurements</summary><p>{entry.result}</p></details>}
       {entry.highlights && <section className="dialog-notes"><h3>Engineering contributions</h3>
         <ul>{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>

@@ -56,7 +56,7 @@ export type Entry = {
   cardPoints?: string[];
   highlights?: string[];
   result?: string;
-  decision: string;
+  decision: { title: string; why: string; how: string; tradeoff?: string };
   demo?: { caption: string; output: string };
   flow?: [string, string][];
 };
@@ -71,9 +71,13 @@ export const experiences: Entry[] = [
       'Automated VM provisioning and GitLab upgrades across secured environments.',
     ],
     description: 'I led the design and development of our team’s document retrieval framework. I set the architecture, coordinated implementation, mentored an intern and owned deployment. Engineers can now find relevant passages across Teamcenter and IBM DOORS even when their search terms differ from the document wording.',
-    decision: 'I stored text embeddings alongside document metadata in Qdrant so engineers can combine semantic search with filters. Nightly indexing means edits appear after the next run.',
+    decision: {
+      title: 'Search by meaning and filter by document details',
+      why: 'Engineers often search with different words than the document uses, so matching keywords alone misses relevant passages.',
+      how: 'A nightly job pulls documents from Teamcenter and IBM DOORS through their REST APIs and converts the text into embeddings. Qdrant stores each embedding with its document’s metadata, so one search can match on meaning and filter the results.',
+      tradeoff: 'Edits to a document don’t show up in search until the next nightly run.',
+    },
     highlights: [
-      'Built a backend that retrieves engineering documents through the Teamcenter and IBM DOORS REST APIs each night, transforms the text and indexes embeddings and metadata in Qdrant.',
       'I’m building a workflow that uses the framework to apply department software standards during code mapping, code generation, unit and end-to-end testing, static analysis and code reviews.',
       'Built a single Linux operations tool to control systemd jobs, collect logs, deploy services, monitor health and send alerts.',
       'Used Ansible to automate VM provisioning and reproduce environment configurations across secured environments.',
@@ -86,18 +90,18 @@ export const experiences: Entry[] = [
   {
     id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer I',
     category: 'Cloud & full-stack', date: 'Jan 2024 to Feb 2026', location: 'Scottsdale, AZ', image: range,
-    flow: [
-      ['Equipment', 'Machine services report status and handle operator commands.'],
-      ['AWS', 'Lambda routes updates using connections stored in DynamoDB. Cognito authenticates operators.'],
-      ['Dashboard', 'The Blazor dashboard shows live bay status and sends commands back to the machines.'],
-    ],
     summary: 'Built and launched a Blazor app for live monitoring and remote control of driving-range equipment across 50+ venues.',
     cardPoints: [
       'My backend services controlled 40+ machines per venue and supported 50% more active machines on the same infrastructure.',
       'Replaced polling with real-time WebSocket updates and built a Python OCR system to sort golf balls by brand and color.',
     ],
     description: 'I built and launched a Blazor application that let operators at 50+ driving ranges check each bay and control equipment remotely. The C# and VB.NET services I built and maintained supported a 50% increase in active machines without additional backend infrastructure.',
-    decision: 'I designed and deployed WebSocket APIs to replace polling so operators received updates as machine status changed. AWS Lambda routed events, DynamoDB tracked connections and Cognito authenticated operators.',
+    decision: {
+      title: 'Push status changes instead of polling for them',
+      why: 'With polling, the dashboard asks for updates on a timer. Operators see changes late, and many requests return nothing new.',
+      how: 'Operators sign in through Cognito and the dashboard opens a WebSocket connection, which is recorded in DynamoDB. When a machine’s status changes, AWS Lambda looks up the open connections and sends them the update.',
+      tradeoff: 'The backend has to keep track of who is connected, which polling never needed.',
+    },
     highlights: [
       'Designed and managed AWS API Gateway integrations, REST endpoints and Lambda pipelines to standardize how 50+ venues sent telemetry and handled client-specific commands.',
       'Improved reliability by handling start and stop commands, errors and usage tracking for 40+ machines per venue in C# and VB.NET services.',
@@ -117,7 +121,12 @@ export const experiences: Entry[] = [
     category: 'Mobile development', date: 'May 2023 to Dec 2023', location: 'Tempe, AZ', image: circle,
     summary: 'Led development of part of Circle’s Flutter app and simplified how attendees shared profiles.',
     description: 'At events, attendees needed to share profiles with the person next to them. I developed an algorithm to estimate the distance between two phones and simplified the sharing menu so attendees could exchange profiles with a tap.',
-    decision: 'I built the shared interface in Flutter and used Nearby Connections on Android and Multipeer Connectivity on iOS for wireless exchange.',
+    decision: {
+      title: 'Share one interface and use each phone’s own wireless tools',
+      why: 'The app had to look the same on Android and iOS, but each platform has its own way to connect to a nearby phone.',
+      how: 'I built the screens once in Flutter. Behind them, Android exchanges profiles through Nearby Connections and iOS uses Multipeer Connectivity.',
+      tradeoff: 'The wireless code has to be maintained separately for each platform.',
+    },
     tags: ['Flutter', 'Dart', 'NFC', 'Bluetooth Low Energy', 'Android', 'iOS', 'Git'],
     links: [{ label: 'Company website', url: 'https://www.circle.ooo' }],
     gallery: [
@@ -131,7 +140,11 @@ export const experiences: Entry[] = [
     category: 'Workflow automation', date: 'May 2023 to Aug 2023', location: 'Phoenix, AZ', image: infosys,
     summary: 'Automated employee onboarding with a Python desktop app and command-line tools.',
     description: 'Employee onboarding involved gathering data from web pages and preparing emails. I built a Python app to automate those steps so staff could run them together for each new hire.',
-    decision: 'I provided a desktop form for individual runs and a command-line interface so the same process could run from a script.',
+    decision: {
+      title: 'Run the same automation from a form or a script',
+      why: 'Staff needed a simple form for one new hire at a time, while repeat runs were easier to start from a script.',
+      how: 'A Tkinter form and a command-line interface both start the same Python process. It reads the web pages with Beautiful Soup and Selectolax, organizes the data with Pandas and Polars, then prepares the emails through MAPI.',
+    },
     tags: ['Python', 'Pandas', 'Polars', 'Beautiful Soup', 'Selectolax', 'MAPI', 'Tkinter', 'PyInstaller', 'py2app'],
     links: [{ label: 'Company website', url: 'https://www.infosys.com' }],
   },
@@ -143,10 +156,15 @@ export const projects: Entry[] = [
     category: 'Developer tools', date: 'Personal project', location: 'Server monitoring', image: 'vigil-card',
     summary: 'A terminal dashboard that tracks server lag and memory pressure with 24-hour replay.',
     description: 'My game server could hit its memory limit while the host still had RAM to spare. I built Vigil so I could replay a slowdown over SSH and check what happened, even hours later.',
-    decision: 'I keep recent readings in full detail, then save each minute’s average and worst status. That keeps 24 hours of history compact, though brief spikes can look smaller.',
+    decision: {
+      title: 'Keep a full day of history as minute summaries',
+      why: 'I wanted to look back 24 hours, but host readings arrive every second. Saving all of them would add up quickly.',
+      how: 'Vigil holds the latest 900 readings of each metric in memory, about 15 minutes for the host. For older history it saves each minute’s average and worst status to a file that grows about 5 MB a day.',
+      tradeoff: 'A spike that lasts a few seconds looks smaller once it’s averaged into its minute.',
+    },
     flow: [
       ['Collect', 'Go checks each service against its own memory limit and samples Minecraft tick times and network latency.'],
-      ['Record', 'One recorder feeds every open dashboard so extra sessions don’t repeat the checks. Coding agents query it over SSH for one service’s status or its recent deploys and restarts instead of writing their own health checks.'],
+      ['Record', 'A background recorder keeps the history going when no dashboard is open. Coding agents query Vigil over SSH for one service’s status or its recent deploys and restarts instead of writing their own health checks.'],
       ['Replay', 'I can line up a lag spike with the service logs from that moment.'],
     ],
     result: 'In a 12-hour production run, the recorder used 231 CPU seconds over 44,450 seconds of elapsed time, averaging 0.52% of one CPU core. This measurement excludes the interactive dashboard.',
@@ -162,7 +180,12 @@ export const projects: Entry[] = [
     ],
     summary: 'An iPhone app that identifies produce through the camera with a custom Core ML model.',
     description: 'I wanted my iPhone to identify produce without uploading photos. I labeled training images and built a classifier that runs directly on the live camera feed.',
-    decision: 'I run the model on the phone at most once every 150 ms. Skipping frames reduces processing, but the label can lag behind the camera.',
+    decision: {
+      title: 'Run the model on the phone and skip frames',
+      why: 'I didn’t want to upload photos, so the phone does all the work. Classifying every camera frame would add processing I didn’t need.',
+      how: 'The app waits at least 150 ms after starting one classification before it starts another. The camera drops any frame that arrives while the model is busy.',
+      tradeoff: 'The label can lag slightly behind what the camera sees.',
+    },
     result: 'In one Apple M3 CPU run, 100 Vision requests took 9.6 ms at the median and 17.9 ms at the 95th percentile. A second run measured 4.5 ms and 4.7 ms respectively. I ran ten images through ten timed passes after one warm-up pass, using fresh requests and image data in memory. This measures Mac processing time only.',
     demo: {
       caption: 'Five macOS tests show two misses. The model mistook an apple for a potato and has no lemon label.',
@@ -185,7 +208,12 @@ Tomato        tomato`,
     ],
     summary: 'A terminal app that forecasts your PTO balance for upcoming trips.',
     description: 'I needed to know whether taking a few days off now would leave enough PTO for a trip I’d already booked. I built AwayPlan to flag a shortfall before I save a new trip.',
-    decision: 'I simulate each payday and trip in order. That catches a midyear shortfall even when the year-end balance looks fine.',
+    decision: {
+      title: 'Check trips in date order, not by year-end total',
+      why: 'A year-end balance can look fine even when a trip in June would use more PTO than I’d have by then.',
+      how: 'The Go code sorts trips by start date. Before each one it adds the PTO earned so far, up to the cap, then subtracts the trip’s workdays. If the balance would drop below zero, AwayPlan won’t save the new trip.',
+      tradeoff: 'PTO earned during a trip doesn’t count toward that trip, so the forecast is slightly cautious.',
+    },
     tags: ['Go', 'Bubble Tea', 'Terminal UI', 'YAML', 'CLI Design'],
     links: [{ label: 'GitHub repository', url: github + '/AwayPlan' }, { label: 'Forecast code', url: github + '/AwayPlan/blob/f64d4ab410b797d2cdef5ecc8bb350d19602ce46/pto/calculate.go' }],
   },
@@ -194,12 +222,17 @@ Tomato        tomato`,
     category: 'Mobile apps', date: 'Personal project', location: 'Native iPhone app', image: 'workwins-card',
     flow: [
       ['Capture', 'I can turn a Momentum note into a completed win and keep the original context.'],
-      ['Storage', 'Restore validates the backup and keeps the newest version of each entry when merging.'],
+      ['Storage', 'SwiftData saves wins and notes on the phone.'],
       ['Review', 'I select a review period and export the draft as Markdown.'],
     ],
     summary: 'An offline iPhone app for recording work accomplishments and preparing review drafts.',
     description: 'I didn’t want to reconstruct months of work from memory at review time. I built WorkWins to record each accomplishment and its impact while it was fresh, then turn those notes into a draft.',
-    decision: 'I keep entries on my phone with SwiftData so I can write offline without an account. If I lose the phone, I need a separate JSON backup to recover my journal.',
+    decision: {
+      title: 'Keep the journal on the phone',
+      why: 'I wanted to add entries offline and without creating an account.',
+      how: 'SwiftData stores everything on the device with cloud sync turned off. For backups I export a JSON file. Restoring checks the whole file before changing anything, and merging keeps the newest version of each entry.',
+      tradeoff: 'If I lose the phone, I lose anything I added since my last backup.',
+    },
     gallery: [
       { src: today, caption: 'Today view after saving a sample accomplishment in the iPhone simulator.' },
       { src: timeline, caption: 'The same test entry in the timeline, grouped by date.' },

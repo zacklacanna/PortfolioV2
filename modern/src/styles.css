@@ -151,6 +151,11 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 .dialog-decision, .dialog-notes { color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
 .dialog-decision { border-left: 3px solid var(--accent); padding-left: 16px; }
 .dialog-body .dialog-decision h3 { color: var(--accent); margin-bottom: 4px; }
+.dialog-decision .decision-title { color: var(--text); font-size: 1.0625rem; font-weight: 550; margin: 0 0 12px; }
+.dialog-decision dl { display: grid; gap: 10px; margin: 0; }
+.dialog-decision dl > div { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 12px; }
+.dialog-decision dt { color: var(--text); font-weight: 550; }
+.dialog-decision dd { margin: 0; }
 .dialog-notes summary { cursor: pointer; color: var(--text); padding-block: 10px; }
 .dialog-notes h3 { color: var(--text); }
 .dialog-notes li::marker { color: var(--accent); }
@@ -308,18 +313,18 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 .terminal strong, .terminal kbd { color: #e8b18c; }
 .terminal input { flex: 1; min-width: 70px; accent-color: #e8b18c; }
 .terminal button { background: #e8b18c; color: #141414; border-radius: 6px; border: 0; padding: 10px 14px; }
-.flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
-.flow button { position: relative; background: var(--bg); border: 1px solid var(--line); padding: 14px 3px; border-radius: 8px; font-size: .875rem; overflow-wrap: anywhere; }
-.flow button[aria-pressed=true] { color: var(--accent); border-color: currentColor; }
-.flow button + button::before { content: '→'; color: var(--muted); position: absolute; left: -25px; width: 24px; pointer-events: none; }
-.architecture p { margin: 14px 0 24px; color: var(--muted); line-height: 1.6; }
+.flow { list-style: none; counter-reset: step; display: grid; gap: 16px; margin: 0 0 28px; padding: 0; line-height: 1.6; }
+.flow li { counter-increment: step; position: relative; padding-left: 42px; }
+.flow li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: .8125rem; }
+.flow li:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 32px; bottom: -10px; border-left: 1px solid var(--line); }
+.flow strong { font-weight: 550; }
+.flow p { margin: 2px 0 0; color: var(--muted); }
 .source-link, .case-links a { color: var(--accent); font-size: .9rem; }
 .case-links { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; border-top: 1px solid var(--line); margin-top: 26px; padding-top: 12px; }
 .case-links a { padding-block: 12px; }
 .case-links a:hover, .source-link:hover { text-decoration: underline; }
-@media (max-width: 420px) {
-  .flow { grid-template-columns: 1fr; gap: 16px; }
-  .flow button + button::before { content: '↓'; left: calc(50% - 12px); top: -18px; }
+@media (max-width: 480px) {
+  .dialog-decision dl > div { grid-template-columns: 1fr; gap: 0; }
 }
 
 .projects .source-link svg { display: none; }
