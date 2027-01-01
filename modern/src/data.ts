@@ -126,8 +126,8 @@ export const experiences: Entry[] = [
 export const projects: Entry[] = [
   {
     id: 'vigil', title: 'Vigil', subtitle: 'Investigating a server slowdown over SSH.',
-    category: 'Developer tools', date: 'Personal project', location: 'Server monitoring', image: 'vigil-replay',
-    summary: 'A terminal dashboard that flags memory pressure, tracks game server lag and replays the last 24 hours of activity.',
+    category: 'Developer tools', date: 'Personal project', location: 'Server monitoring', image: 'vigil-card',
+    summary: 'A terminal dashboard that tracks server lag and memory pressure with 24-hour replay.',
     description: 'I run a game server, websites and PostgreSQL on one machine. A service can approach its own memory limit while the host still has plenty of RAM. I built Vigil to see those limits alongside tick times, network latency and service logs in one SSH session.',
     flow: [
       ['Collect', 'Go collectors read Linux resource counters, check web endpoints and query PostgreSQL and Minecraft on separate schedules.'],
@@ -151,7 +151,7 @@ export const projects: Entry[] = [
       ['Vision', 'Vision takes a center crop and runs the 22-label Core ML model on the device.'],
       ['Results', 'SwiftUI displays the leading prediction. The app keeps the top three results and checks the top score against a user setting.'],
     ],
-    summary: 'An iPhone app that runs a custom image classifier on live camera frames using Vision and Core ML.',
+    summary: 'An iPhone app that identifies produce through the camera with a custom Core ML model.',
     description: 'I collected and labeled training images, trained a produce classifier and integrated it into a SwiftUI camera view. Inference runs on the device.',
     highlights: [
       'Vision center-crops each frame before passing it to Core ML. The app keeps the top three predictions and adds the leading label to the detection list when it clears a configurable threshold.',
@@ -178,7 +178,7 @@ Tomato        tomato`,
       ['Calendar', 'Local YAML files provide the accrual settings, holidays and existing trips.'],
       ['Forecast', 'Go sorts trips by start date and simulates accrual and time off up to the requested date.'],
     ],
-    summary: 'A Go terminal app for forecasting PTO balances and planning trips.',
+    summary: 'A terminal app that forecasts your PTO balance for upcoming trips.',
     description: 'A trip can fit today’s balance and still leave too little time for a later booking. I built a terminal planner that checks future commitments before saving a trip.',
     highlights: [
       'The Go calculation sorts trips by start date, applies accruals every 14 days and caps the running balance.',

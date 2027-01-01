@@ -6,9 +6,11 @@ import { education, email, experiences, github, linkedin, portrait, projects, re
 import './styles.css';
 import { observePortfolio, track } from './telemetry';
 
-type IconName = 'grid' | 'list' | 'github' | 'linkedin' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
+type IconName = 'arrow' | 'search' | 'grid' | 'list' | 'github' | 'linkedin' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
+    arrow: <path d="M4 12h16m-7-7 7 7-7 7" />,
+    search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>,
     grid: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
     list: <path d="M4 6h2m3 0h11M4 12h2m3 0h11M4 18h2m3 0h11" />,
     github: <><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.4 3.4 0 0 0-1-2.7c3.3-.4 6.7-1.6 6.7-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4S17.8-.4 15 1.5a13.7 13.7 0 0 0-6 0C6.2-.4 4.9 0 4.9 0a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.4 6.9 6.7 7.3A3.4 3.4 0 0 0 9 18v4" transform="translate(0 1) scale(.94)" /></>,
@@ -88,8 +90,7 @@ function responsiveImage(name: string) {
     width: 800,
     height: name === 'georgia-tech-campus' ? 600 : name === 'asu-campus' ? 334 : 533,
     srcSet: [480, 800, 1200].map(width => `${file(width)} ${width}w`).join(', '),
-    sizes: name === 'vigil-replay' ? '(max-width: 800px) 100vw, 680px' : name.endsWith('campus') ? '(max-width: 600px) 100vw, (max-width: 1300px) 50vw, 610px'
-      : '(max-width: 600px) 100vw, (max-width: 1150px) 50vw, 400px',
+    sizes: 'auto, (max-width: 600px) 100vw, (max-width: 1300px) 50vw, 610px',
   };
 }
 
@@ -97,7 +98,14 @@ export function App({ initial }: { initial?: Entry }) {
   useEffect(observePortfolio, []);
   const [category, setCategory] = useState('All');
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
-  const visible = category === 'All' ? projects : projects.filter(project => project.category === category);
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('default');
+  const search = query.trim().toLowerCase();
+  const matches = projects.filter(project =>
+    [project.title, project.category, project.location, project.summary, ...project.tags]
+      .some(value => value.toLowerCase().includes(search)));
+  const visible = matches.filter(project => category === 'All' || project.category === category);
+  if (sort !== 'default') visible.sort((a, b) => a.title.localeCompare(b.title, 'en') * (sort === 'asc' ? 1 : -1));
   const [selected, setSelected] = useState<Entry | null>(initial ?? null);
   useEffect(() => {
     const restore = () => setSelected(projects.find(p => projectPath(p) === location.pathname) ?? null);
@@ -249,21 +257,42 @@ export function App({ initial }: { initial?: Entry }) {
           <div className="project-filters" role="group" aria-label="Filter projects">
             {['All', ...new Set(projects.map(project => project.category))].map(label =>
               <button key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>
-                {label} <span>{label === 'All' ? projects.length : projects.filter(project => project.category === label).length}</span>
+                {label} <span>{label === 'All' ? matches.length : matches.filter(project => project.category === label).length}</span>
               </button>)}
           </div>
+          <label className="project-search">
+            <Icon name="search" size={17} />
+            <input type="search" aria-label="Search projects" placeholder="Search projects" value={query} onChange={event => setQuery(event.target.value)} />
+          </label>
+          <select aria-label="Sort projects" value={sort} onChange={event => setSort(event.target.value)}>
+            <option value="default">Featured</option>
+            <option value="asc">A to Z</option>
+            <option value="desc">Z to A</option>
+          </select>
           <div className="layout-switch" role="group" aria-label="Project layout">
             {(['grid', 'list'] as const).map(mode => <button key={mode} aria-label={mode === 'grid' ? 'Grid view' : 'List view'} title={mode === 'grid' ? 'Grid view' : 'List view'} aria-pressed={layout === mode} onClick={() => setLayout(mode)}><Icon name={mode} /></button>)}
           </div>
         </div>
-        <div className={`project-grid layout-${layout}${category === 'All' ? ' show-feature' : ''}`}>{visible.map(entry => <a href={projectPath(entry)} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
+        {!visible.length && <div className="project-empty">
+          <p role="status">No projects match your filters.</p>
+          <button onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button>
+        </div>}
+        <div className={`project-grid layout-${layout}`}>{visible.map(entry => <a href={projectPath(entry)} aria-label={`Read ${entry.title} case study`} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           history.pushState({ portfolioDialog: true }, '', projectPath(entry));
           setSelected(entry);
         }}>
-          <div className="project-art"><img {...responsiveImage(entry.image)} alt="" loading="lazy" /><span className="project-image-label">{entry.category}</span><span className="expand-icon"><Icon name="plus" size={22} /></span></div>
-          <div className="project-copy"><span className="eyebrow">{entry.location}</span><h3>{entry.title}</h3><p>{entry.summary}</p><Tags tags={entry.tags.slice(0, 3)} /><span className="project-detail">Read case study <Icon name="plus" size={16} /></span></div>
+          <div className="project-art"><img {...responsiveImage(entry.image)} alt="" loading="lazy" /></div>
+          <div className="project-copy">
+            <span className="eyebrow">{layout === 'grid' ? entry.category : entry.location}</span>
+            <h3>{entry.title}</h3>
+            <p>{entry.summary}</p>
+            <div className="project-footer">
+              <Tags tags={entry.tags.slice(0, 3)} />
+              <span className="project-detail"><Icon name="arrow" size={22} /></span>
+            </div>
+          </div>
         </a>)}</div>
       </section>
 
