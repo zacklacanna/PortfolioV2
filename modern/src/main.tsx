@@ -45,7 +45,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
     return () => {
       document.body.style.overflow = previousOverflow;
       element.close();
-      const origin = document.querySelector<HTMLAnchorElement>('.project-' + entry.id);
+      const origin = document.querySelector<HTMLElement>((isProject ? '.project-' : '.experience-') + entry.id);
       if (origin) requestAnimationFrame(() => origin.focus({ preventScroll: true }));
       else previousFocus?.focus();
     };
@@ -59,13 +59,21 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
     <div className="dialog-top"><span className="eyebrow">{entry.category}</span><button className="icon-button" onClick={onClose} autoFocus aria-label="Close details"><Icon name="close" /></button></div>
     <div className="dialog-body">
       <h2 id="detail-title">{entry.title}</h2>
-      <p className="dialog-subtitle">{entry.subtitle}</p>
-      {isProject ? <Demonstration entry={entry} /> : <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>}
-      {entry.flow && <Architecture flow={entry.flow} />}
+      {!isProject && <>
+        <p className="dialog-subtitle">{entry.subtitle}</p>
+        <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>
+      </>}
       <p className="dialog-description">{entry.description}</p>
-      {entry.result && <p className="dialog-result">{entry.result}</p>}
-      {entry.highlights && <><h3>Engineering contributions</h3><ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul></>}
-      {entry.tradeoff && <><h3>Design tradeoff</h3><p className="dialog-description">{entry.tradeoff}</p></>}
+      <section className="dialog-decision">
+        <h3>Architecture decision</h3>
+        <p>{entry.decision}</p>
+      </section>
+      {isProject && <Demonstration entry={entry} />}
+      {entry.flow && <Architecture flow={entry.flow} />}
+      {entry.result && <details className="dialog-notes"><summary>Performance measurements</summary><p>{entry.result}</p></details>}
+      {entry.highlights && <details className="dialog-notes"><summary>Engineering contributions</summary>
+        <ul>{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+      </details>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
       {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map(({ src, caption }) => <figure key={src}>

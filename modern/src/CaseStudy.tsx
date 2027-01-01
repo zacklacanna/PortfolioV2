@@ -45,7 +45,7 @@ function ForecastReplay() {
         }} />
       </div>
     </div>
-    <figcaption>Recorded terminal output, condensed for mobile. Moving from January 1 to January 31 adds two four-hour accruals, taking the balance from 60 to 68 hours.</figcaption>
+    <figcaption>In this recording, two four-hour accruals take January’s balance from 60 to 68 hours.</figcaption>
   </figure>;
 }
 
