@@ -1,0 +1,128 @@
+% Zack LaCanna resume
+% Edit the content below, then run:
+%   tectonic Zachary_LaCanna_Resume.tex
+% Keep the compiled PDF to one page. If new content spills over, first trim
+% older bullets; adjust the layout settings only if needed.
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[margin=0.68in,top=0.55in,bottom=0.53in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{bodygray}{HTML}{555555}
+\definecolor{heading}{HTML}{303030}
+\color{bodygray}
+
+% Reusable formatting. Most updates only need changes in the content below.
+\newlength{\sectiontitlewidth}
+\newcommand{\ressection}[1]{%
+  \vspace{1.3em}%
+  \settowidth{\sectiontitlewidth}{{\fontsize{15}{17}\selectfont\bfseries #1}}%
+  {\color{heading}\fontsize{15}{17}\selectfont\bfseries #1}%
+  \hspace{0.45em}{\color{heading}\rule[0.45ex]{\dimexpr\linewidth-\sectiontitlewidth-0.45em\relax}{0.4pt}}\par
+  \vspace{0.5em}%
+}
+\newcommand{\entryname}[1]{{\fontsize{10.5}{12.5}\selectfont\bfseries\color{heading}#1}}
+\newcommand{\job}[4]{%
+  \entryname{#1}\hfill{\itshape #2}\par
+  {\small\scshape\color{heading}#3}\hfill{\small\itshape #4}\par
+  \vspace{0.2em}%
+}
+\newcommand{\project}[3]{%
+  \entryname{#1}\enspace{\small\textbar\enspace #2}\hfill{\small\itshape #3}\par
+  \vspace{0.2em}%
+}
+\newenvironment{resumeitems}{%
+  \begin{itemize}[leftmargin=1.05em,label=\textbullet,itemsep=2pt,topsep=1pt,parsep=0pt,partopsep=0pt]\raggedright
+}{\end{itemize}}
+\newcommand{\skill}[2]{{\color{heading}\textbf{#1}} & #2\\}
+
+\begin{document}
+\begin{center}
+  {\color{heading}\fontsize{30}{33}\selectfont\bfseries Zack LaCanna}\par
+  \vspace{0.25em}
+  {\small\href{mailto:zacklacanna23@gmail.com}{zacklacanna23@gmail.com}
+  \quad\textbar\quad
+  \href{https://www.zacklacanna.dev}{www.zacklacanna.dev}
+  \quad\textbar\quad
+  \href{https://www.linkedin.com/in/zacklacanna/}{linkedin.com/in/zacklacanna}}
+\end{center}
+\vspace{-0.5em}
+
+\ressection{Work Experience}
+
+\job{Northrop Grumman}{Chandler, AZ}{Software Engineer II}{Feb. 2026--Present}
+\begin{resumeitems}
+  \item Led design and development of the team's document retrieval framework: set the architecture, coordinated implementation, mentored an intern, and owned deployment.
+  \item Wrote a nightly pipeline that pulls engineering documents from the Teamcenter and IBM DOORS REST APIs, embeds them, and loads them into Qdrant so engineers can search by meaning and filter by metadata.
+  \item Building a workflow on top of the framework that applies department software standards during code generation, testing, static analysis, and code review.
+  \item Built a Linux operations tool for systemd jobs, log collection, deployments, health monitoring, and alerts, and used Ansible to automate VM provisioning.
+  \item Deployed containerized services across isolated tenant environments and automated GitLab upgrades with health checks and migration validation.
+\end{resumeitems}
+
+\vspace{0.7em}
+\job{Range Automation Systems}{Scottsdale, AZ}{Full-Stack Engineer I}{Jan. 2024--Feb. 2026}
+\begin{resumeitems}
+  \item Launched a Blazor app for monitoring and controlling machines at 50+ driving ranges in real time.
+  \item Replaced polling with WebSocket APIs built on Lambda, DynamoDB, and Cognito, so operators see a machine's status as soon as it changes.
+  \item Wrote C\# and VB.NET services that run 40+ machines per venue; they handled a 50\% increase in active machines with no new backend infrastructure.
+  \item Designed API Gateway endpoints and Lambda pipelines that gave all 50+ venues one standard way to send telemetry and receive commands.
+  \item Built a Python OCR system that sorts golf balls by brand and color in real time, raising throughput by 500\%.
+\end{resumeitems}
+
+\vspace{0.7em}
+\job{Circle.ooo}{Tempe, AZ}{Software Engineer}{May 2023--Dec. 2023}
+\begin{resumeitems}
+  \item Led development of tap-to-share in Circle's Flutter app, using Nearby Connections on Android and Multipeer Connectivity on iOS behind one shared UI.
+  \item Wrote an algorithm to estimate the distance between two phones and cut profile sharing down to a single tap.
+\end{resumeitems}
+
+\ressection{Projects}
+\project{Vigil}{Server monitoring dashboard}{Go, Bubble Tea, Linux}
+\begin{resumeitems}
+  \item Built a Go terminal dashboard that tracks each service's memory, Minecraft tick times, and network latency, with 24-hour replay and SSH queries that coding agents use instead of their own health checks.
+  \item Kept a day of history in about 5 MB with in-memory readings and per-minute summaries; the recorder averaged 0.52\% of one CPU core over a 12-hour production run.
+\end{resumeitems}
+
+\vspace{0.55em}
+\project{Produce Identifier}{iPhone image classifier}{Swift, Core ML, Vision}
+\begin{resumeitems}
+  \item Trained a 22-label Core ML classifier on images I labeled and built an iPhone app that identifies produce from the live camera feed on the device, with 9.6 ms median inference on an Apple M3 CPU.
+\end{resumeitems}
+
+\vspace{0.55em}
+\project{WorkWins}{Work accomplishment journal}{Swift, SwiftUI, SwiftData}
+\begin{resumeitems}
+  \item Built an offline iPhone app for logging work accomplishments as they happen and exporting them as Markdown drafts for performance reviews, with JSON backups that are fully checked before a restore.
+\end{resumeitems}
+
+\vspace{0.55em}
+\project{AwayPlan}{PTO forecaster}{Go, Bubble Tea, YAML}
+\begin{resumeitems}
+  \item Built a Go terminal app that forecasts PTO trip by trip, adding accrual up to the cap, and won't save a trip that would push the balance below zero.
+\end{resumeitems}
+
+\ressection{Education}
+\entryname{Georgia Institute of Technology}\hfill{\small\scshape M.S. in Computer Science (in progress)}\par
+\vspace{0.3em}
+\entryname{Arizona State University}\hfill{\small\scshape B.S. in Computer Science}\par
+
+\ressection{Technical Skills}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{0.7em}}>{\raggedright\arraybackslash}X@{}}
+  \skill{Languages}{C\#, Go, Python, Java, C++, JavaScript, SQL, C, Swift, Dart}
+  \skill{Back-End \& Cloud}{ASP.NET, Blazor, Node.js, AWS (Lambda, API Gateway, DynamoDB, Cognito, EC2)}
+  \skill{Data \& ML}{Qdrant, TensorFlow, PyTorch, OpenCV, Tesseract, pandas, NumPy}
+  \skill{Infrastructure}{Linux, systemd, Ansible, Docker, GitLab}
+  \skill{Tools}{Git, Flutter, Teamcenter, IBM DOORS}
+\end{tabularx}
+
+\end{document}

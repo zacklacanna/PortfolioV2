@@ -1,6 +1,13 @@
 {
-  "latest": "2027-01-01-r2",
+  "latest": "2027-01-01-r3",
   "versions": [
+    {
+      "id": "2027-01-01-r3",
+      "label": "January 1, 2027 (Projects and layout)",
+      "pages": 1,
+      "publishedAt": "2027-01-01T18:47:44.406Z",
+      "sha256": "8c10df6b9131b8fab13f8204424bcad3819e4ddbc6fc520fa31f86a86f570f09"
+    },
     {
       "id": "2027-01-01-r2",
       "label": "January 1, 2027 (Revised)",
