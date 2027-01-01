@@ -152,6 +152,8 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 .dialog-decision { border-left: 3px solid var(--accent); padding-left: 16px; }
 .dialog-body .dialog-decision h3 { color: var(--accent); margin-bottom: 4px; }
 .dialog-notes summary { cursor: pointer; color: var(--text); padding-block: 10px; }
+.dialog-notes h3 { color: var(--text); }
+.dialog-notes li::marker { color: var(--accent); }
 .dialog-notes ul { padding-left: 22px; margin: 0; }
 .dialog-notes li + li { margin-top: 8px; }
 .dialog-body h3 { font-size: .875rem; font-weight: 500; margin-bottom: 15px; }
@@ -258,7 +260,7 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .experience-card { padding: 16px; gap: 12px; }
   .card-bottom { padding-top: 10px; gap: 6px; }
   .job-summary { font-size: .9375rem; }
-  .job-points { display: none; }
+  .job-points { gap: 6px; font-size: .875rem; }
   .toolkit { margin-top: 24px; }
   .toolkit dd { margin-top: 0; }
   .toolkit dl { gap: 10px; font-size: .875rem; }

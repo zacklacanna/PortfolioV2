@@ -53,6 +53,7 @@ export type Entry = {
   tags: string[];
   links: { label: string; url: string }[];
   gallery?: { src: string; caption: string }[];
+  cardPoints?: string[];
   highlights?: string[];
   result?: string;
   decision: string;
@@ -64,16 +65,22 @@ export const experiences: Entry[] = [
   {
     id: 'northrop', title: 'Northrop Grumman', subtitle: 'Software Engineer II',
     category: 'Software engineering', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
-    summary: 'Led the team’s document retrieval framework from architecture through deployment and mentored an intern.',
-    description: 'Our team needed to find engineering documents across Teamcenter and IBM DOORS. I led the rollout of a single search tool so engineers could find relevant passages even when the wording differed.',
-    decision: 'I indexed text and metadata together in Qdrant so engineers could narrow a search by document attributes. Nightly imports mean changes appear after the next run.',
-    highlights: [
-      'Integrated Teamcenter and IBM DOORS APIs to ingest documents nightly and index content and metadata in Qdrant for filtered semantic search.',
-      'Built a Linux operations tool for systemd job control, logging, deployment and health alerts.',
-      'Automated VM provisioning with Ansible and GitLab upgrades with health checks and migration validation.',
-      'I’m developing a workflow that applies department standards during code generation, testing and review using the retrieval framework.',
+    summary: 'Led the design and deployment of a search system that lets engineers find documents across Teamcenter and IBM DOORS.',
+    cardPoints: [
+      'Coordinated implementation, mentored an intern and built the nightly indexing pipeline.',
+      'Automated VM provisioning and GitLab upgrades across secured environments.',
     ],
-    tags: ['Go', 'Python', 'Qdrant', 'Ansible', 'Linux', 'Docker', 'GitLab', 'systemd'],
+    description: 'I led the design and development of our team’s document retrieval framework. I set the architecture, coordinated implementation, mentored an intern and owned deployment. Engineers can now find relevant passages across Teamcenter and IBM DOORS even when their search terms differ from the document wording.',
+    decision: 'I stored text embeddings alongside document metadata in Qdrant so engineers can combine semantic search with filters. Nightly indexing means edits appear after the next run.',
+    highlights: [
+      'Built a backend that retrieves engineering documents through the Teamcenter and IBM DOORS REST APIs each night, transforms the text and indexes embeddings and metadata in Qdrant.',
+      'I’m building a workflow that uses the framework to apply department software standards during code mapping, code generation, unit and end-to-end testing, static analysis and code reviews.',
+      'Built a single Linux operations tool to control systemd jobs, collect logs, deploy services, monitor health and send alerts.',
+      'Used Ansible to automate VM provisioning and reproduce environment configurations across secured environments.',
+      'Deployed and maintained containerized services for isolated tenants. Managed authentication, authorization, service accounts, permissions and configuration for each tenant.',
+      'Automated upgrades for containerized GitLab services. The workflow validates upgrade paths, checks live VM and application health, verifies services and confirms migrations completed.',
+    ],
+    tags: ['Go', 'Python', 'Qdrant', 'Ansible', 'Linux', 'Docker', 'GitLab', 'systemd', 'REST APIs'],
     links: [{ label: 'Company website', url: 'https://www.northropgrumman.com' }],
   },
   {
@@ -85,15 +92,19 @@ export const experiences: Entry[] = [
       ['Dashboard', 'The Blazor dashboard shows live bay status and sends commands back to the machines.'],
     ],
     summary: 'Built and launched a Blazor app for live monitoring and remote control of driving-range equipment across 50+ venues.',
-    description: 'Operators needed to spot equipment problems and control machines remotely across 50+ driving ranges. I built a live dashboard that let them check each bay and send commands from one screen.',
-    decision: 'I replaced repeated status checks with WebSocket updates. The backend supported 50% more active machines on the same infrastructure.',
+    cardPoints: [
+      'My backend services controlled 40+ machines per venue and supported 50% more active machines on the same infrastructure.',
+      'Replaced polling with real-time WebSocket updates and built a Python OCR system to sort golf balls by brand and color.',
+    ],
+    description: 'I built and launched a Blazor application that let operators at 50+ driving ranges check each bay and control equipment remotely. The C# and VB.NET services I built and maintained supported a 50% increase in active machines without additional backend infrastructure.',
+    decision: 'I designed and deployed WebSocket APIs to replace polling so operators received updates as machine status changed. AWS Lambda routed events, DynamoDB tracked connections and Cognito authenticated operators.',
     highlights: [
-      'Replaced polling with WebSocket updates using AWS Lambda, DynamoDB connection state and Cognito authentication.',
-      'Built C# and VB.NET services to handle machine commands, errors and usage tracking for 40+ machines per venue.',
-      'Developed a Python OCR application to sort golf balls by brand and color in real time.',
+      'Designed and managed AWS API Gateway integrations, REST endpoints and Lambda pipelines to standardize how 50+ venues sent telemetry and handled client-specific commands.',
+      'Improved reliability by handling start and stop commands, errors and usage tracking for 40+ machines per venue in C# and VB.NET services.',
+      'Built a Python application that used optical character recognition (OCR) to automate real-time golf ball sorting by brand and color.',
       'Trained a sequence-to-sequence model to analyze equipment error logs.',
     ],
-    tags: ['C#', 'Blazor', 'AWS Lambda', 'WebSockets', 'DynamoDB', 'Cognito', 'Python', 'TensorFlow', 'VB.NET'],
+    tags: ['C#', 'Blazor', 'AWS Lambda', 'WebSockets', 'API Gateway', 'DynamoDB', 'Cognito', 'Python', 'TensorFlow', 'VB.NET'],
     links: [],
     gallery: [
       { src: rangeDashboard, caption: 'Equipment dashboard with usage trends and operating totals.' },
@@ -104,8 +115,8 @@ export const experiences: Entry[] = [
   {
     id: 'circle', title: 'Circle.ooo', subtitle: 'Software Engineer',
     category: 'Mobile development', date: 'May 2023 to Dec 2023', location: 'Tempe, AZ', image: circle,
-    summary: 'Built phone proximity detection and cross-platform profile sharing in Flutter.',
-    description: 'At events, attendees needed to share profiles with the person next to them. I built proximity detection and a sharing menu so they could exchange profiles directly from their phones.',
+    summary: 'Led development of part of Circle’s Flutter app and simplified how attendees shared profiles.',
+    description: 'At events, attendees needed to share profiles with the person next to them. I developed an algorithm to estimate the distance between two phones and simplified the sharing menu so attendees could exchange profiles with a tap.',
     decision: 'I built the shared interface in Flutter and used Nearby Connections on Android and Multipeer Connectivity on iOS for wireless exchange.',
     tags: ['Flutter', 'Dart', 'NFC', 'Bluetooth Low Energy', 'Android', 'iOS', 'Git'],
     links: [{ label: 'Company website', url: 'https://www.circle.ooo' }],

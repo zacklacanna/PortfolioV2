@@ -71,9 +71,9 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       {isProject && <Demonstration entry={entry} />}
       {entry.flow && <Architecture flow={entry.flow} />}
       {entry.result && <details className="dialog-notes"><summary>Performance measurements</summary><p>{entry.result}</p></details>}
-      {entry.highlights && <details className="dialog-notes"><summary>Engineering contributions</summary>
+      {entry.highlights && <section className="dialog-notes"><h3>Engineering contributions</h3>
         <ul>{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
-      </details>}
+      </section>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
       {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map(({ src, caption }) => <figure key={src}>
@@ -220,7 +220,7 @@ export function App({ initial }: { initial?: Entry }) {
         <div className="hero-copy">
           <p className="eyebrow intro-label">Software Engineer II at Northrop Grumman</p>
           <h1>Zack LaCanna<span>.</span></h1>
-          <p className="hero-description">I led my team’s document retrieval system from design through deployment. Previously, I built software to monitor and control equipment at 50+ driving ranges.</p>
+          <p className="hero-description">At Northrop Grumman, I led the development of a search system for engineering documents. Previously, I built software for 50+ driving ranges that supported 50% more active machines on the same infrastructure.</p>
           <div className="hero-buttons">
             <a href="#experience" className="button button-primary">View experience</a>
             <a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a>
@@ -245,7 +245,7 @@ export function App({ initial }: { initial?: Entry }) {
             <span><span className="card-date">{entry.date}</span><strong>{entry.title}</strong><span className="role">{entry.subtitle}</span></span>
           </span>
           <span className="job-summary">{entry.summary}</span>
-          {entry.highlights && <span className="job-points">{entry.highlights.slice(0, 2).map(point => <span key={point}>{point}</span>)}</span>}
+          {entry.cardPoints && <span className="job-points">{entry.cardPoints.map(point => <span key={point}>{point}</span>)}</span>}
           <span className="card-bottom"><span>{entry.tags.slice(0, 4).join(' · ')}</span><span className="detail-label">View details <Icon name="plus" size={16} /></span></span>
         </button>)}</div>
         <div className="toolkit">
