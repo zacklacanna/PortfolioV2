@@ -1,6 +1,13 @@
 {
-  "latest": "2027-01-01",
+  "latest": "2027-01-01-r2",
   "versions": [
+    {
+      "id": "2027-01-01-r2",
+      "label": "January 1, 2027 (Revised)",
+      "pages": 1,
+      "publishedAt": "2027-01-01T18:31:14.497Z",
+      "sha256": "b60fa22b6f4ec3560fe6f5decf52c9ae107ddffe9120d65da4a7a13410706abb"
+    },
     {
       "id": "2027-01-01",
       "label": "January 1, 2027",
