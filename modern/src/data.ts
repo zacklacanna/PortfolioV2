@@ -135,7 +135,7 @@ export const projects: Entry[] = [
     decision: 'I keep recent readings in full detail, then save each minute’s average and worst status. That keeps 24 hours of history compact, though brief spikes can look smaller.',
     flow: [
       ['Collect', 'Go checks each service against its own memory limit and samples Minecraft tick times and network latency.'],
-      ['Record', 'One recorder feeds every open dashboard so extra sessions don’t repeat the checks.'],
+      ['Record', 'One recorder feeds every open dashboard so extra sessions don’t repeat the checks. Coding agents query it over SSH for one service’s status or its recent deploys and restarts instead of writing their own health checks.'],
       ['Replay', 'I can line up a lag spike with the service logs from that moment.'],
     ],
     result: 'In a 12-hour production run, the recorder used 231 CPU seconds over 44,450 seconds of elapsed time, averaging 0.52% of one CPU core. This measurement excludes the interactive dashboard.',
