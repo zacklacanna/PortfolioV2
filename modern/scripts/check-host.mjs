@@ -77,6 +77,12 @@ for (const [, path] of cases) {
   const html = await (await get(path, publicHost)).text();
   assert(html.includes('rel="canonical" href="' + url + '"'));
   assert.match(html, /<dialog open/);
+  const dialog = html.slice(html.indexOf('<dialog'), html.indexOf('</dialog>'));
+  assert.match(dialog, /class="demo"/);
+  assert(dialog.indexOf('class="demo"') < dialog.indexOf('class="dialog-description"'));
+  assert.match(dialog, /class="flow"/);
+  assert.match(dialog, /href="mailto:/);
+  assert.match(dialog, /href="https:\/\/resume.zacklacanna.dev\/latest.pdf"/);
   const social = new URL(html.match(/property="og:image" content="([^"]+)"/)[1]);
   assert.equal((await get(social.pathname, publicHost)).headers.get('content-type'), 'image/jpeg');
 }
