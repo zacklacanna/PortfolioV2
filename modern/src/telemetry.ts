@@ -24,7 +24,8 @@ export function track(kind: 'page' | 'section' | 'detail' | 'link' | 'engagement
 }
 export function observePortfolio() {
   const landing = ['#about','#experience','#education','#projects','#contact'].includes(location.hash) ? location.hash : '';
-  track('page', 'portfolio' + landing, true);
+  const project = /^\/v3\/projects\/(produce|awayplan|workwins)\.html$/.exec(location.pathname);
+  track('page', project ? 'project:' + project[1] : 'portfolio' + landing, true);
   const sections = [...document.querySelectorAll<HTMLElement>('main > section[id]')];
   const timers = new Map<Element, ReturnType<typeof setTimeout>>();
   const observer = new IntersectionObserver(entries => {
@@ -64,11 +65,11 @@ export function observePortfolio() {
     const url = new URL(link.href, location.href);
     let target = '';
     if (url.hostname === 'resume.zacklacanna.dev') target = 'resume';
-    else if (url.hostname === 'github.com') target = url.pathname === '/zacklacanna/AwayPlan' ? 'github-awayplan' : 'github';
+    else if (url.hostname === 'github.com') target = url.pathname.startsWith('/zacklacanna/AwayPlan') ? 'github-awayplan' : url.pathname === '/zacklacanna/PortfolioV2' ? 'github-portfolio' : 'github';
     else if (url.hostname === 'linkedin.com' || url.hostname.endsWith('.linkedin.com')) target = 'linkedin';
     else if (url.protocol === 'mailto:') target = 'email';
     else if (url.origin === location.origin && url.hash) target = url.hash;
-    else if (url.protocol === 'https:') target = url.hostname;
+    else if (url.protocol === 'https:' && url.origin !== location.origin) target = url.hostname;
     if (target) track('link',target);
   };
   document.addEventListener('click',click);

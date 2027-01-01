@@ -2,9 +2,8 @@ import { mkdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { projects, portrait, github, linkedin, render, projectPath } from '../node_modules/.portfolio/render.js';
+import { projects, portrait, base, metadata, render, projectPath } from '../node_modules/.portfolio/render.js';
 
-const base = 'https://www.zacklacanna.dev';
 const template = await readFile('dist/index.html', 'utf8');
 const asset = url => 'dist/' + url.slice('/v3/'.length);
 const script = template.match(/src="(\/v3\/assets\/index-[^"]+\.js)"/)[1];
@@ -24,16 +23,11 @@ await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#141
 const urls = [];
 for (const project of [undefined, ...projects]) {
   const path = project ? projectPath(project) : '/';
-  const url = base + path;
+  const { url, title, description, image, schema } = metadata(project);
   urls.push(url);
-  const title = project ? project.title + ' · Zack LaCanna' : 'Zack LaCanna · Software Engineer';
-  const description = project?.summary ?? 'Software Engineer II at Northrop Grumman. Explore my work in document retrieval, infrastructure automation and real-time equipment control.';
-  const image = project ? 'projects/' + project.id + '.jpg' : 'portfolio.jpg';
   if (project) {
     await sharp('src/assets/generated/' + project.image + '-1200.webp').resize(1200, 630).jpeg().toFile('dist/' + image);
   }
-  const schema = project ? { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: project.title, description, url, author: { '@type': 'Person', name: 'Zack LaCanna' } }
-    : { '@context': 'https://schema.org', '@type': 'Person', name: 'Zack LaCanna', jobTitle: 'Software Engineer II', url, sameAs: [github, linkedin] };
   const markup = render(project);
   for (const [, file] of markup.matchAll(/(?:src|href)="(\/v3\/assets\/[^"]+)"/g)) await stat(asset(file));
   const html = template.replace(/<title>.*<\/title>/, `<title>${title}</title>

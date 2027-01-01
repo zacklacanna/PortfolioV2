@@ -13,6 +13,10 @@ function collector({dnt='0',gpc=false}={}) {
   context.document=doc;vm.runInNewContext(js,context);
   return {context,events,doc,listeners,run:()=>context.exports.observePortfolio(),tick:()=>{now+=1000;intervals.forEach(fn=>fn());}};
 }
+const direct=collector();
+direct.context.location.pathname='/v3/projects/awayplan.html';
+direct.run();
+assert.equal(direct.events[0].target,'project:awayplan');
 const c=collector();const cleanup=c.run();
 assert.equal(c.events[0].browser,'Edge');assert.equal(c.events[0].os,'Windows');assert.equal(c.events[0].language,'en');
 assert.equal(c.events[0].referrer,'https://www.linkedin.com');assert.equal(c.events[0].campaign,'launch');

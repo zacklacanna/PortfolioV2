@@ -1,3 +1,5 @@
+import { Architecture, Demonstration } from './CaseStudy';
+import { base, metadata, projectPath } from './metadata';
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { education, email, experiences, github, linkedin, portrait, projects, resume, type Entry } from './data';
@@ -27,6 +29,7 @@ function Tags({ tags }: { tags: string[] }) {
 }
 
 function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void }) {
+  const isProject = projects.includes(entry);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current!;
@@ -38,7 +41,9 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
     return () => {
       document.body.style.overflow = previousOverflow;
       element.close();
-      previousFocus?.focus();
+      const origin = document.querySelector<HTMLAnchorElement>('.project-' + entry.id);
+      if (origin) origin.focus({ preventScroll: true });
+      else previousFocus?.focus();
     };
   }, []);
   return <dialog open data-entry-id={entry.id} ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onCancel={onClose} onClick={event => {
@@ -51,23 +56,27 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
     <div className="dialog-body">
       <h2 id="detail-title">{entry.title}</h2>
       <p className="dialog-subtitle">{entry.subtitle}</p>
-      <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>
+      {isProject ? <Demonstration entry={entry} /> : <div className="dialog-meta"><span>{entry.date}</span><span>{entry.location}</span></div>}
+      {entry.flow && <Architecture flow={entry.flow} />}
       <p className="dialog-description">{entry.description}</p>
       {entry.result && <p className="dialog-result">{entry.result}</p>}
       {entry.highlights && <><h3>Engineering contributions</h3><ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul></>}
       {entry.tradeoff && <><h3>Design tradeoff</h3><p className="dialog-description">{entry.tradeoff}</p></>}
-      {entry.demo && <figure className="demo"><figcaption>{entry.demo.caption}</figcaption><pre tabIndex={0}>{entry.demo.output}</pre></figure>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
       {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map(({ src, caption }) => <figure key={src}>
         <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={`Open full-size image. ${caption}`} loading="lazy" /></a>
         <figcaption>{caption}</figcaption>
       </figure>)}</div>}
+      {isProject && <nav className="case-links" aria-label="Contact Zack">
+        <a href={resume} target="_blank" rel="noreferrer">View resume</a>
+        <a href={resume + 'latest.pdf'} target="_blank" rel="noreferrer">PDF</a>
+        <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href={`mailto:${email}`}>Email Zack</a>
+      </nav>}
     </div>
   </dialog>;
 }
-
-export const projectPath = (entry: Entry) => `/v3/projects/${entry.id}.html`;
 
 const images = import.meta.glob<string>('./assets/generated/*.webp', { eager: true, import: 'default' });
 function responsiveImage(name: string) {
@@ -93,19 +102,25 @@ export function App({ initial }: { initial?: Entry }) {
   const closeDetails = () => {
     if (history.state?.portfolioDialog) return history.back();
     if (selected && projects.includes(selected)) {
-      history.replaceState(null, '', '/v3/#projects');
-      document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
+      history.replaceState(null, '', location.origin === base ? '/#projects' : '/v3/#projects');
+      document.querySelector('.project-' + selected.id)?.scrollIntoView({ behavior: 'instant', block: 'center' });
     }
     setSelected(null);
   };
   useEffect(() => {
     if (selected) track('detail', selected.id);
-    document.title = selected && projects.includes(selected)
-      ? `${selected.title} · Zack LaCanna` : 'Zack LaCanna · Software Engineer';
+    const { title, url, description, image, schema } = metadata(selected && projects.includes(selected) ? selected : undefined);
+    document.title = title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    for (const [key, value] of Object.entries({ title, url, description, image: base + '/v3/' + image })) {
+      document.querySelector(`meta[property="og:${key}"]`)?.setAttribute('content', value);
+    }
+    const json = document.querySelector('script[type="application/ld+json"]');
+    if (json) json.textContent = JSON.stringify(schema);
   }, [selected]);
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState('All projects');
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [theme, setTheme] = useState('dark');
@@ -164,8 +179,6 @@ export function App({ initial }: { initial?: Entry }) {
     try { await navigator.clipboard.writeText(email); track('link', 'email-copy'); setCopied(true); setCopyError(false); }
     catch { setCopyError(true); }
   };
-  const shownProjects = projects.filter(project => filter === 'All projects' || project.category === filter);
-  const projectFilters = ['All projects', ...new Set(projects.map(project => project.category))];
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
@@ -186,13 +199,14 @@ export function App({ initial }: { initial?: Entry }) {
         <div className="hero-copy">
           <p className="eyebrow intro-label">Software Engineer II at Northrop Grumman</p>
           <h1>Zack LaCanna<span>.</span></h1>
-          <p className="hero-description">I build backend systems and automate deployments. I led my team’s work on document retrieval, from design through rollout. Previously, I built software that lets operators monitor and control equipment at 50+ driving ranges.</p>
+          <p className="hero-description">I led my team’s document retrieval system from design through deployment. Previously, I built software to monitor and control equipment at 50+ driving ranges.</p>
           <div className="hero-buttons">
             <a href="#experience" className="button button-primary">View experience</a>
             <a href={resume} className="button button-secondary" target="_blank" rel="noreferrer"><Icon name="file" size={18} /> View resume</a>
           </div>
           <div className="hero-footnote">
             <span><Icon name="pin" size={16} /> Scottsdale, Arizona</span>
+            <a href={resume + 'latest.pdf'} target="_blank" rel="noreferrer">Resume PDF</a>
             <a href={github} target="_blank" rel="noreferrer"><Icon name="github" size={17} /> GitHub</a>
             <a href={linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={17} /> LinkedIn</a>
           </div>
@@ -225,9 +239,8 @@ export function App({ initial }: { initial?: Entry }) {
       </section>
 
       <section id="projects" className="projects section-shell section-space">
-        <div className="section-heading"><h2>Projects</h2><p>Personal projects in machine learning, developer tools, and mobile apps.</p></div>
-        <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(value => <button key={value} className={filter === value ? 'selected' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
-        <div className="project-grid">{shownProjects.map(entry => <a href={projectPath(entry)} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
+        <div className="section-heading"><h2>Projects</h2><a className="source-link" href={github + '/PortfolioV2'} target="_blank" rel="noreferrer">Portfolio source ↗</a></div>
+        <div className="project-grid">{projects.map(entry => <a href={projectPath(entry)} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           history.pushState({ portfolioDialog: true }, '', projectPath(entry));

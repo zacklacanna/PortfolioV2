@@ -1,4 +1,3 @@
-import terminal from './assets/awayplan.txt?raw';
 import today from './assets/wins-today.webp';
 import timeline from './assets/wins-timeline.webp';
 import portrait from './assets/zack-profile.webp';
@@ -58,6 +57,7 @@ export type Entry = {
   result?: string;
   tradeoff?: string;
   demo?: { caption: string; output: string };
+  flow?: [string, string][];
 };
 
 export const experiences: Entry[] = [
@@ -78,6 +78,11 @@ export const experiences: Entry[] = [
   {
     id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer I',
     category: 'Cloud & full-stack', date: 'Jan 2024 to Feb 2026', location: 'Scottsdale, AZ', image: range,
+    flow: [
+      ['Equipment', 'Operators monitor equipment status and send commands to driving-range machines.'],
+      ['AWS', 'Lambda handles WebSocket events. DynamoDB tracks connections and Cognito authenticates users.'],
+      ['Dashboard', 'The Blazor dashboard receives live status updates without polling the server.'],
+    ],
     summary: 'Built and launched a Blazor app for live monitoring and remote control of driving-range equipment across 50+ venues.',
     description: 'I led full-stack development for automated driving ranges. Operators use the Blazor dashboard to monitor equipment and control machines remotely across 50+ venues.',
     highlights: [
@@ -122,6 +127,11 @@ export const projects: Entry[] = [
   {
     id: 'produce', title: 'Produce Identifier', subtitle: 'Image classification from a live camera feed.',
     category: 'Machine learning', date: 'Personal project', location: 'Computer vision', image: 'produce-card-v2',
+    flow: [
+      ['Camera', 'AVFoundation supplies camera frames. A 150 ms interval limits how often classification starts.'],
+      ['Vision', 'Vision takes a center crop and runs the 22-label Core ML model on the device.'],
+      ['Results', 'SwiftUI displays the leading prediction. The app keeps the top three results and checks the top score against a user setting.'],
+    ],
     summary: 'An iPhone app that runs a custom image classifier on live camera frames using Vision and Core ML.',
     description: 'I collected and labeled training images, trained a produce classifier and integrated it into a SwiftUI camera view. Inference runs on the device.',
     highlights: [
@@ -129,6 +139,7 @@ export const projects: Entry[] = [
       'The bundled model has 22 labels, including a separate label for frames without produce.',
     ],
     tradeoff: 'I limit inference to one request every 150 ms to avoid processing every camera frame. This trades some responsiveness for less computation. The interval is a scheduling limit, not a prediction time.',
+    result: 'In one Apple M3 CPU run, 100 Vision requests took 9.6 ms at the median and 17.9 ms at the 95th percentile. A second run measured 4.5 ms and 4.7 ms respectively. I ran ten images through ten timed passes after one warm-up pass, using fresh requests and image data in memory. This measures Mac processing time only.',
     demo: {
       caption: 'Five individual test images processed with Vision on macOS. The model confused an apple with a potato and has no lemon label. These examples illustrate failure cases, not overall accuracy.',
       output: `Image         Top prediction
@@ -143,6 +154,11 @@ Tomato        tomato`,
   {
     id: 'awayplan', title: 'AwayPlan', subtitle: 'PTO forecasting and trip planning in the terminal.',
     category: 'Developer tools', date: 'Personal project', location: 'Terminal application', image: 'awayplan-card-v2',
+    flow: [
+      ['Terminal', 'Bubble Tea updates the selected date as each keystroke arrives and flags incomplete dates.'],
+      ['Calendar', 'Local YAML files provide the accrual settings, holidays and existing trips.'],
+      ['Forecast', 'Go sorts trips by start date and simulates accrual and time off up to the requested date.'],
+    ],
     summary: 'A Go terminal app for forecasting PTO balances and planning trips.',
     description: 'A trip can fit today’s balance and still leave too little time for a later booking. I built a terminal planner that checks future commitments before saving a trip.',
     highlights: [
@@ -150,13 +166,17 @@ Tomato        tomato`,
       'The trip calculation excludes holidays and scheduled Fridays off. The planner checks for overlapping dates and insufficient balances.',
     ],
     tradeoff: 'Local YAML files make the calendar easy to inspect and edit. The planner relies on the user to keep those files current across devices.',
-    demo: { caption: 'Captured Bubble Tea output with a sample balance of 48 hours and five accruals of four hours, bringing the forecast to 68 hours.', output: terminal },
     tags: ['Go', 'Bubble Tea', 'Terminal UI', 'YAML', 'CLI Design'],
-    links: [{ label: 'View on GitHub', url: 'https://github.com/zacklacanna/AwayPlan' }],
+    links: [{ label: 'GitHub repository', url: github + '/AwayPlan' }, { label: 'Forecast code', url: github + '/AwayPlan/blob/f64d4ab410b797d2cdef5ecc8bb350d19602ce46/pto/calculate.go' }],
   },
   {
     id: 'workwins', title: 'WorkWins', subtitle: 'An offline iPhone journal for work accomplishments.',
     category: 'Mobile apps', date: 'Personal project', location: 'Native iPhone app', image: 'workwins-card',
+    flow: [
+      ['Capture', 'A SwiftUI form saves a new accomplishment or converts a Momentum note into a linked win.'],
+      ['Storage', 'A versioned SwiftData store keeps entries on the phone. JSON restore validates records before merging by ID.'],
+      ['Review', 'Date filters select saved entries for a review draft that can be exported as Markdown.'],
+    ],
     summary: 'An offline iPhone app for recording work accomplishments and preparing review drafts.',
     description: 'I built an offline journal that turns daily accomplishments into review drafts. A Momentum note can become a completed win while keeping its original context.',
     highlights: [

@@ -1,6 +1,22 @@
 # Zack LaCanna portfolio
 
-The React + TypeScript + Vite portfolio lives in `modern/`. Both versions are packaged in the same ASP.NET Core app, which runs on the netcup VPS behind Caddy.
+[Live portfolio](https://www.zacklacanna.dev/) · [Resume](https://resume.zacklacanna.dev/) · [Deployment workflow](https://github.com/zacklacanna/PortfolioV2/actions/workflows/main_portfoliov2.yml)
+
+I built the portfolio with React, TypeScript and ASP.NET Core. Vite builds static pages for each project so a shared link includes the case study and its social preview before JavaScript loads. The browser hydrates the same components and keeps the URL, metadata and keyboard focus in sync as visitors navigate.
+
+## Engineering case studies
+
+| Project | What to inspect |
+| --- | --- |
+| [Produce Identifier](https://www.zacklacanna.dev/v3/projects/produce.html) | Vision prediction errors and [the CPU benchmark](scripts/benchmark-produce.swift) |
+| [AwayPlan](https://www.zacklacanna.dev/v3/projects/awayplan.html) | A date edit replayed from Bubble Tea output and the [Go forecast implementation](https://github.com/zacklacanna/AwayPlan/blob/f64d4ab410b797d2cdef5ecc8bb350d19602ce46/pto/calculate.go) |
+| [WorkWins](https://www.zacklacanna.dev/v3/projects/workwins.html) | A simulator recording with synthetic data, local persistence and restore decisions |
+
+The produce benchmark requires macOS, a local Core ML package and ten image paths. It loads the images into memory, warms up once per image and times ten more passes with fresh Vision requests. Two Apple M3 CPU runs measured 9.6 and 4.5 ms median latency, with 17.9 and 4.7 ms at the 95th percentile. These runs exclude camera capture and UI updates. The model and dataset are external to this repository.
+
+## Hosting
+
+ASP.NET Core serves the React portfolio, the original Blazor application and the resume viewer from the same VPS behind Caddy.
 
 | Hostname | Site at `/` |
 | --- | --- |
@@ -48,11 +64,13 @@ npm --prefix modern run check:host -- http://localhost:5022
 ## Edit content and design
 
 - `modern/src/data.ts`: experience, projects, descriptions, technology lists, social links, and resume hostname.
-- `modern/src/main.tsx`: page sections, navigation, filtering, dialogs, and theme behavior.
+- `modern/src/main.tsx`: page sections, navigation, dialogs, and theme behavior.
+- `modern/src/CaseStudy.tsx`: recording playback and interactive architecture diagrams.
+- `modern/src/metadata.ts`: shared page metadata for prerendering and navigation.
 - `modern/src/styles.css`: colors, typography, layouts, hover effects, and responsive styles.
 - `modern/src/assets/`: optimized WebP derivatives of the original `wwwroot` artwork and profile image. Original assets are preserved. Labels and screenshots in artwork are illustrative; the text in `data.ts` supplies project facts.
 
-Resume buttons on both portfolios open `https://resume.zacklacanna.dev/`. See the versioned resume workflow below. The new portfolio uses Google Fonts with local system font fallbacks.
+Resume buttons on both portfolios open `https://resume.zacklacanna.dev/`. See the versioned resume workflow below. Vite bundles DM Sans and Manrope locally.
 
 Detail dialogs support native focus containment, Escape, closing via the backdrop, and returning focus to the originating card. Motion follows the visitor’s reduced-motion preference. Theme selection is stored locally when browser storage is available. Contact links open email or external profiles; there is no contact-form backend.
 
