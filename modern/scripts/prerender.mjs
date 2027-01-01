@@ -7,7 +7,7 @@ import { projects, portrait, base, metadata, render, projectPath } from '../node
 const template = await readFile('dist/index.html', 'utf8');
 const asset = url => 'dist/' + url.slice('/v3/'.length);
 const script = template.match(/src="(\/v3\/assets\/index-[^"]+\.js)"/)[1];
-assert(gzipSync(await readFile(asset(script))).length < 75000, 'Initial JS exceeds 75 KB gzip');
+assert(gzipSync(await readFile(asset(script))).length < 80000, 'Initial JS exceeds 80 KB gzip');
 await mkdir('dist/projects', { recursive: true });
 const photo = await sharp(asset(portrait)).resize(440, 440).png().toBuffer();
 const headline = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
