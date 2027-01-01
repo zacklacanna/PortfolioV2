@@ -125,6 +125,25 @@ export const experiences: Entry[] = [
 
 export const projects: Entry[] = [
   {
+    id: 'vigil', title: 'Vigil', subtitle: 'Investigating a server slowdown over SSH.',
+    category: 'Developer tools', date: 'Personal project', location: 'Server monitoring', image: 'vigil-replay',
+    summary: 'A terminal dashboard that flags memory pressure, tracks game server lag and replays the last 24 hours of activity.',
+    description: 'I run a game server, websites and PostgreSQL on one machine. A service can approach its own memory limit while the host still has plenty of RAM. I built Vigil to see those limits alongside tick times, network latency and service logs in one SSH session.',
+    flow: [
+      ['Collect', 'Go collectors read Linux resource counters, check web endpoints and query PostgreSQL and Minecraft on separate schedules.'],
+      ['Record', 'One writer saves minute summaries and events. Open dashboards reuse its latest regional latency and tick readings.'],
+      ['Replay', 'I can step back to a slowdown, compare charts at the same time and search the journal up to that moment.'],
+    ],
+    highlights: [
+      'Compared each service’s cgroup memory usage with its own limit and estimated time to the limit from a 30-minute trend.',
+      'Separated stale readings and missing backup evidence from healthy checks.',
+      'Built a synthetic incident so visitors can investigate a lag spike without seeing private server data.',
+    ],
+    result: 'In a 12-hour production run, the recorder used 231 CPU seconds over 44,450 seconds of elapsed time, averaging 0.52% of one CPU core. This measurement excludes the interactive dashboard.',
+    tradeoff: 'I keep recent readings at full resolution and save minute averages with the worst status in each minute. That keeps a day of history compact, but short spikes can look smaller in replay.',
+    tags: ['Go', 'Bubble Tea', 'Linux', 'Lip Gloss', 'PostgreSQL', 'systemd'], links: [],
+  },
+  {
     id: 'produce', title: 'Produce Identifier', subtitle: 'Image classification from a live camera feed.',
     category: 'Machine learning', date: 'Personal project', location: 'Computer vision', image: 'produce-card-v2',
     flow: [

@@ -24,7 +24,7 @@ export function track(kind: 'page' | 'section' | 'detail' | 'link' | 'engagement
 }
 export function observePortfolio() {
   const landing = ['#about','#experience','#education','#projects','#contact'].includes(location.hash) ? location.hash : '';
-  const project = /^\/v3\/projects\/(produce|awayplan|workwins)\.html$/.exec(location.pathname);
+  const project = /^\/v3\/projects\/(produce|awayplan|workwins|vigil)\.html$/.exec(location.pathname);
   track('page', project ? 'project:' + project[1] : 'portfolio' + landing, true);
   const sections = [...document.querySelectorAll<HTMLElement>('main > section[id]')];
   const timers = new Map<Element, ReturnType<typeof setTimeout>>();

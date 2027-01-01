@@ -6,9 +6,11 @@ import { education, email, experiences, github, linkedin, portrait, projects, re
 import './styles.css';
 import { observePortfolio, track } from './telemetry';
 
-type IconName = 'github' | 'linkedin' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
+type IconName = 'grid' | 'list' | 'github' | 'linkedin' | 'file' | 'pin' | 'plus' | 'close' | 'sun' | 'moon' | 'menu' | 'copy' | 'check';
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
+    grid: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
+    list: <path d="M4 6h2m3 0h11M4 12h2m3 0h11M4 18h2m3 0h11" />,
     github: <><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.4 3.4 0 0 0-1-2.7c3.3-.4 6.7-1.6 6.7-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4S17.8-.4 15 1.5a13.7 13.7 0 0 0-6 0C6.2-.4 4.9 0 4.9 0a5.3 5.3 0 0 0-.1 4 5.7 5.7 0 0 0-1.5 4c0 5.7 3.4 6.9 6.7 7.3A3.4 3.4 0 0 0 9 18v4" transform="translate(0 1) scale(.94)" /></>,
     linkedin: <><rect x="3" y="8" width="4" height="13" rx="1" /><path d="M11 21V8h4v2c2-3 6-2 6 2v9m-6 0v-7" /><circle cx="5" cy="3.5" r="1.5" /></>,
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h6" /></>,
@@ -42,7 +44,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       document.body.style.overflow = previousOverflow;
       element.close();
       const origin = document.querySelector<HTMLAnchorElement>('.project-' + entry.id);
-      if (origin) origin.focus({ preventScroll: true });
+      if (origin) requestAnimationFrame(() => origin.focus({ preventScroll: true }));
       else previousFocus?.focus();
     };
   }, []);
@@ -86,13 +88,16 @@ function responsiveImage(name: string) {
     width: 800,
     height: name === 'georgia-tech-campus' ? 600 : name === 'asu-campus' ? 334 : 533,
     srcSet: [480, 800, 1200].map(width => `${file(width)} ${width}w`).join(', '),
-    sizes: name.endsWith('campus') ? '(max-width: 600px) 100vw, (max-width: 1300px) 50vw, 610px'
+    sizes: name === 'vigil-replay' ? '(max-width: 800px) 100vw, 680px' : name.endsWith('campus') ? '(max-width: 600px) 100vw, (max-width: 1300px) 50vw, 610px'
       : '(max-width: 600px) 100vw, (max-width: 1150px) 50vw, 400px',
   };
 }
 
 export function App({ initial }: { initial?: Entry }) {
   useEffect(observePortfolio, []);
+  const [category, setCategory] = useState('All');
+  const [layout, setLayout] = useState<'grid' | 'list'>('grid');
+  const visible = category === 'All' ? projects : projects.filter(project => project.category === category);
   const [selected, setSelected] = useState<Entry | null>(initial ?? null);
   useEffect(() => {
     const restore = () => setSelected(projects.find(p => projectPath(p) === location.pathname) ?? null);
@@ -239,8 +244,19 @@ export function App({ initial }: { initial?: Entry }) {
       </section>
 
       <section id="projects" className="projects section-shell section-space">
-        <div className="section-heading"><h2>Projects</h2><a className="source-link" href={github + '/PortfolioV2'} target="_blank" rel="noreferrer">Portfolio source ↗</a></div>
-        <div className="project-grid">{projects.map(entry => <a href={projectPath(entry)} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
+        <div className="section-heading"><h2>Projects</h2><a className="source-link" href={github + '/PortfolioV2'} target="_blank" rel="noreferrer" aria-label="Portfolio source on GitHub"><Icon name="github" /><span>Portfolio source ↗</span></a></div>
+        <div className="project-tools">
+          <div className="project-filters" role="group" aria-label="Filter projects">
+            {['All', ...new Set(projects.map(project => project.category))].map(label =>
+              <button key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>
+                {label} <span>{label === 'All' ? projects.length : projects.filter(project => project.category === label).length}</span>
+              </button>)}
+          </div>
+          <div className="layout-switch" role="group" aria-label="Project layout">
+            {(['grid', 'list'] as const).map(mode => <button key={mode} aria-label={mode === 'grid' ? 'Grid view' : 'List view'} title={mode === 'grid' ? 'Grid view' : 'List view'} aria-pressed={layout === mode} onClick={() => setLayout(mode)}><Icon name={mode} /></button>)}
+          </div>
+        </div>
+        <div className={`project-grid layout-${layout}${category === 'All' ? ' show-feature' : ''}`}>{visible.map(entry => <a href={projectPath(entry)} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           history.pushState({ portfolioDialog: true }, '', projectPath(entry));
