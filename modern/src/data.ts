@@ -103,12 +103,15 @@ export const experiences: Entry[] = [
       tradeoff: 'The backend has to keep track of who is connected, which polling never needed.',
     },
     highlights: [
+      'Led the Blazor app from development through launch, with live usage statistics, error tracking, member integration and remote start and stop controls.',
       'Designed and managed AWS API Gateway integrations, REST endpoints and Lambda pipelines to standardize how 50+ venues sent telemetry and handled client-specific commands.',
-      'Improved reliability by handling start and stop commands, errors and usage tracking for 40+ machines per venue in C# and VB.NET services.',
+      'Improved reliability by handling start and stop commands, errors and usage tracking for 40+ machines per venue in C# and VB.NET services. Connected those services to external APIs.',
+      'Deployed web app updates to EC2 instances across multiple AWS regions.',
       'Built a Python application that used optical character recognition (OCR) to automate real-time golf ball sorting by brand and color.',
-      'Trained a sequence-to-sequence model to analyze equipment error logs.',
+      'Trained a TensorFlow sequence-to-sequence model that analyzed CSV and PDF error logs, identified trends and generated recommendations for clients.',
+      'Built a Chrome extension in JavaScript that collected data from web pages and sent it to a local C# application for processing.',
     ],
-    tags: ['C#', 'Blazor', 'AWS Lambda', 'WebSockets', 'API Gateway', 'DynamoDB', 'Cognito', 'Python', 'TensorFlow', 'VB.NET'],
+    tags: ['C#', 'Blazor', 'AWS Lambda', 'WebSockets', 'API Gateway', 'DynamoDB', 'Cognito', 'EC2', 'Python', 'TensorFlow', 'VB.NET', 'JavaScript'],
     links: [],
     gallery: [
       { src: rangeDashboard, caption: 'Equipment dashboard with usage trends and operating totals.' },
