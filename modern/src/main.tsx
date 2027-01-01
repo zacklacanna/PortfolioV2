@@ -258,7 +258,7 @@ export function App({ initial }: { initial?: Entry }) {
         <div className="contact-links">{([{ name: 'GitHub', label: 'Source code', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Professional profile', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'Experience and education', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>
-    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="zL, back to top">zL</a><p>© {new Date().getFullYear()} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
+    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="zL, back to top">zL</a><p>© {import.meta.env.VITE_BUILD_YEAR} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
     {selected && <DetailDialog entry={selected} onClose={closeDetails} />}
   </>;
 }
