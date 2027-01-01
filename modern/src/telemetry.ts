@@ -64,7 +64,7 @@ export function observePortfolio() {
     const url = new URL(link.href, location.href);
     let target = '';
     if (url.hostname === 'resume.zacklacanna.dev') target = 'resume';
-    else if (url.hostname === 'github.com') target = 'github';
+    else if (url.hostname === 'github.com') target = url.pathname === '/zacklacanna/AwayPlan' ? 'github-awayplan' : 'github';
     else if (url.hostname === 'linkedin.com' || url.hostname.endsWith('.linkedin.com')) target = 'linkedin';
     else if (url.protocol === 'mailto:') target = 'email';
     else if (url.origin === location.origin && url.hash) target = url.hash;

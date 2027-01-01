@@ -45,6 +45,7 @@ const assets = await readdir(new URL('../../wwwroot/v3/assets/', import.meta.url
 for (const file of assets) {
   const response = await get(`/v3/assets/${file}`);
   assert.equal(response.status, 200, `${file} must be served`);
+  assert.match(response.headers.get('cache-control') || '', /immutable/);
   assert.doesNotMatch(response.headers.get('content-type') || '', /text\/html/, `${file} must not fall back to HTML`);
 }
 for (const path of ['/v3/assets/missing.js', '/v3/missing.png']) {
@@ -62,6 +63,22 @@ for (const hostname of ['www.zacklacanna.dev', 'zacklacanna.dev']) {
   assert.equal((await get('/missing.js', hostname)).status, 404);
   assert.equal((await get('/v3/assets/missing.js', hostname)).status, 404);
   assert.equal((await get('/', hostname, 'HEAD')).status, 200);
+}
+const publicHost = 'www.zacklacanna.dev';
+const sitemap = await (await get('/v3/sitemap.xml', publicHost)).text();
+assert.match(await (await get('/robots.txt', publicHost)).text(), /v3\/sitemap.xml/);
+const home = await (await get('/', publicHost)).text();
+assert.match(home, /<h1>/);
+const cases = [...home.matchAll(/href="(\/v3\/projects\/[^"]+\.html)"/g)];
+assert(cases.length > 0);
+for (const [, path] of cases) {
+  const url = 'https://' + publicHost + path;
+  assert(sitemap.includes(url));
+  const html = await (await get(path, publicHost)).text();
+  assert(html.includes('rel="canonical" href="' + url + '"'));
+  assert.match(html, /<dialog open/);
+  const social = new URL(html.match(/property="og:image" content="([^"]+)"/)[1]);
+  assert.equal((await get(social.pathname, publicHost)).headers.get('content-type'), 'image/jpeg');
 }
 const legacy = await get('/', 'v1.zacklacanna.dev');
 assert.equal(legacy.status, 200, 'v1 hostname must serve the original site');

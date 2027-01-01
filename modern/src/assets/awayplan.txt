@@ -1,0 +1,43 @@
+                             ██████╗ ████████╗ ██████╗
+                             ██╔══██╗╚══██╔══╝██╔═══██╗
+                             ██████╔╝   ██║   ██║   ██║
+                             ██╔═══╝    ██║   ██║   ██║
+                             ██║        ██║   ╚██████╔╝
+                             ╚═╝        ╚═╝    ╚═════╝
+
+        ┌─────────────────────────────────────────────────────────────────┐
+        │ Main Menu                                                       │
+        ├─────────────────────────────────────────────────────────────────┤
+        │ Welcome, Demo.                                                  │
+        │ Config loaded for Demo.                                         │
+        │                                                                 │
+        │ PTO date: 2027-01-31                                            │
+        │ PTO on date: 68.0 hours                                         │
+        │                                                                 │
+        │ Use arrows or h/j/k/l to move. Enter opens the selected screen. │
+        │ Press p to edit the PTO date calculator.                        │
+        │ Press q to quit.                                                │
+        └─────────────────────────────────────────────────────────────────┘
+
+   ┌──────────────────────────────────┐    ┌───────────────────────────────────┐
+   │ Trips                            │    │ Holidays                          │
+   ├──────────────────────────────────┤    ├───────────────────────────────────┤
+   │ Trip actions                     │    │ Holiday actions                   │
+   │                                  │    │                                   │
+   │ › Add Trip                       │    │   List Holidays                   │
+   │   Create a new trip and validate │    │   Review holiday days that should │
+   │     it against PTO rules.        │    │     not use PTO.                  │
+   │                                  │    │                                   │
+   │   List Trips                     │    │   Add Holiday                     │
+   │   View all saved trips in one    │    │   Add a company holiday or        │
+   │     place.                       │    │     personal no-PTO day.          │
+   │                                  │    │                                   │
+   │   Remove Trip                    │    │   Remove Holiday                  │
+   │   Delete a trip you no longer    │    │   Remove an existing holiday      │
+   │     need.                        │    │     entry.                        │
+   └──────────────────────────────────┘    │                                   │
+                                           │   Edit Config                     │
+                                           │   Update your saved PTO settings. │
+                                           └───────────────────────────────────┘
+
+                    Edit Config  Update your saved PTO settings.

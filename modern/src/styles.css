@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
+@font-face { font-family: 'DM Sans'; font-weight: 100 1000; font-display: swap; src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2'); }
 
 :root { font-family: 'DM Sans', sans-serif; color: #f4f1ed; background: #141414; font-synthesis: none; --bg: #141414; --panel: #1e1d1c; --text: #f4f1ed; --muted: #b4aea8; --line: #3b3734; --accent: #e8b18c; --accent-ink: #2b1b11; --header: #141414ed; --hover: #2d2926; color-scheme: dark; }
 :root[data-theme='light'] { --bg: #faf9f7; --panel: #fff; --text: #24211f; --muted: #6b625b; --line: #ded8d2; --accent: #994a25; --accent-ink: #fff; --header: #faf9f7ed; --hover: #f0ece8; color-scheme: light; color: var(--text); background: var(--bg); }
@@ -52,10 +53,6 @@ h1 > span { color: var(--accent); }
 .portrait-window { aspect-ratio: 1; overflow: hidden; }
 .portrait-window > img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-footnote a:hover { color: var(--accent); }
-.metrics { display: grid; grid-template-columns: .85fr 1fr 1fr 1.6fr; gap: 24px; align-items: center; padding-block: 24px; border-block: 1px solid var(--line); }
-.metrics p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .875rem; }
-.metrics p:not(.eyebrow) { display: flex; align-items: center; gap: 14px; }
-.metrics strong { color: var(--accent); font: 600 clamp(1.8rem, 3vw, 2.6rem) 'Manrope', sans-serif; letter-spacing: -.04em; }
 .job-heading { display: flex; align-items: center; gap: 16px; }
 .job-heading img { width: 72px; height: 72px; object-fit: cover; object-position: center bottom; border-radius: 12px; }
 .job-heading strong { display: block; font: 600 1.3rem/1.35 'Manrope', sans-serif; letter-spacing: -.025em; margin: 4px 0; }
@@ -177,8 +174,6 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .site-header { padding-inline: 36px; }
   .main-nav a { padding-inline: 14px; }
   .hero { gap: 40px; }
-  .metrics { grid-template-columns: 1fr 1fr 1.6fr; gap: 14px; }
-  .metrics .eyebrow { grid-column: 1 / -1; }
   .toolkit dl { grid-template-columns: repeat(2, 1fr); }
   h1 { font-size: 3.4rem; }
   .hero-footnote { gap: 8px; font-size: .75rem; }
@@ -242,8 +237,7 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
   .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .main-nav a { padding: 14px; border-radius: 8px; }
   .hero { grid-template-columns: 1fr; padding-block: 32px; gap: 28px; }
-  .metrics, .toolkit dl { grid-template-columns: 1fr; gap: 12px; }
-  .metrics strong { min-width: 70px; }
+  .toolkit dl { grid-template-columns: 1fr; gap: 12px; }
   .job-heading img { width: 50px; height: 50px; }
   .job-heading strong { font-size: 1.1rem; }
   .job-heading { gap: 10px; }
@@ -296,4 +290,13 @@ h2 { font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.22; letter-spacing: -.
 @media (max-width: 380px) {
   .contact-email { flex-wrap: wrap; }
   .contact-email > a { font-size: .9375rem; overflow-wrap: anywhere; }
+}
+#experience { padding-top: 38px; border-top: 1px solid var(--line); }
+.demo { margin: 0 0 28px; }
+.demo figcaption { color: var(--muted); font-size: .9375rem; line-height: 1.6; }
+.demo pre { background: #141414; color: #f0bb93; padding: 16px; overflow: auto; border-radius: 10px; font-size: .875rem; line-height: 1.5; }
+[data-entry-id="workwins"] .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+[data-entry-id="workwins"] .gallery h3 { grid-column: 1 / -1; }
+@media (max-width: 480px) {
+  [data-entry-id="workwins"] .gallery { grid-template-columns: 1fr; }
 }

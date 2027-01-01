@@ -66,7 +66,16 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.UseWebSockets();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = file =>
+    {
+        if (file.Context.Request.Path.StartsWithSegments("/v3/assets"))
+            file.Context.Response.Headers.CacheControl = "public,max-age=31536000,immutable";
+        else if (file.Context.Request.Path.StartsWithSegments("/v3/projects"))
+            file.Context.Response.Headers.CacheControl = "no-cache";
+    }
+});
 app.UseAntiforgery();
 
 // Map your root component for prerender + browser activation
@@ -87,6 +96,8 @@ app.MapMethods("/", ["GET", "HEAD"], (HttpContext context, IWebHostEnvironment e
 
 app.MapFallbackToFile("/{*path:nonfile}", "v3/index.html")
     .RequireHost(modernHosts);
+
+app.MapGet("/robots.txt", () => Results.Text("User-agent: *\nAllow: /\nSitemap: https://www.zacklacanna.dev/v3/sitemap.xml\n")).RequireHost(modernHosts);
 
 app.MapResumeSite();
 app.MapPortfolioAnalytics();
