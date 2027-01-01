@@ -55,52 +55,63 @@ export type Entry = {
   description: string;
   tags: string[];
   links: { label: string; url: string }[];
-  gallery?: string[];
+  gallery?: { src: string; caption: string }[];
   highlights?: string[];
-  focusAreas?: string[];
+  result?: string;
 };
 
 export const experiences: Entry[] = [
   {
     id: 'northrop', title: 'Northrop Grumman', subtitle: 'Software Engineer II',
     category: 'Software engineering', date: 'Feb 2026 to Present', location: 'Chandler, AZ', image: northrop,
-    summary: 'Software architecture, backend engineering, and SDLC automation.',
-    description: 'I design and develop backend systems, document retrieval frameworks, and end-to-end SDLC workflows, with ownership from architecture through testing and deployment.',
-    focusAreas: ['SDLC', 'RAG', 'Go'],
+    summary: 'Led the team’s document retrieval framework from architecture through deployment and mentored an intern.',
+    description: 'I led the design and rollout of the team’s document retrieval framework. I coordinated implementation, mentored an intern and owned deployment.',
     highlights: [
-      'Led the team’s end-to-end retrieval framework, shaping architecture, coordinating implementation, mentoring an intern, and owning deployment.',
-      'Developing an end-to-end software development lifecycle (SDLC) workflow that uses the retrieval framework to apply department software standards across code mapping, code generation, unit and end-to-end testing, static analysis, and department code reviews.',
-      'Integrated Teamcenter and IBM DOORS REST APIs for nightly document ingestion, content vectorization, and semantic search with filtered retrieval in Qdrant.',
-      'Built a unified Linux operations tool with systemd job control, log collection, deployment workflows, health monitoring, and alerting.',
-      'Automated VM provisioning and environment configuration with Ansible infrastructure as code.',
-      'Deployed and maintained containerized services across isolated tenant environments, including authentication, authorization, service accounts, permissions, and tenant-specific configuration.',
-      'Automated containerized GitLab upgrades with validated upgrade paths, VM and application health checks, service verification, and post-upgrade migration validation.',
+      'Integrated Teamcenter and IBM DOORS APIs to ingest documents nightly and index content and metadata in Qdrant for filtered semantic search.',
+      'Built a Linux operations tool for systemd job control, logging, deployment and health alerts.',
+      'Automated VM provisioning with Ansible and GitLab upgrades with health checks and migration validation.',
+      'I’m developing a workflow that applies department standards during code generation, testing and review using the retrieval framework.',
     ],
-    tags: ['SDLC', 'Qdrant', 'Ansible', 'Linux', 'Teamcenter', 'IBM DOORS', 'REST APIs', 'systemd', 'Docker', 'GitLab', 'Python', 'Go', 'CI/CD'],
+    tags: ['Go', 'Python', 'Qdrant', 'Ansible', 'Linux', 'Docker', 'GitLab', 'systemd'],
     links: [{ label: 'Company website', url: 'https://www.northropgrumman.com' }],
   },
   {
     id: 'range', title: 'Range Automation Systems', subtitle: 'Full-Stack Engineer I',
     category: 'Cloud & full-stack', date: 'Jan 2024 to Feb 2026', location: 'Scottsdale, AZ', image: range,
-    summary: 'Cloud applications and automation for golf systems.',
-    description: 'I led full-stack development for automated golf systems, building a Blazor app for global equipment tracking and remote control. I architected AWS REST and WebSocket APIs using Lambda, DynamoDB, Cognito, and CloudWatch, alongside SaaS services in C#, Java, and VB.NET. My machine learning work includes a TensorFlow/Keras sequence-to-sequence model for error-log analysis and an OCR application for golf-ball sorting that increased throughput fivefold.',
-    tags: ['Blazor', 'Python', 'TensorFlow', 'OCR', 'AWS Lambda', 'DynamoDB', 'Cognito', 'CloudWatch', 'WebSockets', 'C#', 'Java', 'VB.NET'],
-    links: [{ label: 'Company website', url: 'https://web.rangesystems.com' }],
-    gallery: [rangeDashboard, rangeBays, rangeLogin],
+    summary: 'Built and launched a Blazor app for live monitoring and remote control of driving-range equipment across 50+ venues.',
+    description: 'I led full-stack development for automated driving ranges. Operators use the Blazor dashboard to monitor equipment and control machines remotely across 50+ venues.',
+    highlights: [
+      'Replaced polling with WebSocket updates using AWS Lambda, DynamoDB connection state and Cognito authentication.',
+      'Built C# and VB.NET services to handle machine commands, errors and usage tracking for 40+ machines per venue.',
+      'Developed a Python OCR application to sort golf balls by brand and color in real time.',
+      'Trained a sequence-to-sequence model to analyze equipment error logs.',
+    ],
+    result: 'The backend supported 50% more active machines without additional infrastructure.',
+    tags: ['C#', 'Blazor', 'AWS Lambda', 'WebSockets', 'DynamoDB', 'Cognito', 'Python', 'TensorFlow', 'VB.NET'],
+    links: [],
+    gallery: [
+      { src: rangeDashboard, caption: 'Equipment dashboard with usage trends and operating totals.' },
+      { src: rangeBays, caption: 'Live bay status shown on a map of the driving range.' },
+      { src: rangeLogin, caption: 'Operator sign-in for the range management app.' },
+    ],
   },
   {
     id: 'circle', title: 'Circle.ooo', subtitle: 'Software Engineer',
     category: 'Mobile development', date: 'May 2023 to Dec 2023', location: 'Tempe, AZ', image: circle,
-    summary: 'Mobile development for contact and profile sharing.',
+    summary: 'Built phone proximity detection and cross-platform profile sharing in Flutter.',
     description: 'I led development of a key section of the Circle cross-platform mobile app. I built a phone-to-phone distance detection algorithm, streamlined profile sharing, and created sharing menus in Flutter and Dart for wireless data exchange. The work brought together NFC, Bluetooth Low Energy, accelerometer data, Android Nearby Connections, and iOS Multipeer Connectivity.',
     tags: ['Flutter', 'Dart', 'NFC', 'Bluetooth Low Energy', 'Android', 'iOS', 'Git'],
     links: [{ label: 'Company website', url: 'https://www.circle.ooo' }],
-    gallery: [circleDashboard, circleUi, circleVouch],
+    gallery: [
+      { src: circleDashboard, caption: 'Circle’s event networking homepage.' },
+      { src: circleUi, caption: 'Event passport and QR code for attendees.' },
+      { src: circleVouch, caption: 'Member testimonials on the Circle website.' },
+    ],
   },
   {
     id: 'infosys', title: 'Infosys', subtitle: 'Software Engineer',
     category: 'Workflow automation', date: 'May 2023 to Aug 2023', location: 'Phoenix, AZ', image: infosys,
-    summary: 'Python automation for employee onboarding.',
+    summary: 'Automated employee onboarding with a Python desktop app and command-line tools.',
     description: 'I designed a Python application to automate employee onboarding, using Pandas and Polars for data handling, Beautiful Soup and Selectolax for web parsing, and MAPI for email integration. I built a Tkinter interface with argparse support and packaged it for macOS, Windows, and Linux with PyInstaller and py2app.',
     tags: ['Python', 'Pandas', 'Polars', 'Beautiful Soup', 'Selectolax', 'MAPI', 'Tkinter', 'PyInstaller', 'py2app'],
     links: [{ label: 'Company website', url: 'https://www.infosys.com' }],
@@ -112,7 +123,7 @@ export const projects: Entry[] = [
     id: 'produce', title: 'Produce Identifier', subtitle: 'Image classification from a live camera feed.',
     category: 'Machine learning', date: 'Personal project', location: 'Computer vision', image: produce,
     summary: 'A computer vision app that identifies produce in real time using a custom-trained machine learning model.',
-    description: 'I built a produce recognition application around a custom-trained model that identifies roughly 30 produce types. I assembled and labeled the training images, trained the classifier, and integrated live camera inference. The application is designed to recognize what a user is holding across different angles, backgrounds, and lighting conditions.',
+    description: 'I built a produce recognition application around a custom-trained model that identifies produce from a live camera feed. I assembled and labeled the training images, trained the classifier, and integrated live camera inference. The application is designed to recognize what a user is holding across different angles, backgrounds, and lighting conditions.',
     tags: ['Python', 'Machine Learning', 'Computer Vision', 'Image Classification', 'Live Inference'], links: [],
   },
   {
