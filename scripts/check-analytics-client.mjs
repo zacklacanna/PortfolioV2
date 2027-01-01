@@ -17,6 +17,10 @@ const c=collector();const cleanup=c.run();
 assert.equal(c.events[0].browser,'Edge');assert.equal(c.events[0].os,'Windows');assert.equal(c.events[0].language,'en');
 assert.equal(c.events[0].referrer,'https://www.linkedin.com');assert.equal(c.events[0].campaign,'launch');
 assert(!JSON.stringify(c.events).includes('secret'));assert(!JSON.stringify(c.events).includes('Chrome/130'));
+for(const [path, expected] of [['/zacklacanna','github'],['/zacklacanna/AwayPlan','github-awayplan']]) {
+  c.listeners.click({target:{closest:()=>({href:'https://github.com'+path})}});
+  assert.equal(c.events.at(-1).target,expected);
+}
 for(let i=0;i<15;i++)c.tick();assert.equal(c.events.find(e=>e.kind==='engagement').seconds,15);
 c.doc.hidden=true;c.listeners.visibilitychange();const before=c.events.length;
 for(let i=0;i<30;i++)c.tick();assert.equal(c.events.length,before,'Hidden tabs must not accrue time');
@@ -40,7 +44,7 @@ const admin={document:{hidden:false,getElementById:id=>elements[id],createElemen
   refreshes++;return {ok:true,status:200,json:async()=>({...sample,test:url.includes('test=true')})};
 }};
 vm.runInNewContext(await readFile(new URL('../Admin/app.js',import.meta.url),'utf8'),admin);
-await new Promise(setImmediate);assert.equal(elements.metrics.children.length,8);assert.equal(elements.journeys.children.length,1);
+await new Promise(setImmediate);assert.equal(elements.metrics.children.length,9);assert.equal(elements.journeys.children.length,1);
 assert.match(elements.health.textContent,/Last activity received/);
 await elements['test-mode'].listeners.click();assert.equal(elements.traffic.value,'test');assert.match(elements['test-status'].textContent,/Test mode is on/);
 const initial=refreshes;timers[0]();await new Promise(setImmediate);assert(refreshes>initial,'Auto refresh should fetch fresh analytics');

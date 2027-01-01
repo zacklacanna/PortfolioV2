@@ -121,3 +121,4 @@ wwwroot/resumes/
 # VPS release build (docs/vps.md)
 vps-app/
 portfolio-vps.tar.gz
+/modern/src/assets/generated/

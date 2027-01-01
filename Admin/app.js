@@ -39,7 +39,7 @@ async function load() {
     $('login').hidden = true; $('dashboard').hidden = false; $('logout').hidden = false;
     if (data.collectionLimited) $('health').textContent += ' Daily storage limit reached; additional events are being dropped until the next UTC day.';
     $('metrics').replaceChildren();
-    for (const [label, count] of [['Visits', data.visits], ['Page views', data.pageViews], ['Card opens', data.detailOpens], ['Link clicks', data.linkClicks], ['Avg visible time', duration(data.averageVisibleSeconds)], ['Visits with resume clicks', data.resumeVisits], ['Resume link rate', data.resumeRate+'%'], ['Visits with email / LinkedIn clicks', data.contactVisits]]) {
+    for (const [label, count] of [['Visits', data.visits], ['Page views', data.pageViews], ['Card opens', data.detailOpens], ['Link clicks', data.linkClicks], ['Avg visible time', duration(data.averageVisibleSeconds)], ['Visits with resume clicks', data.resumeVisits], ['Resume link rate', data.resumeRate+'%'], ['Visits with email / LinkedIn clicks', data.contactVisits], ['Contact click rate', (data.visits ? (100 * data.contactVisits / data.visits).toFixed(1) : '0.0') + '%']]) {
       const item = node('div', undefined, 'metric'); item.append(node('span', label), node('strong', typeof count === 'number' ? count.toLocaleString() : count)); $('metrics').append(item);
     }
     $('daily').replaceChildren(); const max = Math.max(1, ...data.daily.map(d => d.count));

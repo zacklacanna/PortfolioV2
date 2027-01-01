@@ -1,5 +1,5 @@
 import { StrictMode, useEffect, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { education, email, experiences, github, linkedin, portrait, projects, resume, type Entry } from './data';
 import './styles.css';
 import { observePortfolio, track } from './telemetry';
@@ -32,6 +32,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
     const element = dialog.current!;
     const previousFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
+    element.removeAttribute('open');
     element.showModal();
     document.body.style.overflow = 'hidden';
     return () => {
@@ -40,7 +41,7 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       previousFocus?.focus();
     };
   }, []);
-  return <dialog data-entry-id={entry.id} ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onCancel={onClose} onClick={event => {
+  return <dialog open data-entry-id={entry.id} ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onCancel={onClose} onClick={event => {
     if (event.target === dialog.current) {
       const bounds = dialog.current.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
@@ -54,6 +55,8 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
       <p className="dialog-description">{entry.description}</p>
       {entry.result && <p className="dialog-result">{entry.result}</p>}
       {entry.highlights && <><h3>Engineering contributions</h3><ul className="dialog-highlights">{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul></>}
+      {entry.tradeoff && <><h3>Design tradeoff</h3><p className="dialog-description">{entry.tradeoff}</p></>}
+      {entry.demo && <figure className="demo"><figcaption>{entry.demo.caption}</figcaption><pre tabIndex={0}>{entry.demo.output}</pre></figure>}
       <h3>Tools & technologies</h3><Tags tags={entry.tags} />
       {entry.links.length > 0 && <div className="dialog-links">{entry.links.map(link => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}</div>}
       {entry.gallery && <div className="gallery"><h3>Screenshots</h3>{entry.gallery.map(({ src, caption }) => <figure key={src}>
@@ -64,18 +67,51 @@ function DetailDialog({ entry, onClose }: { entry: Entry; onClose: () => void })
   </dialog>;
 }
 
-function App() {
+export const projectPath = (entry: Entry) => `/v3/projects/${entry.id}.html`;
+
+const images = import.meta.glob<string>('./assets/generated/*.webp', { eager: true, import: 'default' });
+function responsiveImage(name: string) {
+  const file = (width: number) => images[`./assets/generated/${name}-${width}.webp`];
+  return {
+    src: file(800),
+    width: 800,
+    height: name === 'georgia-tech-campus' ? 600 : name === 'asu-campus' ? 334 : 533,
+    srcSet: [480, 800, 1200].map(width => `${file(width)} ${width}w`).join(', '),
+    sizes: name.endsWith('campus') ? '(max-width: 600px) 100vw, (max-width: 1300px) 50vw, 610px'
+      : '(max-width: 600px) 100vw, (max-width: 1150px) 50vw, 400px',
+  };
+}
+
+export function App({ initial }: { initial?: Entry }) {
   useEffect(observePortfolio, []);
-  const [selected, setSelected] = useState<Entry | null>(null);
-  useEffect(() => { if (selected) track('detail', selected.id); }, [selected]);
+  const [selected, setSelected] = useState<Entry | null>(initial ?? null);
+  useEffect(() => {
+    const restore = () => setSelected(projects.find(p => projectPath(p) === location.pathname) ?? null);
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, []);
+  const closeDetails = () => {
+    if (history.state?.portfolioDialog) return history.back();
+    if (selected && projects.includes(selected)) {
+      history.replaceState(null, '', '/v3/#projects');
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
+    }
+    setSelected(null);
+  };
+  useEffect(() => {
+    if (selected) track('detail', selected.id);
+    document.title = selected && projects.includes(selected)
+      ? `${selected.title} · Zack LaCanna` : 'Zack LaCanna · Software Engineer';
+  }, [selected]);
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState('All projects');
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
-  });
+  const [theme, setTheme] = useState('dark');
+  useEffect(() => {
+    try { if (localStorage.getItem('portfolio-theme') === 'light') setTheme('light'); } catch { /* Storage is optional. */ }
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141414' : '#faf9f7');
@@ -134,7 +170,7 @@ function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
-      <a href="#about" className="wordmark" aria-label="Zack LaCanna home">zL</a>
+      <a href="#about" className="wordmark" aria-label="zL, Zack LaCanna home">zL</a>
       <nav id="main-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
         {['about', 'experience', 'projects', 'education', 'contact'].map(section => <a key={section} href={`#${section}`} className={active === section ? 'active' : ''} aria-current={active === section ? 'location' : undefined} onClick={() => { setActive(section); setMenuOpen(false); }}>{{ about: 'About me', experience: 'Experience', education: 'Education', projects: 'Projects', contact: 'Contact' }[section]}</a>)}
       </nav>
@@ -162,16 +198,9 @@ function App() {
           </div>
         </div>
         <div className="portrait-card">
-          <div className="portrait-window"><img src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /></div>
+          <div className="portrait-window"><img width="512" height="512" src={portrait} alt="Zack LaCanna in Seattle with the Space Needle in the background" fetchPriority="high" /></div>
         </div>
       </section>
-
-      <div className="metrics section-shell">
-        <p className="eyebrow">Range Automation Systems</p>
-        <p><strong>50+</strong> venues supported</p>
-        <p><strong>40+</strong> machines per venue</p>
-        <p><strong>50%</strong> more active machines on the same backend infrastructure</p>
-      </div>
 
       <section id="experience" className="experience section-shell section-space">
         <div className="section-heading"><h2>Experience</h2></div>
@@ -198,19 +227,24 @@ function App() {
       <section id="projects" className="projects section-shell section-space">
         <div className="section-heading"><h2>Projects</h2><p>Personal projects in machine learning, developer tools, and mobile apps.</p></div>
         <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(value => <button key={value} className={filter === value ? 'selected' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>)}</div>
-        <div className="project-grid">{shownProjects.map(entry => <button className={`project-card project-${entry.id}`} key={entry.id} onClick={() => setSelected(entry)} aria-label={`View ${entry.title} project`}>
-          <div className="project-art"><img src={entry.image} alt={`${entry.title} concept artwork`} loading="lazy" /><span className="project-image-label">{entry.category}</span><span className="expand-icon"><Icon name="plus" size={22} /></span></div>
-          <div className="project-copy"><span className="eyebrow">{entry.location}</span><h3>{entry.title}</h3><p>{entry.summary}</p><Tags tags={entry.tags.slice(0, 3)} /><span className="project-detail">View details <Icon name="plus" size={16} /></span></div>
-        </button>)}</div>
+        <div className="project-grid">{shownProjects.map(entry => <a href={projectPath(entry)} className={`project-card project-${entry.id}`} key={entry.id} onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          history.pushState({ portfolioDialog: true }, '', projectPath(entry));
+          setSelected(entry);
+        }}>
+          <div className="project-art"><img {...responsiveImage(entry.image)} alt="" loading="lazy" /><span className="project-image-label">{entry.category}</span><span className="expand-icon"><Icon name="plus" size={22} /></span></div>
+          <div className="project-copy"><span className="eyebrow">{entry.location}</span><h3>{entry.title}</h3><p>{entry.summary}</p><Tags tags={entry.tags.slice(0, 3)} /><span className="project-detail">Read case study <Icon name="plus" size={16} /></span></div>
+        </a>)}</div>
       </section>
 
       <section id="education" className="education section-shell section-space" aria-labelledby="education-title">
         <div className="section-heading"><h2 id="education-title">Education</h2></div>
         <div className="education-grid">{education.map(entry => <article key={entry.id} className={`education-card education-${entry.id}`} aria-labelledby={`education-${entry.id}`}>
           <div className="education-media">
-            <div className="education-photo"><img src={entry.image} alt={entry.imageAlt} loading="lazy" /></div>
+            <div className="education-photo"><img {...responsiveImage(entry.image)} alt={entry.imageAlt} loading="lazy" /></div>
             <span className={`education-status${entry.status === 'In progress' ? ' in-progress' : ''}`}>{entry.status}</span>
-            <div className="school-logo"><img src={entry.logo} alt={`${entry.school} logo`} loading="lazy" /></div>
+            <div className="school-logo"><img width={entry.logoWidth} height={entry.logoHeight} src={entry.logo} alt={`${entry.school} logo`} loading="lazy" /></div>
           </div>
           <div className="education-info">
             <h3 id={`education-${entry.id}`}>{entry.school}</h3>
@@ -224,9 +258,15 @@ function App() {
         <div className="contact-links">{([{ name: 'GitHub', label: 'Source code', url: github, icon: 'github' }, { name: 'LinkedIn', label: 'Professional profile', url: linkedin, icon: 'linkedin' }, { name: 'Resume', label: 'Experience and education', url: resume, icon: 'file' }] as const).map(link => <a key={link.name} href={link.url} target="_blank" rel="noreferrer"><span className="contact-link-icon"><Icon name={link.icon} size={24} /></span><div><strong>{link.name}</strong><span>{link.label}</span></div><Icon name="plus" size={18} /></a>)}</div>
       </section>
     </main>
-    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="Back to top">zL</a><p>© {new Date().getFullYear()} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
-    {selected && <DetailDialog entry={selected} onClose={() => setSelected(null)} />}
+    <footer className="site-footer section-shell"><a href="#about" className="wordmark" aria-label="zL, back to top">zL</a><p>© {new Date().getFullYear()} Zack LaCanna</p><a href="/privacy.html" className="privacy-link">Privacy</a><a className="credits-link" href="/image-credits.html" target="_blank" rel="noreferrer">Image credits</a><a href="#about">Back to top</a></footer>
+    {selected && <DetailDialog entry={selected} onClose={closeDetails} />}
   </>;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+if (!import.meta.env.SSR) {
+  const root = document.getElementById('root')!;
+  const initial = projects.find(entry => projectPath(entry) === location.pathname);
+  const app = <StrictMode><App initial={initial} /></StrictMode>;
+  if (root.hasChildNodes()) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+}
